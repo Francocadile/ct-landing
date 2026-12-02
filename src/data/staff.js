@@ -50,6 +50,24 @@ export const TEAM = [
     roles: ["Análisis de video", "Informes y KPIs", "Soporte táctico"],
   },
   {
+    slug: "diego-fernandez",
+    name: "Diego Fernández",
+    role: "Analista Principal",
+    role_en: "Lead Analyst",
+    img: "/img/staff/diego-fernandez.jpg",
+    flags: [],
+    bio:
+      "Analista principal del cuerpo técnico. Coordina el área de análisis: estudio de rivales, análisis del rendimiento propio y elaboración de los informes pre y post partido que sustentan las decisiones del entrenador. Traduce el video y los datos en información clara y accionable para el staff y los jugadores.",
+    bio_en:
+      "Lead analyst of the coaching staff. He coordinates the analysis department: opposition scouting, analysis of the team's own performance and the pre- and post-match reports that inform the head coach's decisions. He turns video and data into clear, actionable information for staff and players.",
+    roles: [
+      "Coordinación del área de análisis",
+      "Análisis de rivales",
+      "Informes pre y post partido",
+      "Análisis del rendimiento propio",
+    ],
+  },
+  {
     slug: "sandro-dominguez",
     name: "Sandro Domínguez",
     role: "Asistente Técnico",
