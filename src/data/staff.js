@@ -52,19 +52,18 @@ export const TEAM = [
   {
     slug: "diego-fernandez",
     name: "Diego Fernández",
-    role: "Analista Principal",
-    role_en: "Lead Analyst",
-    img: "/img/staff/diego-fernandez.jpg",
-    flags: [],
+    role: "Asistente Técnico",
+    role_en: "Assistant Coach",
+    img: "/img/staff/diego-fernandez.png",
+    flags: ["/img/banders/argentina.png"],
     bio:
-      "Analista principal del cuerpo técnico. Coordina el área de análisis: estudio de rivales, análisis del rendimiento propio y elaboración de los informes pre y post partido que sustentan las decisiones del entrenador. Traduce el video y los datos en información clara y accionable para el staff y los jugadores.",
+      "Asistente técnico del cuerpo técnico. Acompaña al entrenador en la planificación y conducción de los entrenamientos, lidera el trabajo táctico en campo y colabora en la preparación y lectura de los partidos.",
     bio_en:
-      "Lead analyst of the coaching staff. He coordinates the analysis department: opposition scouting, analysis of the team's own performance and the pre- and post-match reports that inform the head coach's decisions. He turns video and data into clear, actionable information for staff and players.",
+      "Assistant coach. He supports the head coach in planning and running training sessions, leads tactical work on the pitch and helps prepare and read matches.",
     roles: [
-      "Coordinación del área de análisis",
-      "Análisis de rivales",
-      "Informes pre y post partido",
-      "Análisis del rendimiento propio",
+      "Planificación de entrenamientos",
+      "Trabajo táctico en campo",
+      "Preparación y lectura de partidos",
     ],
   },
   {
