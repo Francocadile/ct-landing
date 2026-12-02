@@ -1,6 +1,7 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import { CURRENT_PROCESS } from "../data/results";
 
 const AGUILAS = {
   main: "MwzDwSzAa3E",
@@ -80,6 +81,55 @@ const AGUILAS = {
   ],
 };
 
+
+const TWEET_URL = "https://twitter.com/PSierraR/status/2123896724586430559";
+
+const SUDAMERICA = [
+  { club: "Universidad de Chile", pct: 12.09 },
+  { club: "River Plate", pct: 11.45 },
+  { club: "Colo Colo", pct: 11.37 },
+  { club: "Cruzeiro", pct: 11.2 },
+  { club: "Águilas Doradas", pct: 11.12, us: true },
+];
+
+function Rank({ value, className = "" }) {
+  const n = String(value).replace(/[º°o]$/, "");
+  return (
+    <span className={`font-display font-black text-gold-400 tabular-nums leading-none ${className}`}>
+      {n}
+      <span className="font-sans font-semibold text-[0.42em] align-top ml-[0.06em] relative top-[0.2em]">º</span>
+    </span>
+  );
+}
+
+function Tweet({ lang }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const load = () => window.twttr?.widgets?.load(ref.current);
+    if (window.twttr?.widgets) return load();
+    if (!document.getElementById("twitter-wjs")) {
+      const sc = document.createElement("script");
+      sc.id = "twitter-wjs";
+      sc.async = true;
+      sc.src = "https://platform.twitter.com/widgets.js";
+      sc.onload = load;
+      document.body.appendChild(sc);
+    }
+  }, []);
+  return (
+    <div ref={ref} className="[&_.twitter-tweet]:!mx-auto">
+      <blockquote className="twitter-tweet" data-theme="dark" data-lang={lang} data-dnt="true">
+        <p lang="es" dir="ltr" className="text-bone/80 text-base leading-relaxed">
+          🚨 Según @CIES_Football, #ÁguilasDoradas de Flavio Robatto es el mejor equipo en Colombia cuando de intensidad sin balón se trata. Es 5º en el ranking de Sudamérica. En ataque, con una nómina modesta, en el todos contra todos fue el 2º equipo en Colombia con mayor posesión de balón, 2º equipo con mejor índice de Goles Esperados (xG) con un claro estilo de juego definido. 🦅
+        </p>
+        <p className="mt-4 text-sm text-bone/50">
+          — Pipe Sierra (@PSierraR) <a href={TWEET_URL} className="text-gold-400">20 de noviembre de 2026</a>
+        </p>
+      </blockquote>
+    </div>
+  );
+}
+
 const COPY = {
   es: {
     procEyebrow: "Último proceso · Águilas Doradas 2026-II",
@@ -89,6 +139,12 @@ const COPY = {
         <span className="italic text-gold-500">de principio a fin.</span>
       </>
     ),
+    statLead: "de Sudamérica en intensidad sin balón",
+    statSub: "Mejor equipo de Colombia",
+    statMetric: "% de la distancia sin balón recorrida a más de 20 km/h",
+    statSource: "Ranking Sudamérica · CIES Football Observatory",
+    leagueLabel: "Puesto en la liga colombiana",
+    tweetLabel: "Lo que dicen",
     mainTitle: "Nuestra idea de juego",
     mainDesc: "El punto de partida: cómo quiere jugar el equipo.",
     videos: "videos",
@@ -103,6 +159,12 @@ const COPY = {
         <span className="italic text-gold-500">start to finish.</span>
       </>
     ),
+    statLead: "in South America for out-of-possession intensity",
+    statSub: "Best team in Colombia",
+    statMetric: "% of out-of-possession distance covered above 20 km/h",
+    statSource: "South America ranking · CIES Football Observatory",
+    leagueLabel: "Rank in the Colombian league",
+    tweetLabel: "What they say",
     mainTitle: "Our idea of play",
     mainDesc: "The starting point: how the team wants to play.",
     videos: "videos",
@@ -145,6 +207,74 @@ export default function UltimoProceso() {
               </h2>
             </div>
             <img src="/img/clubs/aguilas-doradas.png" alt="Águilas Doradas" className="w-16 h-16 md:w-20 md:h-20 object-contain opacity-90" />
+          </div>
+
+          {/* Estadística destacada + tweet */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-7 rounded-2xl border border-gold-500/30 bg-gradient-to-br from-gold-600/15 to-transparent p-6 md:p-10"
+            >
+              <div className="flex items-end gap-4 md:gap-6 mb-2">
+                <Rank value={CURRENT_PROCESS.highlight.rank} className="text-7xl md:text-8xl" />
+                <div className="pb-2">
+                  <div className="font-display text-xl md:text-2xl font-bold text-bone leading-tight">{t.statLead}</div>
+                  <div className="text-sm text-gold-500 mt-1">{t.statSub}</div>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-bone/40 mb-3">{t.statMetric}</div>
+                <div className="space-y-2">
+                  {SUDAMERICA.map((r, i) => (
+                    <div key={r.club} className="flex items-center gap-3">
+                      <span className={`w-5 text-xs tabular-nums ${r.us ? "text-gold-400 font-bold" : "text-bone/40"}`}>{i + 1}</span>
+                      <span className={`w-28 sm:w-40 md:w-48 text-xs sm:text-sm truncate ${r.us ? "text-gold-400 font-semibold" : "text-bone/60"}`}>{r.club}</span>
+                      <div className="flex-1 h-2 rounded-full bg-bone/5 overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${((r.pct - 9) / (12.2 - 9)) * 100}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.9, delay: 0.1 * i }}
+                          className={`h-full rounded-full ${r.us ? "bg-gold-500" : "bg-bone/25"}`}
+                        />
+                      </div>
+                      <span className={`w-12 sm:w-14 text-right text-xs tabular-nums ${r.us ? "text-gold-400 font-semibold" : "text-bone/50"}`}>{r.pct.toFixed(2).replace(".", ",")}%</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="text-[10px] text-bone/30 mt-3">{t.statSource}</div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-bone/10">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-bone/40 mb-3">{t.leagueLabel}</div>
+                <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
+                  {CURRENT_PROCESS.stats.map((st) => (
+                    <div key={st.es} className="bg-ink-900/60 rounded-lg p-2">
+                      <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{lang === "en" ? st.en : st.es}</div>
+                      <Rank value={st.rank} className="text-2xl" />
+                      <div className="text-[10px] text-bone/50 mt-1 tabular-nums">{st.value}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="lg:col-span-5 rounded-2xl border border-bone/10 bg-ink-800 p-6 md:p-8 flex flex-col"
+            >
+              <div className="text-[10px] uppercase tracking-[0.2em] text-gold-500 mb-4">{t.tweetLabel}</div>
+              <div className="flex-1 flex items-center">
+                <div className="w-full"><Tweet lang={lang} /></div>
+              </div>
+            </motion.div>
           </div>
 
           <motion.div
