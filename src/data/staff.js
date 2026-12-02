@@ -66,21 +66,4 @@ export const TEAM = [
       "Observaciones tácticas en partido",
     ],
   },
-  {
-    slug: "horacio-rodriguez",
-    name: "Horacio Rodríguez",
-    role: "Asistente Técnico",
-    role_en: "Assistant Coach",
-    img: "/img/staff/horacio-rodriguez.png",
-    flags: ["/img/banders/argentina.png"],
-    bio:
-      "Se encarga de tareas como el análisis de rivales, el registro de datos de entrenamiento y partido, y el apoyo en la organización de las sesiones.",
-    bio_en:
-      "He handles tasks such as opposition analysis, recording training and match data, and supporting the organization of sessions.",
-    roles: [
-      "Análisis de rivales",
-      "Registro de datos",
-      "Organización de sesiones",
-    ],
-  },
 ];
