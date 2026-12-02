@@ -1,6 +1,7 @@
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const CLUBS = [
+  { name: "Águilas Doradas", logo: "/img/clubs/aguilas-doradas.png", country: { es: "Colombia", en: "Colombia" } },
   { name: "Bolívar", logo: "/img/clubs/bolivar.png", country: { es: "Bolivia", en: "Bolivia" } },
   { name: "Millonarios", logo: "/img/clubs/millonarios.png", country: { es: "Colombia", en: "Colombia" } },
   { name: "Barcelona SC", logo: "/img/clubs/barcelona-sc.png", country: { es: "Ecuador", en: "Ecuador" } },
@@ -46,11 +47,11 @@ export default function ClubsWorked() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-bone/10 border border-bone/10 rounded-2xl overflow-hidden">
+        <div className="grid grid-cols-3 gap-px bg-bone/10 border border-bone/10 rounded-2xl overflow-hidden">
           {CLUBS.map((club) => (
             <div
               key={club.name}
-              className="bg-ink-900 hover:bg-ink-800 transition-colors p-6 md:p-8 flex flex-col items-center justify-center min-h-[180px] group"
+              className="bg-ink-900 hover:bg-ink-800 transition-colors p-4 md:p-8 flex flex-col items-center justify-center min-h-[150px] md:min-h-[180px] group"
             >
               <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center mb-4">
                 <img

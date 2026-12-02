@@ -182,6 +182,37 @@ export default function Records() {
             </div>
           </div>
 
+          {/* Proceso actual (más reciente): Águilas Doradas */}
+          <div className="bg-ink-800 p-6 md:p-8 hover:bg-ink-700 transition-colors">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 bg-ink-900 rounded-lg flex items-center justify-center ring-1 ring-bone/10">
+                <img src={CURRENT_PROCESS.logo} alt={CURRENT_PROCESS.team} className="w-7 h-7 object-contain opacity-90" />
+              </div>
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.15em] text-gold-500">{CURRENT_PROCESS.team}</div>
+                  <div className="text-[10px] text-bone/40 mt-0.5">{CURRENT_PROCESS.season}</div>
+                </div>
+                <div className="px-2.5 py-1 rounded-md bg-gold-500/20 border border-gold-500/40">
+                  <Rank value={CURRENT_PROCESS.highlight.rank} className="text-lg" />
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center mb-3">
+              {CURRENT_PROCESS.stats.map((st) => (
+                <div key={st.es} className="bg-ink-900/50 rounded p-2">
+                  <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{lang === "en" ? st.en : st.es}</div>
+                  <Rank value={st.rank} className="text-lg" />
+                  <div className="text-[9px] text-bone/40 mt-0.5 tabular-nums">{st.value}</div>
+                </div>
+              ))}
+            </div>
+            <div className="pt-2 border-t border-bone/10 text-[9px] text-bone/50">
+              {CURRENT_PROCESS.highlight.rank} {lang === "en" ? CURRENT_PROCESS.highlight.en : CURRENT_PROCESS.highlight.es} · {lang === "en" ? CURRENT_PROCESS.highlight.sub_en : CURRENT_PROCESS.highlight.sub_es}
+              <div className="mt-1">{t.leagueRank}</div>
+            </div>
+          </div>
+
           {/* Resto de temporadas */}
           {seasonStats.map((season) => {
             const pj = season.stats?.pj ?? 0;
@@ -259,45 +290,17 @@ export default function Records() {
             );
           })}
 
-          {/* Proceso actual: identidad medible (fila final, ancho completo) */}
-          <div className="md:col-span-2 lg:col-span-3 bg-ink-800 p-6 md:p-8">
-            <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
-              <div className="lg:w-[34%] flex-shrink-0">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-ink-900 rounded-lg flex items-center justify-center ring-1 ring-bone/10">
-                    <img src={CURRENT_PROCESS.logo} alt={CURRENT_PROCESS.team} className="w-7 h-7 object-contain opacity-90" />
-                  </div>
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.15em] text-gold-500">{CURRENT_PROCESS.team}</div>
-                    <div className="text-[10px] text-bone/40 mt-0.5">{t.currentLabel} · {CURRENT_PROCESS.season}</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <Rank value={CURRENT_PROCESS.highlight.rank} className="text-5xl" />
-                  <div>
-                    <div className="text-sm md:text-base font-semibold text-bone leading-snug">
-                      {lang === "en" ? CURRENT_PROCESS.highlight.en : CURRENT_PROCESS.highlight.es}
-                    </div>
-                    <div className="text-xs text-bone/50 mt-1">
-                      {lang === "en" ? CURRENT_PROCESS.highlight.sub_en : CURRENT_PROCESS.highlight.sub_es}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="flex-1 min-w-0 lg:border-l lg:border-bone/10 lg:pl-10">
-                <div className="text-[10px] uppercase tracking-[0.2em] text-bone/40 mb-3">{t.leagueRank}</div>
-                <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
-                  {CURRENT_PROCESS.stats.map((st) => (
-                    <div key={st.es} className="bg-ink-900/50 rounded p-2">
-                      <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1.5 leading-tight h-[2.3em] flex items-center justify-center">{lang === "en" ? st.en : st.es}</div>
-                      <Rank value={st.rank} className="text-2xl" />
-                      <div className="text-[10px] text-bone/50 mt-1.5 tabular-nums">{st.value}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          {(() => {
+            const n = seasonStats.length + 2;
+            const lg = (3 - (n % 3)) % 3;
+            const md = (2 - (n % 2)) % 2;
+            return (
+              <>
+                {md > 0 && <div className="hidden md:block lg:hidden bg-ink-800" />}
+                {lg > 0 && <div className={`hidden lg:block bg-ink-800 ${lg === 2 ? "lg:col-span-2" : ""}`} />}
+              </>
+            );
+          })()}
         </div>
       </div>
     </section>

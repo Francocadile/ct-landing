@@ -259,9 +259,9 @@ export const CURRENT_PROCESS = {
   stats: [
     { es: "Posesión", en: "Possession", rank: "2º", value: "58%" },
     { es: "xG a favor", en: "xG for", rank: "2º", value: "1,86" },
-    { es: "Presión PPDA", en: "Pressing PPDA", rank: "2º", value: "9,95" },
-    { es: "Entradas al área", en: "Box entries", rank: "2º", value: "39,9" },
-    { es: "Toques en el área", en: "Touches in box", rank: "3º", value: "20,4" },
-    { es: "Recup. altas", en: "High recoveries", rank: "4º", value: "13,1" },
+    { es: "PPDA", en: "PPDA", rank: "2º", value: "9,95" },
+    { es: "Entradas área", en: "Box entries", rank: "2º", value: "39,9" },
+    { es: "Toques área", en: "Box touches", rank: "3º", value: "20,4" },
+    { es: "Recup. altas", en: "High recov.", rank: "4º", value: "13,1" },
   ],
 };
