@@ -16,13 +16,13 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <UltimoProceso />
       <PropuestaClub />
       <WorldComparison />
       <Convicciones />
       <ClubsWorked />
       <Staff />
       <Records />
-      <UltimoProceso />
       <YouTubeSection />
       <Modelo />
       <OpenbaseHome />
