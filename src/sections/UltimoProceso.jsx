@@ -122,9 +122,7 @@ export default function UltimoProceso() {
   const current = activeList ? activeList.videos.find((v) => v.id === vid) || activeList.videos[0] : null;
   const embedSrc = current
     ? (() => {
-        const i = activeList.videos.indexOf(current);
-        const queue = activeList.videos.slice(i).map((v) => v.id).join(",");
-        return `https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&rel=0&playlist=${queue}`;
+        return `https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&rel=0`;
       })()
     : `https://www.youtube-nocookie.com/embed/${AGUILAS.main}?autoplay=1&rel=0`;
   const openList = (id) => {
@@ -203,17 +201,31 @@ export default function UltimoProceso() {
             )}
             {activeList && (
               <div className="px-5 md:px-6 pb-5 -mt-1">
-                <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]">
-                  {activeList.videos.map((v) => (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => setVid(v.id)}
-                      className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs border transition-colors ${current?.id === v.id ? "bg-gold-500/20 border-gold-500/60 text-gold-400" : "border-bone/15 text-bone/60 hover:text-bone hover:border-bone/40"}`}
-                    >
-                      {v.label}
-                    </button>
-                  ))}
+                <div className="flex gap-3 overflow-x-auto pb-3 snap-x [scrollbar-width:thin]">
+                  {activeList.videos.map((v, i) => {
+                    const on = current?.id === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        ref={on ? (el) => el?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }) : undefined}
+                        onClick={() => setVid(v.id)}
+                        aria-current={on ? "true" : undefined}
+                        className={`snap-start flex-shrink-0 w-40 md:w-48 text-left rounded-lg overflow-hidden border transition-all ${on ? "border-gold-500 ring-2 ring-gold-500/40" : "border-bone/10 opacity-70 hover:opacity-100 hover:border-bone/30"}`}
+                      >
+                        <div className="relative aspect-video bg-ink-800">
+                          <img src={`https://img.youtube.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" className="w-full h-full object-cover" />
+                          {on && (
+                            <div className="absolute inset-0 bg-black/45 flex items-center justify-center">
+                              <span className="text-[10px] uppercase tracking-[0.18em] text-gold-400 font-semibold">{t.nowPlaying}</span>
+                            </div>
+                          )}
+                          <span className="absolute top-1.5 left-1.5 text-[10px] font-semibold tabular-nums bg-black/70 text-bone/80 rounded px-1.5 py-0.5">{String(i + 1).padStart(2, "0")}</span>
+                        </div>
+                        <div className={`px-2.5 py-2 text-xs leading-tight truncate ${on ? "text-gold-400 bg-gold-500/10" : "text-bone/70 bg-ink-900"}`}>vs {v.label}</div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
