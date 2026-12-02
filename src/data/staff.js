@@ -37,19 +37,6 @@ export const TEAM = [
     ],
   },
   {
-    slug: "gabriel-gonzalez",
-    name: "Gabriel Gonzalez",
-    role: "Analista de Rendimiento",
-    role_en: "Performance Analyst",
-    img: "/img/staff/gabriel-gonzalez.png",
-    flags: ["/img/banders/venezuela.png", "/img/banders/portugal.png"],
-    bio:
-      "Analista de rendimiento. Segmentación, etiquetado y presentación de informes para CT y jugadores. Genera dashboards con KPIs tácticos y de eficiencia, y produce pre/post partido para la toma de decisiones.",
-    bio_en:
-      "Performance analyst. Clipping, tagging and reporting for the coaching staff and players. He builds dashboards with tactical and efficiency KPIs, and produces pre- and post-match analysis to support decision-making.",
-    roles: ["Análisis de video", "Informes y KPIs", "Soporte táctico"],
-  },
-  {
     slug: "diego-fernandez",
     name: "Diego Fernández",
     role: "Asistente Técnico",
@@ -65,6 +52,19 @@ export const TEAM = [
       "Trabajo táctico en campo",
       "Preparación y lectura de partidos",
     ],
+  },
+  {
+    slug: "gabriel-gonzalez",
+    name: "Gabriel Gonzalez",
+    role: "Analista de Rendimiento",
+    role_en: "Performance Analyst",
+    img: "/img/staff/gabriel-gonzalez.png",
+    flags: ["/img/banders/venezuela.png", "/img/banders/portugal.png"],
+    bio:
+      "Analista de rendimiento. Segmentación, etiquetado y presentación de informes para CT y jugadores. Genera dashboards con KPIs tácticos y de eficiencia, y produce pre/post partido para la toma de decisiones.",
+    bio_en:
+      "Performance analyst. Clipping, tagging and reporting for the coaching staff and players. He builds dashboards with tactical and efficiency KPIs, and produces pre- and post-match analysis to support decision-making.",
+    roles: ["Análisis de video", "Informes y KPIs", "Soporte táctico"],
   },
   {
     slug: "sandro-dominguez",
