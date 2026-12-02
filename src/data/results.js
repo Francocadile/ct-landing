@@ -240,3 +240,28 @@ export const SEASONS = [
     },
   },
 ];
+
+// =========================
+// C) PROCESO ACTUAL (identidad medible, sin récord)
+// =========================
+export const CURRENT_PROCESS = {
+  team: "Águilas Doradas",
+  logo: "/img/clubs/aguilas-doradas.png",
+  season: "2026-II",
+  highlight: {
+    rank: "5º",
+    es: "de Sudamérica en intensidad sin balón",
+    en: "in South America for out-of-possession intensity",
+    sub_es: "Mejor equipo de Colombia",
+    sub_en: "Best team in Colombia",
+  },
+  // Ranking en la Liga BetPlay 2026-II (20 equipos, fecha 19)
+  stats: [
+    { es: "Posesión", en: "Possession", rank: "2º", value: "58%" },
+    { es: "xG a favor", en: "xG for", rank: "2º", value: "1,86" },
+    { es: "Presión PPDA", en: "Pressing PPDA", rank: "2º", value: "9,95" },
+    { es: "Entradas al área", en: "Box entries", rank: "2º", value: "39,9" },
+    { es: "Toques en el área", en: "Touches in box", rank: "3º", value: "20,4" },
+    { es: "Recup. altas", en: "High recoveries", rank: "4º", value: "13,1" },
+  ],
+};

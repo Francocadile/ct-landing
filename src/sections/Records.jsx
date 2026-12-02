@@ -1,4 +1,4 @@
-import { RECORDS, SEASONS } from "../data/results";
+import { RECORDS, SEASONS, CURRENT_PROCESS } from "../data/results";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const COPY = {
@@ -16,6 +16,8 @@ const COPY = {
     dg: "DG",
     avg: "Prom",
     perGame: "gol/p",
+    currentLabel: "Proceso actual",
+    leagueRank: "Ranking en la liga",
   },
   en: {
     eyebrow: "Records",
@@ -31,6 +33,8 @@ const COPY = {
     dg: "GD",
     avg: "Avg",
     perGame: "goals/g",
+    currentLabel: "Current process",
+    leagueRank: "League ranking",
   },
 };
 
@@ -111,6 +115,47 @@ export default function Records() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-bone/10 border border-bone/10 rounded-2xl overflow-hidden">
+          {/* Proceso actual: identidad medible (ancho completo) */}
+          <div className="md:col-span-2 lg:col-span-3 bg-ink-800 p-6 md:p-8 relative overflow-hidden">
+            <div className="absolute -top-10 -left-10 w-48 h-48 bg-gold-500/5 rounded-full blur-3xl" />
+            <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-6 lg:gap-10 items-center">
+              <div>
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 bg-ink-900 rounded-lg flex items-center justify-center ring-1 ring-bone/10">
+                    <img src={CURRENT_PROCESS.logo} alt={CURRENT_PROCESS.team} className="w-7 h-7 object-contain opacity-90" />
+                  </div>
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.15em] text-gold-500">{CURRENT_PROCESS.team}</div>
+                    <div className="text-[10px] text-bone/40 mt-0.5">{t.currentLabel} · {CURRENT_PROCESS.season}</div>
+                  </div>
+                </div>
+                <div className="flex items-baseline gap-3">
+                  <div className="font-display text-5xl md:text-6xl font-black text-gold-400 tabular-nums leading-none">
+                    {CURRENT_PROCESS.highlight.rank}
+                  </div>
+                  <div className="font-display text-lg md:text-xl font-bold text-bone leading-tight">
+                    {lang === "en" ? CURRENT_PROCESS.highlight.en : CURRENT_PROCESS.highlight.es}
+                  </div>
+                </div>
+                <div className="mt-3 text-xs text-bone/50">
+                  {lang === "en" ? CURRENT_PROCESS.highlight.sub_en : CURRENT_PROCESS.highlight.sub_es}
+                </div>
+              </div>
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.2em] text-bone/40 mb-3">{t.leagueRank}</div>
+                <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
+                  {CURRENT_PROCESS.stats.map((st) => (
+                    <div key={st.es} className="bg-ink-900/50 rounded p-2 flex flex-col justify-between">
+                      <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 leading-tight min-h-[2.2em]">{lang === "en" ? st.en : st.es}</div>
+                      <div className="font-display text-2xl font-black text-gold-400 tabular-nums leading-none">{st.rank}</div>
+                      <div className="text-[10px] text-bone/60 mt-1 tabular-nums">{st.value}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Card GLOBAL primero */}
           <div className="bg-gradient-to-br from-gold-600/20 to-gold-700/10 p-6 md:p-8 border-2 border-gold-500/30 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-gold-500/5 rounded-full blur-3xl" />
