@@ -7,19 +7,73 @@ const AGUILAS = {
   playlists: [
     {
       id: "PLVbQKCfGL-q4",
-      count: 21,
+      videos: [
+        { id: "edFXH68Dq5Q", label: "DIM" },
+        { id: "FHrfojhRJ-s", label: "Once Caldas" },
+        { id: "DaSCudvQZ84", label: "Fortaleza CEIF" },
+        { id: "QsnDvd7pYVg", label: "Cúcuta Deportivo" },
+        { id: "wmCJWJ6S_YQ", label: "Deportes Tolima" },
+        { id: "_Z1TXbUKgYY", label: "Deportes Tolima · ocasiones" },
+        { id: "zWrIGqBJIbs", label: "Deportes Tolima · goles" },
+        { id: "6u6-WTxC-Zw", label: "Atlético Bucaramanga" },
+        { id: "PG2UxCsGELk", label: "Alianza FC" },
+        { id: "xl2MlYJq2cY", label: "Jaguares de Córdoba" },
+        { id: "ow97FDF6iDA", label: "Deportivo Cali" },
+        { id: "oxYYyNjfun4", label: "América de Cali" },
+        { id: "F9htrf66Hmo", label: "Deportivo Pereira" },
+        { id: "bk2IX4iMbQY", label: "Atlético Nacional" },
+        { id: "XOmmaoevVV0", label: "Internacional de Bogotá" },
+        { id: "yCSFpoxEk0I", label: "Boyacá Chicó FC" },
+        { id: "VDhZtYWBkCQ", label: "Millonarios FC" },
+        { id: "Ar2RM487zNw", label: "Llaneros FC" },
+        { id: "BzjATYPcq0s", label: "Deportivo Pasto" },
+        { id: "GTsWgOmOT-o", label: "Independiente Santa Fe" },
+      ],
       titulo: { es: "Análisis del rival", en: "Opposition analysis" },
       momento: { es: "Antes del partido", en: "Before the match" },
     },
     {
       id: "PLZT7HF7XZ5GU",
-      count: 19,
+      videos: [
+        { id: "-iBxxQXTuI8", label: "DIM" },
+        { id: "GHHK3nECfYU", label: "Once Caldas" },
+        { id: "DM8_X-jYjak", label: "Fortaleza CEIF" },
+        { id: "roLeDqvhbBU", label: "Cúcuta Deportivo" },
+        { id: "sdvI-thqkTY", label: "Junior FC" },
+        { id: "Xdxy4cat5FM", label: "Deportes Tolima" },
+        { id: "IXXM4UUoEJk", label: "Deportes Tolima - J15" },
+        { id: "6yAPEZDtXbU", label: "Atlético Bucaramanga" },
+        { id: "s6cSrMMDnuc", label: "Jaguares de Córdoba" },
+        { id: "Xq4MvEEZWSQ", label: "Deportivo Cali" },
+        { id: "BmsocYgrCsk", label: "América de Cali" },
+        { id: "8MHqKH9bIRY", label: "Deportivo Pereira" },
+        { id: "d-KxsJSB5uk", label: "Atlético Nacional" },
+        { id: "pv5G3JaHg08", label: "Internacional de Bogotá" },
+        { id: "Uce57QDygZE", label: "Boyacá Chicó FC" },
+        { id: "941AHgSQNN4", label: "Millonarios FC" },
+        { id: "pWQjH7Xl5OU", label: "Llaneros FC" },
+        { id: "dSywyGtsU0o", label: "Independiente Santa Fe" },
+      ],
       titulo: { es: "Planes de partido", en: "Match plans" },
       momento: { es: "Cómo lo vamos a jugar", en: "How we'll play it" },
     },
     {
       id: "PLL8q2WP1LhN0",
-      count: 16,
+      videos: [
+        { id: "DOxITDl9gLQ", label: "Once Caldas" },
+        { id: "VWmiCz72g3k", label: "Junior" },
+        { id: "pufAP3HM5tA", label: "Deportes Tolima" },
+        { id: "vUxuZzVfd6g", label: "Atlético Bucaramanga" },
+        { id: "jguRm_GOpxU", label: "Alianza FC" },
+        { id: "0zEd18wk5NQ", label: "Jaguares" },
+        { id: "05Vxkni5Bvg", label: "Deportivo Pereira" },
+        { id: "SsiU2p44Z_k", label: "Atlético Nacional" },
+        { id: "_xroPWUsmPY", label: "Boyacá Chicó FC" },
+        { id: "sKROGn6MgVg", label: "Millonarios FC" },
+        { id: "-jcZulSsTwo", label: "Llaneros FC" },
+        { id: "NilyGgTey9U", label: "Deportivo Pasto" },
+        { id: "8s6cIRWP2-A", label: "Independiente Santa Fe" },
+      ],
       titulo: { es: "Cumplimiento de consignas", en: "Tactical task compliance" },
       momento: { es: "Qué se hizo en cancha", en: "What happened on the pitch" },
     },
@@ -62,13 +116,20 @@ export default function UltimoProceso() {
   const t = COPY[lang];
   const [playing, setPlaying] = useState(false);
   const [active, setActive] = useState(null);
+  const [vid, setVid] = useState(null);
   const playerRef = useRef(null);
   const activeList = AGUILAS.playlists.find((p) => p.id === active);
-  const embedSrc = active
-    ? `https://www.youtube-nocookie.com/embed/videoseries?list=${active}&autoplay=1&rel=0`
+  const current = activeList ? activeList.videos.find((v) => v.id === vid) || activeList.videos[0] : null;
+  const embedSrc = current
+    ? (() => {
+        const i = activeList.videos.indexOf(current);
+        const queue = activeList.videos.slice(i).map((v) => v.id).join(",");
+        return `https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&rel=0&playlist=${queue}`;
+      })()
     : `https://www.youtube-nocookie.com/embed/${AGUILAS.main}?autoplay=1&rel=0`;
   const openList = (id) => {
     setActive(id);
+    setVid(null);
     setPlaying(true);
     playerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
@@ -131,12 +192,29 @@ export default function UltimoProceso() {
               <div className="flex flex-wrap items-center justify-between gap-3 px-5 md:px-6 py-4 border-t border-bone/10">
                 <div className="font-display text-lg md:text-xl font-bold text-bone">
                   {activeList ? activeList.titulo[lang] : t.mainTitle}
+                  {current && <span className="text-bone/50 font-sans font-normal text-sm ml-2">· vs {current.label}</span>}
                 </div>
                 {activeList && (
-                  <button type="button" onClick={() => setActive(null)} className="text-xs text-bone/50 hover:text-gold-400 transition-colors">
+                  <button type="button" onClick={() => { setActive(null); setVid(null); }} className="text-xs text-bone/50 hover:text-gold-400 transition-colors">
                     ← {t.mainTitle}
                   </button>
                 )}
+              </div>
+            )}
+            {activeList && (
+              <div className="px-5 md:px-6 pb-5 -mt-1">
+                <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]">
+                  {activeList.videos.map((v) => (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => setVid(v.id)}
+                      className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs border transition-colors ${current?.id === v.id ? "bg-gold-500/20 border-gold-500/60 text-gold-400" : "border-bone/15 text-bone/60 hover:text-bone hover:border-bone/40"}`}
+                    >
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </motion.div>
@@ -156,7 +234,7 @@ export default function UltimoProceso() {
                 <div className="flex items-start justify-between mb-6">
                   <div className="font-display text-4xl font-black text-gold-400/90 tabular-nums leading-none">0{i + 1}</div>
                   <div className="text-right">
-                    <div className="font-display text-2xl font-bold text-bone tabular-nums leading-none">{pl.count}</div>
+                    <div className="font-display text-2xl font-bold text-bone tabular-nums leading-none">{pl.videos.length}</div>
                     <div className="text-[10px] uppercase tracking-[0.18em] text-bone/40 mt-1">{t.videos}</div>
                   </div>
                 </div>
