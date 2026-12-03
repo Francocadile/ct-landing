@@ -1,9 +1,19 @@
 import { useState } from "react";
 import { MEDIA, CHANNEL_URL } from "../data/media";
+import { EJERCICIOS } from "../data/ejercicios.js";
 import { useLang, tx } from "../i18n/LanguageContext.jsx";
 
 const TAGS_PT = { "Sesión de entrenamiento": "Sessão de treino", "Juego posicional": "Jogo posicional", "Pretemporada · Águilas Doradas": "Pré-temporada · Águilas Doradas" };
 const tagTxt = (tag, lang) => (lang === "pt" ? TAGS_PT[tag] ?? tag : tag);
+
+const GRUPOS = [
+  { id: "todos", es: "Todos", en: "All", pt: "Todos" },
+  { id: "ofensiva", es: "Organización ofensiva", en: "Attacking organization", pt: "Organização ofensiva", cats: ["posesion", "progresion", "finalizacion"] },
+  { id: "defensiva", es: "Presión y organización defensiva", en: "Pressing and defensive organization", pt: "Pressão e organização defensiva", cats: ["presion", "defensa"] },
+];
+const ytId = (url) => (url.match(/[?&]v=([^&]+)/) || [])[1];
+const catsDe = (url) => EJERCICIOS.find((e) => e.id === ytId(url))?.cats ?? [];
+const MAS = { es: "Biblioteca de ejercicios con fichas", en: "Drill library with full cards", pt: "Biblioteca de exercícios com fichas" };
 
 const COPY = {
   es: {
@@ -113,6 +123,9 @@ export default function Media() {
   const t = (COPY[lang] ?? COPY.es);
   const title = (v) => tx(v, "title", lang);
   const [playing, setPlaying] = useState(null);
+  const [grupo, setGrupo] = useState("todos");
+  const g = GRUPOS.find((x) => x.id === grupo);
+  const lista = MEDIA.filter((v) => !g.cats || catsDe(v.url).some((c) => g.cats.includes(c)));
   return (
     <section id="media" className="bg-ink-900 py-24 md:py-36 border-t border-bone/10">
       <div className="container-x">
@@ -126,13 +139,23 @@ export default function Media() {
           </p>
         </div>
 
+        <div className="flex gap-2 overflow-x-auto pb-2 mb-8 -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
+          {GRUPOS.map((x) => (
+            <button key={x.id} type="button" onClick={() => setGrupo(x.id)}
+              className={`px-3.5 py-1.5 rounded-full text-sm border whitespace-nowrap transition-colors ${grupo === x.id ? "bg-gold-500 text-ink-900 border-gold-500 font-semibold" : "border-bone/15 text-bone/70 hover:text-gold-500"}`}>
+              {x[lang] ?? x.es}
+            </button>
+          ))}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {MEDIA.map((video) => (
+          {lista.map((video) => (
             <VideoCard key={video.url} video={video} title={title(video)} playing={playing === video.url} onPlay={() => setPlaying(video.url)} />
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a href="/ejercicios" className="btn-gold text-sm">{MAS[lang] ?? MAS.es} →</a>
           <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">{t.canal}</a>
         </div>
       </div>

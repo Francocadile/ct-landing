@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import Recorrido90 from "../components/Recorrido90.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
@@ -73,6 +73,12 @@ export default function Hero() {
   const { lang } = useLang();
   const t = (COPY[lang] ?? COPY.es);
   const [tour, setTour] = useState(false);
+  useEffect(() => {
+    const chk = () => { if (window.location.hash === "#tour") { setTour(true); history.replaceState(null, "", "/"); } };
+    chk();
+    window.addEventListener("hashchange", chk);
+    return () => window.removeEventListener("hashchange", chk);
+  }, []);
 
   const flecha = (
     <svg viewBox="0 0 160 60" className="w-full h-auto overflow-visible" fill="none" aria-hidden="true">

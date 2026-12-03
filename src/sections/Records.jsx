@@ -76,7 +76,13 @@ function Rank({ value, className = "" }) {
 export default function Records() {
   const { lang } = useLang();
   const t = (COPY[lang] ?? COPY.es);
-  const allRecords = RECORDS;
+  const [rolF, setRolF] = useState("todos");
+  const ROLES_F = [
+    { id: "todos", es: "Todos", en: "All", pt: "Todos" },
+    { id: "dt", es: "Como entrenador principal", en: "As head coach", pt: "Como treinador principal" },
+    { id: "at", es: "Como asistente técnico", en: "As assistant coach", pt: "Como auxiliar técnico" },
+  ];
+  const allRecords = RECORDS.filter((r) => rolF === "todos" || (rolF === "at") === /Asistente/.test(r.role));
   const [todosLogros, setTodosLogros] = useState(false);
   const [todasTemp, setTodasTemp] = useState(false);
 
@@ -104,6 +110,16 @@ export default function Records() {
           <h2 className="display-2 text-[clamp(2rem,4.5vw,3.5rem)] text-bone leading-[1.05]">
             {t.title}
           </h2>
+        </div>
+
+        {/* Filtro por rol */}
+        <div className="flex gap-2 overflow-x-auto pb-2 mb-6 -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
+          {ROLES_F.map((x) => (
+            <button key={x.id} type="button" onClick={() => setRolF(x.id)}
+              className={`px-3.5 py-1.5 rounded-full text-sm border whitespace-nowrap transition-colors ${rolF === x.id ? "bg-gold-500 text-ink-900 border-gold-500 font-semibold" : "border-bone/15 text-bone/70 hover:text-gold-500"}`}>
+              {x[lang] ?? x.es}
+            </button>
+          ))}
         </div>
 
         {/* Grid de TODOS los logros */}

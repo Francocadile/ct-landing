@@ -2,6 +2,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header.jsx";
+import Seo from "./components/Seo.jsx";
 import Home from "./Home.jsx";
 import StaffProfile from "./pages/StaffProfile.jsx";
 import BlogIndex from "./pages/BlogIndex.jsx";
@@ -17,11 +18,14 @@ import AguilasDoradasProyecto from "./pages/AguilasDoradasProyecto.jsx";
 import ManualModelo from "./pages/ManualModelo.jsx";
 import Protagonistas from "./pages/ElArteDeSerProtagonistas.jsx";
 import ModeloPage from "./pages/ModeloPage.jsx";
+import CVPage from "./pages/CVPage.jsx";
+import EjerciciosPage from "./pages/EjerciciosPage.jsx";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Header />
+      <Seo />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/santos-laguna-proyecto-2026" element={<SantosLaguna />} />
@@ -30,6 +34,8 @@ export default function App() {
         <Route path="/junior-proyecto-2026" element={<JuniorProyecto />} />
         <Route path="/aguilas-doradas-proyecto-2026" element={<AguilasDoradasProyecto />} />
         <Route path="/modelo" element={<ModeloPage />} />
+        <Route path="/cv" element={<CVPage />} />
+        <Route path="/ejercicios" element={<EjerciciosPage />} />
         <Route path="/manual-modelo" element={<ManualModelo />} />
         <Route path="/el-arte-de-ser-protagonistas" element={<Protagonistas />} />
         <Route path="/dossier-bolivar-2025" element={<DossierBolivar />} />
