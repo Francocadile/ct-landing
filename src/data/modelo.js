@@ -43,6 +43,25 @@ export const objetivosBEn = [
 export const definicionModeloEn =
   "We understand a game model as the collective behaviors that guide our identity as a team.";
 
+export const objetivosAPt = [
+  "Melhorar a qualidade de cada posição e de cada jogador.",
+  "Intensificar as ações técnicas e individuais de cada jogador.",
+  "Implementar atividades com exercícios situacionais, desenvolvidos com base no nosso modelo de jogo.",
+  "Encontrar nossa própria identidade como equipe, com base nas características dos jogadores e da própria instituição.",
+  "Implementar uma mentalidade vencedora e jogar de igual para igual em todos os estádios, confiando no nosso jogo, o que nos permite vencer em qualquer cenário.",
+];
+
+export const objetivosBPt = [
+  "Fomentar a competitividade e a responsabilidade para melhorar o rendimento e o crescimento, tanto pessoal quanto coletivo.",
+  "Promover a comunicação e a autocrítica para um melhor planejamento do treinamento.",
+  "Maximizar os pontos fortes e acrescentar opções para a resolução de problemas, buscando profissionalismo, uma preparação adequada e eficácia.",
+  "Criar sessões adaptadas às necessidades da equipe e analisar os próximos adversários, organizando os dias da semana conforme a competição (nacional ou internacional).",
+  "Oferecer desenvolvimento esportivo socioeducativo.",
+];
+
+export const definicionModeloPt =
+  "Entendemos um modelo de jogo como os comportamentos coletivos que guiam nossa identidade como equipe.";
+
 export const juegoDePosicion = {
   cita:
     "El Juego de Posición consiste en obtener ventajas en base a un ordenamiento estructural y para ello se deben cumplir varios criterios conceptuales. Un correcto ordenamiento permite progresar en el juego.",

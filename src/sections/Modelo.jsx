@@ -5,6 +5,9 @@ import {
   objetivosAEn,
   objetivosBEn,
   definicionModeloEn,
+  objetivosAPt,
+  objetivosBPt,
+  definicionModeloPt,
   juegoDePosicion,
   fasesJuego,
   principiosJuego,
@@ -31,6 +34,15 @@ const NAV_ITEMS = {
     { id: "juego-posicion", label: "Positional Play" },
     { id: "fases", label: "Phases of Play" },
     { id: "principios-juego", label: "Principles of Play" },
+  ],
+  pt: [
+    { id: "principios", label: "Objetivos & Princípios" },
+    { id: "mapa-conceptual", label: "Mapa Conceitual" },
+    { id: "protocolo", label: "Protocolo Operacional" },
+    { id: "semana-tipo", label: "Semana tipo" },
+    { id: "juego-posicion", label: "Jogo de Posição" },
+    { id: "fases", label: "Fases do jogo" },
+    { id: "principios-juego", label: "Princípios de jogo" },
   ],
 };
 
@@ -503,15 +515,244 @@ const COPY = {
     principiosIntroPre: "The attacking and defensive principles are detailed in the",
     principiosLink: "Methodology Concept Map",
   },
+  pt: {
+    eyebrow: "Metodologia",
+    title: "Modelo de jogo",
+    intro:
+      "Base conceitual e metodológica da comissão técnica. Como treinamos, o que priorizamos e por quê.",
+    foundationLabel: "Manual da Equipe · Princípios",
+    foundationTitle:
+      "O princípio mais profundo e determinante do jogo de posição é a ocupação racional do espaço para gerar superioridades constantes.",
+    foundationItalic: "Tudo nasce aí.",
+    foundationDesc:
+      "O verdadeiro núcleo do modelo está em como a equipe distribui seus jogadores para manipular e vulnerar a estrutura adversária.",
+    objGeneralesI: "Objetivos gerais I",
+    objGeneralesII: "Objetivos gerais II",
+    verManual: "Ver o Manual Completo",
+    mapaEyebrow: "Sistema completo",
+    mapaTitle: (
+      <>
+        Mapa Conceitual —<br />
+        <span className="text-gold-500">Metodologia Integrada Estrutural</span>
+      </>
+    ),
+    mapaIntro:
+      "Treinamos o jogo a partir do jogo, otimizando a estrutura do jogador para sustentar e potencializar seu rendimento dentro do modelo.",
+    ideaCentralTitle: "Ideia Central",
+    ideaCentralDesc:
+      "O todo é um sistema inter-relacionado: quando muda uma parte, muda todo o sistema. Cada decisão, tarefa, carga ou estímulo impacta o comportamento global e o rendimento do jogador e da equipe.",
+    entIntegradoLabel: "2. Treinamento Integrado",
+    entIntegradoDesc: "O jogo é o meio e o fim do treinamento.",
+    tareasJuegoTitle: "Tarefas de Jogo (Integradas)",
+    tareasJuegoItems: [
+      "Representativas do modelo",
+      "Com oposição real",
+      "Com tomada de decisão",
+      "Com transferência para a partida",
+    ],
+    manipVariablesTitle: "Manipulação de Variáveis",
+    manipVariablesItems: [
+      "Espaço · Tempo · Regras",
+      "Nº de jogadores · Objetivos",
+      "Recursos",
+    ],
+    objetivoTitle: "Objetivo",
+    objetivoDesc:
+      "Gerar comportamentos específicos do modelo com transferência para a partida.",
+    transferTitle: "Transferência para a Partida",
+    transferDesc:
+      "Tudo o que é treinado deve ter um objetivo claro e uma transferência direta para o jogo real.",
+    areaFisicaLabel: "4. Área Física Integrada ao Modelo",
+    areaFisicaDesc:
+      "A área física não trabalha de forma isolada. Está a serviço do modelo e do jogador.",
+    trabajoCampoTitle: "Trabalho em Campo",
+    trabajoCampoItems: [
+      "Capacidades condicionais",
+      "Velocidade · Resistência",
+      "Potência · Agilidade",
+    ],
+    trabajoGymTitle: "Trabalho na Academia",
+    trabajoGymItems: [
+      "Força e potência",
+      "Prevenção de lesões",
+      "Estabilidade e mobilidade",
+    ],
+    objetivosLabel: "Objetivos:",
+    objetivosListInline:
+      "Integração, Especificidade, Prevenção, Otimização, Transferência",
+    modeloJuegoLabel: "1. Modelo de Jogo",
+    modeloJuegoTitle: "Nossa identidade e a forma como entendemos o jogo",
+    orgOfensivaTitle: "Organização Ofensiva",
+    orgOfensivaSub: "(Princípios com a posse)",
+    ofensiva1:
+      'Dominar o jogo por meio da posse (saídas, reinícios). "Se eu tenho a bola, o adversário não a tem; portanto, não pode me atacar" (J. Cruyff).',
+    ofensiva2: "Encontrar vantagens táticas a partir das nossas estruturas.",
+    ofensiva3:
+      "Dinâmicas no último terço para sermos profundos e imprevisíveis ao gerar situações de gol.",
+    orgDefensivaTitle: "Organização Defensiva",
+    orgDefensivaSub: "(Princípios na recuperação)",
+    defensiva1:
+      "Pressionar para forçar erros adversários e/ou recuperar a bola o quanto antes.",
+    defensiva2:
+      "Redução constante de espaços para minimizar o tempo e o espaço que o adversário tem para decidir.",
+    defensiva3:
+      "Princípios fundamentais de defesa no nosso próprio campo bem aplicados: fechamento de espaços, coberturas, comportamento do jogador mais distante.",
+    tomaDecisionesTitle: "6. Tomada de Decisão (Eixo do Sistema)",
+    tomaDecisionesDesc:
+      "Transformamos a informação em decisões que melhoram o rendimento.",
+    planificacionLabel: "3. Planejamento e Gestão da Carga",
+    planificacionDesc: "Planejamos, dosamos e ajustamos conforme o contexto.",
+    microcicloTitle: "Microciclo Estrutural (Microdosagem)",
+    microdosisTitle: "Microdosagem (Microdoses)",
+    microdosisItems: [
+      "Estímulos frequentes e em pequenas doses",
+      "Alta frequência — Baixo impacto acumulado",
+      "Sustentamos níveis sem gerar fadiga excessiva",
+      "Integração diária das cargas dentro das tarefas",
+    ],
+    gestionCargaTitle: "Gestão da Carga",
+    gestionCargaItems: [
+      "Equilíbrio entre carga e recuperação",
+      "Controle da fadiga aguda e crônica",
+      "Adaptação ao calendário, ao adversário e ao contexto",
+    ],
+    factoresTitle: "Fatores a Considerar",
+    factoresDesc:
+      "Estado do jogador · Adversário · Calendário · Viagens · Clima · Objetivos da semana",
+    evaluacionLabel: "5. Avaliação e Controle",
+    evaluacionDesc: "Medimos para compreender, prevenir e tomar decisões.",
+    evaluacionCards: [
+      { title: "Carga Externa (GPS)", items: ["Distâncias", "Velocidades", "Acelerações", "Desacelerações", "Player Load"] },
+      { title: "Carga Interna (Bem-estar)", items: ["Fadiga", "Estresse", "Sono", "Dor muscular", "Humor"] },
+      { title: "Estado Neuromuscular", items: ["CMJ", "Força", "Potência", "Assimetrias", "Rigidez"] },
+      { title: "Análise Tática e Técnica", items: ["Comportamentos", "Padrões de jogo", "Eficácia", "Tomada de decisão", "Rendimento coletivo"] },
+    ],
+    cicloTitle: "7. Lógica do Sistema (Ciclo Contínuo)",
+    cicloSteps: [
+      { label: "Estimular", desc: "Aplicamos estímulos por meio do jogo e das tarefas" },
+      { label: "Medir", desc: "Coletamos dados objetivos e subjetivos do jogador" },
+      { label: "Analisar", desc: "Interpretamos a informação segundo o modelo, o contexto e o objetivo" },
+      { label: "Ajustar", desc: "Tomamos decisões e modificamos o que for necessário" },
+      { label: "Melhorar", desc: "Buscamos a melhor versão do jogador e da equipe de forma sustentável" },
+    ],
+    objetivoFinalLabel: "8. Objetivo Final",
+    jugadorTitle: "Jogador",
+    jugadorItems: ["Mais forte", "Mais inteligente", "Mais disponível", "Menos lesionado"],
+    equipoTitle: "Equipe",
+    equipoItems: ["Mais consistente", "Mais competitiva", "Mais eficaz", "Com identidade clara"],
+    rendimientoSostenible: "Rendimento sustentável dentro do modelo de jogo",
+    protocoloEyebrow: "Metodologia",
+    protocoloTitle: (
+      <>
+        Protocolo operacional<br />
+        <span className="italic text-gold-500">da sessão.</span>
+      </>
+    ),
+    protocoloIntro:
+      "Dinâmica completa desde a chegada ao centro de treinamento até o encerramento do dia. Primeira Divisão.",
+    fase1Label: "Fase 1",
+    fase1Title: "Pré-Treino",
+    fase2Label: "Fase 2",
+    fase2Title: "Treino em Campo",
+    fase3Label: "Fase 3",
+    fase3Title: "Pós-Treino",
+    fase4Label: "Fase 4",
+    fase4Title: "Pós-Sessão da Comissão",
+    preEntTitle: "Pré-Treino",
+    preEntSub: "Coordenação e preparação da comissão",
+    llegadaStaffTitle: "Chegada da Comissão (-2:00 h)",
+    llegadaStaffItems: [
+      "Coordenação com os roupeiros para a montagem do campo",
+      "Distribuição de materiais",
+      "Revisão do planejamento do dia",
+    ],
+    llegadaStaffResp: "Responsáveis: PF + 2º PF + Auxiliares + Roupeiros",
+    reunionMedicaTitle: "Reunião com o Departamento Médico",
+    reunionMedicaItems: [
+      "Novidades do dia",
+      "Estado dos jogadores",
+      "Adaptações necessárias",
+    ],
+    reunionMedicaResp: "Participam: Treinador + PF + 2º PF + Fisioterapeuta + Médico",
+    preSesionTitle: "Pré-Sessão Individual",
+    preSesionItems: [
+      "Ativação individual no OpenBase",
+      "Rotina já carregada",
+      "Vídeo pré-treino (opcional)",
+    ],
+    preSesionResp: "Supervisão: 2º PF (cumprimento)",
+    campoTitle: "Treino em Campo",
+    campoSub: "5 blocos técnico-táticos integrados",
+    campoPrincipioLabel: "Princípio central:",
+    campoPrincipioDesc:
+      "Todo o treino é governado pelo conteúdo técnico-tático do dia. O físico, o tático e o técnico estão integrados em uma mesma lógica.",
+    bloques: [
+      { num: 1, title: "Ativação", desc: "Preparar o jogador de forma integral" },
+      { num: 2, title: "Aquisição", desc: "Desenvolver capacidades técnicas" },
+      { num: 3, title: "Jogo Orientado", desc: "Integrar o físico com o tático" },
+      { num: 4, title: "Jogo Específico", desc: "Aplicar e consolidar conteúdos" },
+      { num: 5, title: "Otimização", desc: "Ajustar, completar e reforçar" },
+    ],
+    postEntTitle: "Pós-Treino",
+    postEntSub: "Recuperação, nutrição e físico",
+    fuerzaTitle: "Força (OpenBase)",
+    fuerzaItems: [
+      "Sessão de força específica individual obrigatória",
+      "Supervisão: 2º PF (cumprimento)",
+    ],
+    recuperacionTitle: "Recuperação & Nutrição",
+    recuperacionItems: [
+      "Suplementação pós-treino",
+      "Coordenação da alimentação (almoço)",
+      "Responsáveis: Nutricionista + Cozinha + Fisioterapeutas",
+    ],
+    postStaffLabel: "Comissão",
+    postStaffTitle: "Reunião Técnica Pós-Sessão",
+    postStaffSub: "Análise, correção e planejamento",
+    postStaffCards: [
+      "Análise da sessão — Dados físicos",
+      "Vídeo tático",
+      "Correção de erros",
+    ],
+    postStaffResp: "Participam: Treinador + PF + 2º PF + Auxiliares | Analistas de vídeo",
+    sistemaIntegradoLabel: "Sistema integrado",
+    sistemaIntegradoDesc:
+      " para maximizar o rendimento, cuidar do jogador e alcançar a excelência esportiva.",
+    juegoPosEyebrow: "Fundamento tático",
+    juegoPosTitle: "Jogo de Posição",
+    juegoPosCita:
+      '"O jogo de posição é uma forma conceitual de jogar este esporte: sendo protagonistas e jogando com intenção. Ocupação correta dos espaços, avanço da bola e geração de superioridades."',
+    juegoPosAutor: "— Flavio Robatto",
+    leerEnsayo: "Ler o ensaio completo",
+    sbCode: "SB",
+    sbTitle: "Sistema Base",
+    fdCode: "FD",
+    fdTitle: "Fase Defensiva",
+    ipCode: "IP",
+    ipTitle: "Saída e Progressão",
+    fasesEyebrow: "Organização",
+    fasesTitle: "Fases do jogo",
+    faseIniciacionLabel: "Fase 1",
+    faseIniciacionTitle: "Saída",
+    faseCreacionLabel: "Fase 2",
+    faseCreacionTitle: "Criação",
+    faseFinalizacionLabel: "Fase 3",
+    faseFinalizacionTitle: "Finalização",
+    faseFinalizacionFormacion: "1-2-3-2-3 avançado",
+    principiosEyebrow: "Resumo",
+    principiosTitle: "Princípios de jogo",
+    principiosIntroPre: "Os princípios ofensivos e defensivos estão detalhados no",
+    principiosLink: "Mapa Conceitual da Metodologia",
+  },
 };
 
 export default function Modelo() {
   const { lang } = useLang();
   const t = (COPY[lang] ?? COPY.es);
-  const navItems = NAV_ITEMS[lang];
-  const objetivosA = lang === "en" ? objetivosAEn : objetivosAEs;
-  const objetivosB = lang === "en" ? objetivosBEn : objetivosBEs;
-  const definicionModelo = lang === "en" ? definicionModeloEn : definicionModeloEs;
+  const navItems = NAV_ITEMS[lang] ?? NAV_ITEMS.es;
+  const objetivosA = lang === "en" ? objetivosAEn : lang === "pt" ? objetivosAPt : objetivosAEs;
+  const objetivosB = lang === "en" ? objetivosBEn : lang === "pt" ? objetivosBPt : objetivosBEs;
+  const definicionModelo = lang === "en" ? definicionModeloEn : lang === "pt" ? definicionModeloPt : definicionModeloEs;
   return (
     <section id="modelo" className="bg-ink-900 relative">
       {/* Subnav sticky */}
