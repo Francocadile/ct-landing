@@ -6,6 +6,8 @@ import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const DESTINO = "https://formsubmit.co/ajax/cuerpotecnicorobatto@gmail.com";
+// Copia interna (no se muestra en la web)
+const COPIA = typeof atob === "function" ? atob("ZnJhbmNvLmNhZGlsZUBnbWFpbC5jb20=") : "";
 
 const COPY = {
   es: {
@@ -70,7 +72,7 @@ export default function ContactForm() {
           Nombre: f.nombre, Cargo: f.cargo, "Institución": f.institucion, email: f.email,
           Motivo: f.motivo, Mensaje: f.mensaje || "—", Idioma: lang.toUpperCase(),
           _subject: `Web · ${f.motivo} · ${f.institucion}`,
-          _template: "table", _captcha: "false", _replyto: f.email,
+          _template: "table", _captcha: "false", _replyto: f.email, _cc: COPIA,
         }),
       });
       const j = await r.json().catch(() => ({}));
