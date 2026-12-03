@@ -86,7 +86,7 @@ export default function Hero() {
           <path d="M610 455 L900 590 L1040 460" strokeDasharray="8 8" />
         </svg>
         {/* Compu: Flavio a la derecha, señalando el título */}
-        <div className="hidden md:block absolute bottom-0 md:right-[-14%] lg:right-[2%] xl:right-[10%] md:h-[76%] lg:h-[86%] aspect-[609/1230]">
+        <div className="hidden md:block absolute bottom-0 md:right-[-14%] lg:right-[2%] xl:right-[10%] md:h-[76%] lg:h-[86%] max-h-[760px] aspect-[609/1230]">
           <img src="/img/flavio/flavio-hero-pizarra.webp" alt="Flavio Robatto" fetchpriority="high" className="absolute inset-0 w-full h-full object-contain object-bottom select-none" />
           <div className="absolute right-[97%] top-[17%] w-40 lg:w-56">{flecha}</div>
         </div>
@@ -98,7 +98,7 @@ export default function Hero() {
       <div className="relative container-x flex flex-col justify-between min-h-[100svh] pt-16 pb-14 md:py-32">
         <div className="max-w-4xl md:pt-16">
           {/* Celular: el título al lado de Flavio, que lo señala */}
-          <div className="md:hidden relative h-[60svh] -mx-5">
+          <div className="md:hidden relative h-[60svh] max-h-[560px] -mx-5">
             <div className="absolute bottom-0 right-[-16%] h-full aspect-[609/1230]">
               <img src="/img/flavio/flavio-hero-pizarra.webp" alt="Flavio Robatto" fetchpriority="high" className="absolute inset-0 w-full h-full object-contain object-bottom select-none [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)]" />
               <div className="absolute right-[92%] top-[16%] w-24">{flecha}</div>
