@@ -68,8 +68,10 @@ export const juegoDePosicion = {
   autor: "Flavio Robatto",
   sistemas: [
     { code: "SB", nombre: "Sistema Base", formacion: "1-4-3-3", img: "/img/modelo/sb-1433.png" },
-    { code: "FD", nombre: "Fase Defensiva", formacion: "1-4-1-4-1", img: "/img/modelo/fd-14141.png" },
     { code: "IP", nombre: "Inicio y Progresión", formacion: "1-2-3-2-3", img: "/img/modelo/ip-12323.png" },
+    { code: "AT", nombre: "Ataque en 3-2-2-3", formacion: "1-3-2-2-3" },
+    { code: "FD", nombre: "Fase Defensiva", formacion: "1-4-1-4-1", img: "/img/modelo/fd-14141.png" },
+    { code: "FD2", nombre: "Defensa en 4-4-2", formacion: "1-4-4-2" },
   ],
 };
 

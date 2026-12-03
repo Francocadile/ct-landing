@@ -9,6 +9,10 @@ const SISTEMAS = {
   SB: [[40,190],[150,330],[130,240],[130,140],[150,50],[240,190],[310,270],[310,110],[450,330],[470,190],[450,50]],
   IP: [[40,190],[235,330],[130,250],[130,130],[235,50],[215,190],[345,255],[345,125],[480,345],[490,190],[480,35]],
   FD: [[40,190],[125,320],[115,235],[115,145],[125,60],[185,190],[255,240],[255,140],[250,335],[330,190],[250,45]],
+  // 1-3-2-2-3: línea de 3, doble pivote, dos interiores entre líneas y tres arriba (el más usado en los planes de partido)
+  AT: [[40,190],[140,305],[125,190],[140,75],[235,135],[235,245],[355,265],[355,115],[470,345],[490,190],[470,35]],
+  // 1-4-4-2 defensivo: dos líneas de cuatro y dos puntas que inician la presión
+  FD2: [[40,190],[125,320],[115,235],[115,145],[125,60],[205,235],[300,245],[205,145],[220,335],[310,150],[220,45]],
 };
 
 const FASES = [
@@ -38,7 +42,7 @@ const BALON_PERDIDO = [515, 255];
 
 const PZ_EXTRA = {
   en: {
-    sis: { SB: "Base system", FD: "Defensive phase", IP: "Build-up and progression" },
+    sis: { SB: "Base system", FD: "Defensive phase", IP: "Build-up and progression", AT: "Attack in 3-2-2-3", FD2: "Defending in 4-4-2" },
     fases: [
       { titulo: "Progression in build-up", texto: "Good positioning makes progression easier by drawing opponents in, which opens up space behind their pressure. The player on the ball then has several solutions and gives his teammates an advantage." },
       { titulo: "Progression in creation", texto: "We must progress by breaking opposition lines; that requires different heights, positioning between the lines and maximum width. This creates more space and pulls the opponent out of shape." },
@@ -46,7 +50,7 @@ const PZ_EXTRA = {
     ],
   },
   pt: {
-    sis: { SB: "Sistema base", FD: "Fase defensiva", IP: "Saída e progressão" },
+    sis: { SB: "Sistema base", FD: "Fase defensiva", IP: "Saída e progressão", AT: "Ataque em 3-2-2-3", FD2: "Defesa em 4-4-2" },
     fases: [
       { titulo: "Progressão na saída", texto: "O bom posicionamento facilita a progressão ao atrair adversários, o que amplia o espaço às costas da pressão. Assim, o portador tem várias soluções e oferece vantagens aos companheiros." },
       { titulo: "Progressão na criação", texto: "Devemos progredir superando linhas adversárias; para isso é imprescindível ter diferentes alturas, posicionamento entre linhas e a maior amplitude. Com isso obtemos mais espaços e desorganizamos o adversário." },
@@ -69,6 +73,8 @@ const COPY = {
       SB: "La estructura de referencia desde la que se ordena el equipo.",
       IP: "Los laterales se meten, se forma la línea de 3 y dos interiores entre líneas para superar la presión.",
       FD: "Bloque compacto: defender corriendo hacia adelante y reducir espacios hacia el balón.",
+      AT: "Línea de 3 atrás, doble pivote y dos interiores entre líneas: la estructura más usada en nuestros planes de partido.",
+      FD2: "Dos líneas de cuatro y dos puntas que orientan la presión. Una alternativa defensiva según el rival.",
     },
   },
   en: {
@@ -84,6 +90,8 @@ const COPY = {
       SB: "The reference structure from which the team organizes itself.",
       IP: "Full-backs tuck in, a back three forms and two interiors sit between the lines to beat the press.",
       FD: "Compact block: defend running forward and close spaces towards the ball.",
+      AT: "A back three, a double pivot and two interiors between the lines: the structure we use most in our match plans.",
+      FD2: "Two banks of four and two strikers who steer the press. A defensive alternative depending on the opponent.",
     },
   },
   pt: {
@@ -99,6 +107,8 @@ const COPY = {
       SB: "A estrutura de referência a partir da qual a equipe se organiza.",
       IP: "Os laterais fecham por dentro, forma-se uma linha de três e dois interiores se colocam entre linhas para superar a pressão.",
       FD: "Bloco compacto: defender correndo para frente e fechar espaços em direção à bola.",
+      AT: "Linha de 3 atrás, dois volantes e dois meias entre linhas: a estrutura mais usada nos nossos planos de jogo.",
+      FD2: "Duas linhas de quatro e dois atacantes que orientam a pressão. Uma alternativa defensiva conforme o adversário.",
     },
   },
 };
