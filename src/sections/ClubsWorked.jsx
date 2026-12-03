@@ -91,7 +91,7 @@ export default function ClubsWorked() {
               <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full border border-bone/50" />{t.at}</span>
             </div>
           </div>
-          <div ref={tl} className="relative overflow-x-auto pb-4 [scrollbar-width:thin]">
+          <div ref={tl} className="hidden md:block relative overflow-x-auto pb-4 [scrollbar-width:thin]">
             <ol className="relative flex min-w-max gap-0">
               <div className="absolute left-0 right-0 top-[38px] h-px bg-gradient-to-r from-bone/10 via-gold-500/50 to-gold-500" />
               {FLAVIO_TIMELINE.map((c, i) => {
@@ -116,6 +116,29 @@ export default function ClubsWorked() {
               })}
             </ol>
           </div>
+
+          {/* Celular: vertical, del presente hacia atrás */}
+          <ol className="md:hidden relative border-l border-gold-500/30 ml-3 space-y-5">
+            {[...FLAVIO_TIMELINE].reverse().map((c) => {
+              const y1 = String(c.start).slice(0, 4);
+              const y2 = c.end ? String(c.end).slice(0, 4) : null;
+              const dt = c.role === "Director Técnico";
+              const actual = !c.end;
+              return (
+                <li key={c.team + c.start} className="relative pl-6">
+                  <span className={`absolute -left-[7px] top-4 w-3.5 h-3.5 rounded-full ${dt ? "bg-gold-500" : "bg-ink-900 border border-bone/50"} ${actual ? "ring-4 ring-gold-500/25" : ""}`} />
+                  <div className={`flex items-center gap-3 rounded-xl p-3 ${actual ? "bg-ink-800 ring-1 ring-gold-500/40" : "bg-ink-950 ring-1 ring-bone/10"}`}>
+                    <img src={c.logo} alt="" className="w-9 h-9 object-contain flex-shrink-0" loading="lazy" />
+                    <div className="min-w-0">
+                      <div className={`text-sm font-semibold leading-tight ${actual ? "text-gold-400" : "text-bone"}`}>{c.team}</div>
+                      <div className="text-[11px] text-bone/45 mt-0.5">{dt ? t.dt : t.at} · {c.country}</div>
+                    </div>
+                    <div className="ml-auto text-[11px] tabular-nums text-bone/50 text-right flex-shrink-0">{y1}{y2 && y2 !== y1 ? `–${y2.slice(2)}` : ""}{actual ? <div className="text-gold-400">{t.hoy}</div> : null}</div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

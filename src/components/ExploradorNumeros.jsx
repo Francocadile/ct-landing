@@ -50,7 +50,26 @@ export default function ExploradorNumeros() {
       </div>
 
       <div className="rounded-2xl border border-bone/10 bg-ink-800 p-5 md:p-8">
-        <div className="relative h-56 md:h-64 flex items-end gap-2 md:gap-4">
+        {/* Celular: barras horizontales, de la más reciente a la más antigua */}
+        <div className="md:hidden space-y-2.5">
+          {[...temporadas].reverse().map((s) => {
+            const on = !club || club === s.team;
+            return (
+              <div key={s.team + s.year} className={`flex items-center gap-3 transition-opacity ${on ? "" : "opacity-30"}`}>
+                <img src={s.logo} alt="" className="w-6 h-6 object-contain flex-shrink-0" />
+                <div className="w-14 flex-shrink-0">
+                  <div className="text-[11px] text-bone/70 tabular-nums leading-tight">{String(s.year).replace("2025 - 2026", "25-26")}</div>
+                  <div className="text-[9px] text-bone/35 tabular-nums">{s.pj} {t.pj}</div>
+                </div>
+                <div className="flex-1 h-2.5 rounded-full bg-bone/5 overflow-hidden">
+                  <div className="h-full rounded-full bg-gradient-to-r from-gold-700 to-gold-400" style={{ width: `${s.eff}%` }} />
+                </div>
+                <div className="w-10 text-right text-sm font-bold tabular-nums text-gold-400">{s.eff}%</div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="hidden md:flex relative h-56 md:h-64 items-end gap-2 md:gap-4">
           {[25, 50, 75].map((g) => (
             <div key={g} className="absolute left-0 right-0 border-t border-dashed border-bone/10" style={{ bottom: `${g}%` }}>
               <span className="absolute -top-2.5 left-0 text-[9px] text-bone/30 tabular-nums">{g}%</span>
@@ -77,8 +96,8 @@ export default function ExploradorNumeros() {
             );
           })}
         </div>
-        <div className="h-16" />
-        <p className="text-[11px] text-bone/40 border-t border-bone/10 pt-4">{t.nota}</p>
+        <div className="hidden md:block h-16" />
+        <p className="mt-5 md:mt-0 text-[11px] text-bone/40 border-t border-bone/10 pt-4">{t.nota}</p>
       </div>
     </div>
   );

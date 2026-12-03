@@ -9,6 +9,7 @@ const NAV = [
   { es: "El juego",       en: "The game",    href: "/#el-juego" },
   { es: "Rendimiento",    en: "Performance", href: "/#records" },
   { es: "Método",         en: "Method",      href: "/#metodo" },
+  { es: "OpenBase",       en: "OpenBase",    href: "/#openbase" },
   { es: "Videos",         en: "Videos",      href: "/#videos" },
   { es: "Modelo",         en: "Model",       href: "/modelo" },
   { es: "Manual",         en: "Manual",      href: "/manual-modelo" },

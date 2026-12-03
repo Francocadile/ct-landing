@@ -1,5 +1,6 @@
 import { RECORDS, SEASONS, CURRENT_PROCESS } from "../data/results";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import { useState } from "react";
 import ExploradorNumeros from "../components/ExploradorNumeros.jsx";
 
 const COPY = {
@@ -17,6 +18,8 @@ const COPY = {
     dg: "DG",
     avg: "Prom",
     perGame: "gol/p",
+    verTodos: "Ver todos los logros",
+    verTemp: "Ver todas las temporadas",
     currentLabel: "Proceso actual",
     leagueRank: "Ranking en la liga",
   },
@@ -34,6 +37,8 @@ const COPY = {
     dg: "GD",
     avg: "Avg",
     perGame: "goals/g",
+    verTodos: "See all records",
+    verTemp: "See all seasons",
     currentLabel: "Current process",
     leagueRank: "League ranking",
   },
@@ -53,6 +58,8 @@ export default function Records() {
   const { lang } = useLang();
   const t = COPY[lang];
   const allRecords = RECORDS;
+  const [todosLogros, setTodosLogros] = useState(false);
+  const [todasTemp, setTodasTemp] = useState(false);
 
   // Todas las temporadas individuales
   const seasonStats = SEASONS.filter(s => s.team !== "GLOBAL PROCESO");
@@ -85,7 +92,7 @@ export default function Records() {
           {allRecords.map((record, idx) => (
             <div
               key={record.title + record.year + idx}
-              className="bg-ink-800 hover:bg-ink-700 transition-colors p-6 md:p-8"
+              className={`bg-ink-800 hover:bg-ink-700 transition-colors p-6 md:p-8 ${idx > 3 && !todosLogros ? "hidden md:block" : ""}`}
             >
               <div className="flex items-start gap-5">
                 <div className="w-14 h-14 flex-shrink-0 bg-ink-900 rounded-xl flex items-center justify-center ring-1 ring-bone/10">
@@ -117,6 +124,10 @@ export default function Records() {
             </div>
           ))}
         </div>
+
+        {!todosLogros && allRecords.length > 4 && (
+          <button type="button" onClick={() => setTodosLogros(true)} className="md:hidden -mt-10 mb-16 w-full btn-ghost justify-center text-sm">{t.verTodos} ({allRecords.length})</button>
+        )}
 
         {/* Cuerpo técnico en números */}
         <div className="max-w-3xl mb-10">
@@ -215,7 +226,7 @@ export default function Records() {
           </div>
 
           {/* Resto de temporadas */}
-          {seasonStats.map((season) => {
+          {seasonStats.map((season, idx) => {
             const pj = season.stats?.pj ?? 0;
             const v = season.stats?.v ?? 0;
             const e = season.stats?.e ?? 0;
@@ -229,7 +240,7 @@ export default function Records() {
             return (
               <div
                 key={`${season.team}-${season.year}`}
-                className="bg-ink-800 p-6 md:p-8 hover:bg-ink-700 transition-colors"
+                className={`bg-ink-800 p-6 md:p-8 hover:bg-ink-700 transition-colors ${idx > 1 && !todasTemp ? "hidden md:block" : ""}`}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-ink-900 rounded-lg flex items-center justify-center ring-1 ring-bone/10">
@@ -283,9 +294,11 @@ export default function Records() {
                 </div>
                 <div className="pt-2 border-t border-bone/10 text-[9px] text-bone/50">
                   {t.dg}: {dg > 0 ? '+' : ''}{dg} · {t.avg}: {prom} {t.perGame}
-                  {(lang === "en" ? season.notes_en ?? season.notes : season.notes) && (
-                    <div className="mt-1">{lang === "en" ? season.notes_en ?? season.notes : season.notes}</div>
-                  )}
+                  {(() => {
+                    const n = [].concat((lang === "en" ? season.notes_en ?? season.notes : season.notes) || [])
+                      .filter((x) => !/^(DG|GD|Prom|Avg)\b/.test(x));
+                    return n.length > 0 && <div className="mt-1 text-gold-500/80">{n.join(" · ")}</div>;
+                  })()}
                 </div>
               </div>
             );
@@ -303,6 +316,10 @@ export default function Records() {
             );
           })()}
         </div>
+
+        {!todasTemp && seasonStats.length > 2 && (
+          <button type="button" onClick={() => setTodasTemp(true)} className="md:hidden mt-4 w-full btn-ghost justify-center text-sm">{t.verTemp} ({seasonStats.length})</button>
+        )}
 
         <ExploradorNumeros />
       </div>

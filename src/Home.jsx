@@ -30,9 +30,11 @@ export default function Home() {
       <ClubsWorked />
       {/* El método */}
       <div id="metodo" className="scroll-mt-16" />
-      <PropuestaClub />
       <Metodo />
+      {/* Sistema propio */}
       <OpenbaseHome />
+      {/* Qué entregamos: cierre antes de los videos */}
+      <PropuestaClub />
       {/* Videoteca */}
       <div id="videos" className="scroll-mt-16" />
       <YouTubeSection />
