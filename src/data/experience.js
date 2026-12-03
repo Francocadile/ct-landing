@@ -19,7 +19,7 @@ export const FLAVIO_TIMELINE = [
     team: "Sport Norte América",
     role: "Director Técnico",
     country: "Ecuador",
-    logo: "/img/clubs/norte.jpg",
+    logo: "/img/clubs/norte.png",
   },
 
   // Asistente en Millonarios
@@ -95,11 +95,21 @@ export const FLAVIO_TIMELINE = [
   // DT en Bolívar (actual)
   {
     start: "2024-01",
-    end: null, // Presente
+    end: "2026", // TODO: confirmar mes de salida con Flavio
     team: "Bolívar",
     role: "Director Técnico",
     country: "Bolivia",
     logo: "/img/clubs/bolivar.png",
+  },
+
+  // DT en Águilas Doradas (actual)
+  {
+    start: "2026", // TODO: confirmar mes de llegada con Flavio
+    end: null, // Presente
+    team: "Águilas Doradas",
+    role: "Director Técnico",
+    country: "Colombia",
+    logo: "/img/clubs/aguilas-doradas.png",
   },
 ];
 

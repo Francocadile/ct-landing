@@ -1,5 +1,6 @@
 import { RECORDS, SEASONS, CURRENT_PROCESS } from "../data/results";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import ExploradorNumeros from "../components/ExploradorNumeros.jsx";
 
 const COPY = {
   es: {
@@ -302,6 +303,8 @@ export default function Records() {
             );
           })()}
         </div>
+
+        <ExploradorNumeros />
       </div>
     </section>
   );

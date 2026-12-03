@@ -10,12 +10,15 @@ import {
   principiosJuego,
 } from "../data/modelo";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import Pizarra from "../components/Pizarra.jsx";
+import SemanaTipo from "../components/SemanaTipo.jsx";
 
 const NAV_ITEMS = {
   es: [
     { id: "principios", label: "Objetivos & Principios" },
     { id: "mapa-conceptual", label: "Mapa Conceptual" },
     { id: "protocolo", label: "Protocolo Operativo" },
+    { id: "semana-tipo", label: "Semana tipo" },
     { id: "juego-posicion", label: "Juego de Posición" },
     { id: "fases", label: "Fases del juego" },
     { id: "principios-juego", label: "Principios de juego" },
@@ -24,6 +27,7 @@ const NAV_ITEMS = {
     { id: "principios", label: "Objectives & Principles" },
     { id: "mapa-conceptual", label: "Concept Map" },
     { id: "protocolo", label: "Operating Protocol" },
+    { id: "semana-tipo", label: "Standard week" },
     { id: "juego-posicion", label: "Positional Play" },
     { id: "fases", label: "Phases of Play" },
     { id: "principios-juego", label: "Principles of Play" },
@@ -1072,6 +1076,11 @@ export default function Modelo() {
           </div>
         </div>
 
+        {/* Semana tipo interactiva */}
+        <div id="semana-tipo" className="scroll-mt-32 mb-32">
+          <SemanaTipo />
+        </div>
+
         {/* 4. Juego de Posición */}
         <div id="juego-posicion" className="scroll-mt-32 mb-32">
           <div className="max-w-3xl mb-12">
@@ -1095,157 +1104,7 @@ export default function Modelo() {
             </a>
           </div>
 
-          {/* Grid de 3 sistemas tácticos */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Sistema Base 1-4-3-3 */}
-            <div className="group">
-              <div className="bg-ink-800 rounded-2xl overflow-hidden border border-bone/10 hover:border-gold-500/30 transition-colors">
-                <div className="aspect-[3/4] bg-gradient-to-b from-green-900 to-green-950 relative p-6">
-                  <svg viewBox="0 0 300 400" className="w-full h-full">
-                    <rect x="20" y="20" width="260" height="360" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <line x1="20" y1="200" x2="280" y2="200" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <circle cx="150" cy="200" r="40" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <circle cx="150" cy="200" r="3" fill="rgba(255,255,255,0.3)" />
-                    <rect x="90" y="20" width="120" height="50" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="120" y="20" width="60" height="25" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="90" y="330" width="120" height="50" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="120" y="355" width="60" height="25" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    {/* Portero */}
-                    <circle cx="150" cy="360" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="365" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">1</text>
-                    {/* Defensa - 4 */}
-                    <circle cx="70" cy="300" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="70" y="305" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">2</text>
-                    <circle cx="120" cy="290" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="120" y="295" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">3</text>
-                    <circle cx="180" cy="290" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="180" y="295" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">4</text>
-                    <circle cx="230" cy="300" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="230" y="305" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">5</text>
-                    {/* Mediocampo - 3 */}
-                    <circle cx="90" cy="210" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="90" y="215" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">6</text>
-                    <circle cx="150" cy="230" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="235" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">8</text>
-                    <circle cx="210" cy="210" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="210" y="215" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">10</text>
-                    {/* Delantera - 3 */}
-                    <circle cx="70" cy="100" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="70" y="105" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">7</text>
-                    <circle cx="150" cy="80" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="85" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">9</text>
-                    <circle cx="230" cy="100" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="230" y="105" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">11</text>
-                  </svg>
-                </div>
-                <div className="p-5 border-t border-bone/10">
-                  <div className="text-xs uppercase tracking-[0.2em] text-gold-500 mb-1">{t.sbCode}</div>
-                  <div className="font-display text-lg font-bold text-bone leading-tight mb-1">{t.sbTitle}</div>
-                  <div className="text-xs text-bone/50">1-4-3-3</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Fase Defensiva 1-4-1-4-1 */}
-            <div className="group">
-              <div className="bg-ink-800 rounded-2xl overflow-hidden border border-bone/10 hover:border-gold-500/30 transition-colors">
-                <div className="aspect-[3/4] bg-gradient-to-b from-blue-900 to-blue-950 relative p-6">
-                  <svg viewBox="0 0 300 400" className="w-full h-full">
-                    <rect x="20" y="20" width="260" height="360" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <line x1="20" y1="200" x2="280" y2="200" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <circle cx="150" cy="200" r="40" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <circle cx="150" cy="200" r="3" fill="rgba(255,255,255,0.3)" />
-                    <rect x="90" y="20" width="120" height="50" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="120" y="20" width="60" height="25" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="90" y="330" width="120" height="50" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="120" y="355" width="60" height="25" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    {/* Portero */}
-                    <circle cx="150" cy="360" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="365" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">1</text>
-                    {/* Defensa - 4 */}
-                    <circle cx="70" cy="300" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="70" y="305" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">2</text>
-                    <circle cx="120" cy="290" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="120" y="295" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">3</text>
-                    <circle cx="180" cy="290" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="180" y="295" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">4</text>
-                    <circle cx="230" cy="300" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="230" y="305" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">5</text>
-                    {/* Pivote - 1 */}
-                    <circle cx="150" cy="240" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="245" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">6</text>
-                    {/* Mediocampo - 4 */}
-                    <circle cx="60" cy="180" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="60" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">7</text>
-                    <circle cx="120" cy="170" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="120" y="175" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">8</text>
-                    <circle cx="180" cy="170" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="180" y="175" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">10</text>
-                    <circle cx="240" cy="180" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="240" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">11</text>
-                    {/* Delantero - 1 */}
-                    <circle cx="150" cy="80" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="85" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">9</text>
-                  </svg>
-                </div>
-                <div className="p-5 border-t border-bone/10">
-                  <div className="text-xs uppercase tracking-[0.2em] text-gold-500 mb-1">{t.fdCode}</div>
-                  <div className="font-display text-lg font-bold text-bone leading-tight mb-1">{t.fdTitle}</div>
-                  <div className="text-xs text-bone/50">1-4-1-4-1</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Inicio y Progresión 1-2-3-2-3 */}
-            <div className="group">
-              <div className="bg-ink-800 rounded-2xl overflow-hidden border border-bone/10 hover:border-gold-500/30 transition-colors">
-                <div className="aspect-[3/4] bg-gradient-to-b from-purple-900 to-purple-950 relative p-6">
-                  <svg viewBox="0 0 300 400" className="w-full h-full">
-                    <rect x="20" y="20" width="260" height="360" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <line x1="20" y1="200" x2="280" y2="200" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <circle cx="150" cy="200" r="40" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <circle cx="150" cy="200" r="3" fill="rgba(255,255,255,0.3)" />
-                    <rect x="90" y="20" width="120" height="50" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="120" y="20" width="60" height="25" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="90" y="330" width="120" height="50" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    <rect x="120" y="355" width="60" height="25" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2" />
-                    {/* Portero */}
-                    <circle cx="150" cy="360" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="365" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">1</text>
-                    {/* Defensa central - 2 */}
-                    <circle cx="120" cy="310" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="120" y="315" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">3</text>
-                    <circle cx="180" cy="310" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="180" y="315" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">4</text>
-                    {/* Pivotes + Laterales - 3 */}
-                    <circle cx="60" cy="250" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="60" y="255" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">2</text>
-                    <circle cx="150" cy="260" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="265" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">6</text>
-                    <circle cx="240" cy="250" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="240" y="255" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">5</text>
-                    {/* Interiores - 2 */}
-                    <circle cx="100" cy="180" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="100" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">8</text>
-                    <circle cx="200" cy="180" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="200" y="185" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">10</text>
-                    {/* Delantera - 3 */}
-                    <circle cx="70" cy="100" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="70" y="105" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">7</text>
-                    <circle cx="150" cy="80" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="150" y="85" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">9</text>
-                    <circle cx="230" cy="100" r="12" fill="#D4A24C" stroke="#0A0A0B" strokeWidth="2" />
-                    <text x="230" y="105" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#0A0A0B">11</text>
-                  </svg>
-                </div>
-                <div className="p-5 border-t border-bone/10">
-                  <div className="text-xs uppercase tracking-[0.2em] text-gold-500 mb-1">{t.ipCode}</div>
-                  <div className="font-display text-lg font-bold text-bone leading-tight mb-1">{t.ipTitle}</div>
-                  <div className="text-xs text-bone/50">1-2-3-2-3</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <Pizarra />
         </div>
 
         {/* 5. Fases del juego */}

@@ -1,4 +1,5 @@
 import Hero from "./sections/Hero";
+import Principios from "./sections/Principios";
 import PropuestaClub from "./sections/PropuestaClub";
 import WorldComparison from "./sections/WorldComparison";
 import Convicciones from "./sections/Convicciones";
@@ -16,17 +17,18 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Principios />
       <UltimoProceso />
-      <PropuestaClub />
-      <WorldComparison />
-      <Convicciones />
-      <ClubsWorked />
-      <Staff />
       <Records />
-      <YouTubeSection />
+      <WorldComparison />
+      <ClubsWorked />
+      <PropuestaClub />
       <Modelo />
-      <OpenbaseHome />
+      <Convicciones />
+      <Staff />
+      <YouTubeSection />
       <Media />
+      <OpenbaseHome />
       <Contacto />
     </>
   );

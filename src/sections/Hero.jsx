@@ -1,4 +1,6 @@
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { Play } from "lucide-react";
+import Recorrido90 from "../components/Recorrido90.jsx";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const COPY = {
@@ -6,17 +8,15 @@ const COPY = {
     eyebrow: "Cuerpo Técnico · Flavio Robatto",
     h1: (
       <>
-        Equipos<br />
-        dominantes.<br />
-        <span className="text-gold-500">Ofensivos.</span><br />
-        <span className="italic font-light">Implacables.</span>
+        Las formas<br />
+        <span className="italic text-gold-500">importan.</span>
       </>
     ),
     lead:
       "Una idea de juego construida en 5 países y consagrada con Bolívar. Trabajo, identidad y resultados que dejan huella.",
-    cta1: "Ver propuesta",
+    cta1: "El proyecto en 90 segundos",
     cta2: "Contacto directo",
-    youtube: "Canal YouTube",
+    proceso: "Último proceso",
     manual: "Manual del Modelo",
     kpis: [
       { value: "4", label: "Títulos con Bolívar" },
@@ -29,17 +29,15 @@ const COPY = {
     eyebrow: "Coaching Staff · Flavio Robatto",
     h1: (
       <>
-        Dominant<br />
-        teams.<br />
-        <span className="text-gold-500">Attacking.</span><br />
-        <span className="italic font-light">Relentless.</span>
+        The way<br />
+        <span className="italic text-gold-500">matters.</span>
       </>
     ),
     lead:
       "A philosophy of play built across 5 countries and crowned with Bolívar. Work, identity and results that leave a mark.",
-    cta1: "View proposal",
+    cta1: "The project in 90 seconds",
     cta2: "Direct contact",
-    youtube: "YouTube channel",
+    proceso: "Latest process",
     manual: "The Model Manual",
     kpis: [
       { value: "4", label: "Titles with Bolívar" },
@@ -53,6 +51,7 @@ const COPY = {
 export default function Hero() {
   const { lang } = useLang();
   const t = COPY[lang];
+  const [tour, setTour] = useState(false);
 
   return (
     <section className="relative min-h-[100svh] bg-ink-900 overflow-hidden">
@@ -81,26 +80,12 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#propuesta" className="btn-gold">
-              {t.cta1} <ArrowRight size={18} />
-            </a>
-            <a href="#contacto" className="btn-ghost">
-              {t.cta2}
-            </a>
-            <a
-              href="https://www.youtube.com/@FlavioRobatto"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost group inline-flex items-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-              {t.youtube}
-            </a>
-            <a href="/manual-modelo" className="btn-ghost">
-              {t.manual}
-            </a>
+            <button type="button" onClick={() => setTour(true)} className="btn-gold">
+              <Play size={16} className="fill-current" /> {t.cta1}
+            </button>
+            <a href="#ultimo-proceso" className="btn-ghost">{t.proceso}</a>
+            <a href="/manual-modelo" className="btn-ghost">{t.manual}</a>
+            <a href="#contacto" className="btn-ghost">{t.cta2}</a>
           </div>
         </div>
 
@@ -118,6 +103,7 @@ export default function Hero() {
           ))}
         </div>
       </div>
+      {tour && <Recorrido90 onClose={() => setTour(false)} />}
     </section>
   );
 }
