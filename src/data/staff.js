@@ -20,23 +20,6 @@ export const TEAM = [
     ],
   },
   {
-    slug: "franco-cadile",
-    name: "Franco Cadile",
-    role: "Preparador Físico",
-    role_en: "Fitness Coach",
-    img: "/img/staff/franco-cadile.png",
-    flags: ["/img/banders/argentina.png", "/img/banders/italia.png"],
-    bio:
-      "Preparador físico de alto rendimiento, especializado en la transferencia al juego. Integra tecnología aplicada (GPS, wellness y control neuromuscular) para la planificación y gestión de cargas. Experiencia en equipos campeones, coordinando fuerza integrada en campo, prevención de lesiones y readaptación, con responsabilidad directa en el seguimiento y reporte físico por microciclo.",
-    bio_en:
-      "A high-performance fitness coach specialized in transfer to the game. He integrates applied technology (GPS, wellness and neuromuscular monitoring) to plan and manage training loads. With experience at title-winning teams, he coordinates integrated on-pitch strength work, injury prevention and return-to-play, with direct responsibility for physical tracking and reporting on a per-microcycle basis.",
-    roles: [
-      "Planificación de cargas",
-      "Prevención y fuerza integrada",
-      "Control neuromuscular y GPS",
-    ],
-  },
-  {
     slug: "diego-fernandez",
     name: "Diego Fernández",
     role: "Asistente Técnico",
@@ -51,6 +34,23 @@ export const TEAM = [
       "Planificación de entrenamientos",
       "Trabajo táctico en campo",
       "Preparación y lectura de partidos",
+    ],
+  },
+  {
+    slug: "franco-cadile",
+    name: "Franco Cadile",
+    role: "Preparador Físico",
+    role_en: "Fitness Coach",
+    img: "/img/staff/franco-cadile.png",
+    flags: ["/img/banders/argentina.png", "/img/banders/italia.png"],
+    bio:
+      "Preparador físico de alto rendimiento, especializado en la transferencia al juego. Integra tecnología aplicada (GPS, wellness y control neuromuscular) para la planificación y gestión de cargas. Experiencia en equipos campeones, coordinando fuerza integrada en campo, prevención de lesiones y readaptación, con responsabilidad directa en el seguimiento y reporte físico por microciclo.",
+    bio_en:
+      "A high-performance fitness coach specialized in transfer to the game. He integrates applied technology (GPS, wellness and neuromuscular monitoring) to plan and manage training loads. With experience at title-winning teams, he coordinates integrated on-pitch strength work, injury prevention and return-to-play, with direct responsibility for physical tracking and reporting on a per-microcycle basis.",
+    roles: [
+      "Planificación de cargas",
+      "Prevención y fuerza integrada",
+      "Control neuromuscular y GPS",
     ],
   },
   {
