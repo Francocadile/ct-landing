@@ -1,11 +1,11 @@
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const TEAMS = [
-  { name: "Bayern", country: { es: "Alemania", en: "Germany" }, flag: "🇩🇪", goals: 305, color: "from-red-600/20 to-red-700/10" },
-  { name: "Barcelona", country: { es: "España", en: "Spain" }, flag: "🇪🇸", goals: 301, color: "from-blue-600/20 to-blue-700/10" },
-  { name: "PSG", country: { es: "Francia", en: "France" }, flag: "🇫🇷", goals: 274, color: "from-blue-500/20 to-red-500/10" },
-  { name: "Bolívar", country: { es: "Bolivia", en: "Bolivia" }, flag: "🇧🇴", goals: 273, color: "from-gold-600/30 to-gold-700/20", highlight: true },
-  { name: "PSV", country: { es: "Países Bajos", en: "Netherlands" }, flag: "🇳🇱", goals: 259, color: "from-red-500/20 to-white/5" },
+  { name: "Bayern", country: { es: "Alemania", en: "Germany", pt: "Alemanha" }, flag: "🇩🇪", goals: 305, color: "from-red-600/20 to-red-700/10" },
+  { name: "Barcelona", country: { es: "España", en: "Spain", pt: "Espanha" }, flag: "🇪🇸", goals: 301, color: "from-blue-600/20 to-blue-700/10" },
+  { name: "PSG", country: { es: "Francia", en: "France", pt: "França" }, flag: "🇫🇷", goals: 274, color: "from-blue-500/20 to-red-500/10" },
+  { name: "Bolívar", country: { es: "Bolivia", en: "Bolivia", pt: "Bolívia" }, flag: "🇧🇴", goals: 273, color: "from-gold-600/30 to-gold-700/20", highlight: true },
+  { name: "PSV", country: { es: "Países Bajos", en: "Netherlands", pt: "Países Baixos" }, flag: "🇳🇱", goals: 259, color: "from-red-500/20 to-white/5" },
 ];
 
 const COPY = {
@@ -37,11 +37,25 @@ const COPY = {
     footerTitle: "A framework built around attacking play.",
     source: "Source: Sofascore · 2024-2025 season",
   },
+  pt: {
+    badge: "Dado em destaque",
+    title: (
+      <>
+        Bolívar, entre as equipes<br />
+        <span className="text-gold-500">mais goleadoras do mundo</span>
+      </>
+    ),
+    lead:
+      "Desde a chegada de Flavio Robatto em 2024, apenas três equipes no mundo marcaram mais gols que o Bolívar. Um dado que reflete eficácia, identidade e um modelo ofensivo competitivo em nível internacional.",
+    ourTeam: "Nossa equipe",
+    footerTitle: "Um modelo construído a partir do ataque.",
+    source: "Fonte: Sofascore · temporada 2024-2025",
+  },
 };
 
 export default function WorldComparison() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const maxGoals = Math.max(...TEAMS.map((tm) => tm.goals));
 
   return (

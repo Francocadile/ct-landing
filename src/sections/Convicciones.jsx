@@ -29,11 +29,25 @@ const COPY = {
     p2:
       "Possession is the means: it lets us control, wear opponents down and create goal-scoring situations. Sustaining it takes conviction, courage, patience and knowledge.",
   },
+  pt: {
+    caption: "Manchester · 2025",
+    eyebrow: "Convicções",
+    title: (
+      <>
+        Uma ideia,<br />
+        <span className="italic text-gold-500">em qualquer contexto.</span>
+      </>
+    ),
+    p1:
+      "Acreditamos em uma filosofia de jogo que não depende do contexto, do adversário nem do cenário. Ser protagonistas a partir da bola, construir uma identidade reconhecível e sustentar nossas convicções mesmo na incerteza. Trabalhamos a partir dos princípios do jogo de posição: ocupar bem os espaços, associar-nos pelo passe, gerar superioridades numéricas e usar a amplitude para chegar com vantagem às zonas de finalização.",
+    p2:
+      "A posse é o meio: permite controlar, desgastar o adversário e gerar situações de gol. Sustentá-la exige convicção, coragem, paciência e conhecimento.",
+  },
 };
 
 export default function Convicciones() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
 
   return (
     <section className="bg-ink-950 py-24 md:py-36 border-t border-bone/10">

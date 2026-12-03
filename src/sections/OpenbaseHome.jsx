@@ -38,11 +38,27 @@ const COPY = {
     cta: "Discover OPENBASE",
     propio: "Built in-house",
   },
+  pt: {
+    eyebrow: "Sistema próprio",
+    title: <>Não usamos um software.<br /><span className="italic text-gold-500">Nós o criamos.</span></>,
+    lead: "OPENBASE é a plataforma desenvolvida dentro da comissão técnica. Reúne planejamento, carga, vídeo e relatórios, para decidir com dados e no tempo certo.",
+    demo: "Ver a demo",
+    modulos: [
+      { icon: CalendarRange, t: "Planejamento", d: "Microciclos, sessões e tarefas com a visão completa do processo." },
+      { icon: Activity, t: "Carga e bem-estar", d: "GPS, esforço percebido e bem-estar de cada jogador, dia a dia." },
+      { icon: Clapperboard, t: "Vídeo", d: "Clipes, instruções e análises compartilhados com o grupo." },
+      { icon: FileBarChart, t: "Relatórios", d: "Do treino ao plano de jogo, com relatórios claros." },
+    ],
+    ciclo: ["Planejamos", "Medimos", "Decidimos"],
+    cicloD: ["A semana e cada sessão, com sua orientação.", "O que realmente aconteceu no campo.", "Ajustamos a carga a tempo, jogador por jogador."],
+    cta: "Conhecer o OPENBASE",
+    propio: "Desenvolvimento próprio",
+  },
 };
 
 export default function OpenbaseHome() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [play, setPlay] = useState(false);
 
   return (

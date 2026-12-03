@@ -24,11 +24,22 @@ const COPY = {
     socials: "Social media",
     cta: "For professional inquiries, collaboration proposals or information about the coaching staff, write to us directly by email or follow us on social media for content and updates.",
   },
+  pt: {
+    eyebrow: "Contato",
+    title: (
+      <>
+        Vamos conversar sobre<br />
+        <span className="italic text-gold-500">o seu projeto.</span>
+      </>
+    ),
+    socials: "Redes sociais",
+    cta: "Para consultas profissionais, propostas de colaboração ou informações sobre a comissão técnica, escreva-nos diretamente por e-mail ou siga-nos nas redes sociais para conteúdos e novidades.",
+  },
 };
 
 export default function Contacto() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   return (
     <section id="contacto" className="bg-ink-900 py-24 md:py-36 border-t border-bone/10">
       <div className="container-x">

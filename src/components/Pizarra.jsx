@@ -36,6 +36,25 @@ const PERDIDA_ANTES = FASES[2].pos;
 const PERDIDA_DESPUES = [[40,190],[470,305],[285,280],[285,110],[405,85],[335,200],[492,238],[455,168],[508,272],[532,226],[476,116]];
 const BALON_PERDIDO = [515, 255];
 
+const PZ_EXTRA = {
+  en: {
+    sis: { SB: "Base system", FD: "Defensive phase", IP: "Build-up and progression" },
+    fases: [
+      { titulo: "Progression in build-up", texto: "Good positioning makes progression easier by drawing opponents in, which opens up space behind their pressure. The player on the ball then has several solutions and gives his teammates an advantage." },
+      { titulo: "Progression in creation", texto: "We must progress by breaking opposition lines; that requires different heights, positioning between the lines and maximum width. This creates more space and pulls the opponent out of shape." },
+      { titulo: "Progression in finishing", texto: "Distances between players must fit the free spaces that are created and exploited. We come together to generate those spaces, not to make progression harder; that is why understanding them matters." },
+    ],
+  },
+  pt: {
+    sis: { SB: "Sistema base", FD: "Fase defensiva", IP: "Saída e progressão" },
+    fases: [
+      { titulo: "Progressão na saída", texto: "O bom posicionamento facilita a progressão ao atrair adversários, o que amplia o espaço às costas da pressão. Assim, o portador tem várias soluções e oferece vantagens aos companheiros." },
+      { titulo: "Progressão na criação", texto: "Devemos progredir superando linhas adversárias; para isso é imprescindível ter diferentes alturas, posicionamento entre linhas e a maior amplitude. Com isso obtemos mais espaços e desorganizamos o adversário." },
+      { titulo: "Progressão na finalização", texto: "As distâncias de relação devem ser ótimas de acordo com os espaços livres que são gerados e aproveitados. Aproximar-nos para gerar esses espaços, mas não para dificultar a progressão; daí a importância de compreendê-los." },
+    ],
+  },
+};
+
 const COPY = {
   es: {
     tabs: { sistemas: "Sistemas", fases: "Fases", perdida: "Tras pérdida" },
@@ -65,6 +84,21 @@ const COPY = {
       SB: "The reference structure from which the team organizes itself.",
       IP: "Full-backs tuck in, a back three forms and two interiors sit between the lines to beat the press.",
       FD: "Compact block: defend running forward and close spaces towards the ball.",
+    },
+  },
+  pt: {
+    tabs: { sistemas: "Sistemas", fases: "Fases", perdida: "Pós-perda" },
+    demo: "Demonstração conceitual · não é uma jogada real",
+    play: "Reproduzir",
+    again: "Ver de novo",
+    seg: "seg",
+    perdidaTit: "Cinco segundos",
+    perdidaTxt:
+      "Perdemos a bola e a equipe não recua: os mais próximos pressionam o portador e o resto encurta para frente. Uma ação conjunta e coordenada para recuperá-la imediatamente.",
+    sistemasTxt: {
+      SB: "A estrutura de referência a partir da qual a equipe se organiza.",
+      IP: "Os laterais fecham por dentro, forma-se uma linha de três e dois interiores se colocam entre linhas para superar a pressão.",
+      FD: "Bloco compacto: defender correndo para frente e fechar espaços em direção à bola.",
     },
   },
 };
@@ -151,7 +185,7 @@ function Pases({ pos, pases, k }) {
 
 export default function Pizarra() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [modo, setModo] = useState("sistemas");
   const [sis, setSis] = useState("SB");
   const [fase, setFase] = useState(0);
@@ -260,7 +294,7 @@ export default function Pizarra() {
             <>
               {sistemas.map((s) => (
                 <button key={s.code} type="button" onClick={() => setSis(s.code)} className={chip(sis === s.code)}>
-                  <div className="font-semibold">{s.nombre}</div>
+                  <div className="font-semibold">{PZ_EXTRA[lang]?.sis[s.code] ?? s.nombre}</div>
                   <div className="text-[11px] opacity-70 tabular-nums">{s.formacion}</div>
                 </button>
               ))}
@@ -271,11 +305,11 @@ export default function Pizarra() {
             <>
               {fasesJuego.map((fj, i) => (
                 <button key={fj.titulo} type="button" onClick={() => setFase(i)} className={chip(fase === i)}>
-                  <div className="font-semibold"><span className="tabular-nums opacity-60 mr-1.5">0{i + 1}</span>{fj.titulo}</div>
+                  <div className="font-semibold"><span className="tabular-nums opacity-60 mr-1.5">0{i + 1}</span>{PZ_EXTRA[lang]?.fases[i].titulo ?? fj.titulo}</div>
                   <div className="text-[11px] opacity-70 tabular-nums">{fj.formacion}</div>
                 </button>
               ))}
-              <p className="text-sm text-bone/60 leading-relaxed mt-2">{fasesJuego[fase].texto}</p>
+              <p className="text-sm text-bone/60 leading-relaxed mt-2">{PZ_EXTRA[lang]?.fases[fase].texto ?? fasesJuego[fase].texto}</p>
             </>
           )}
           {modo === "perdida" && (

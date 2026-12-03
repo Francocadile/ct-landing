@@ -61,6 +61,35 @@ const COPY = {
       },
     ],
   },
+  pt: {
+    eyebrow: "O jogo",
+    title: (
+      <>
+        Três princípios que <span className="italic text-gold-500">ordenam tudo.</span>
+      </>
+    ),
+    ver: "Ver na prancheta",
+    items: [
+      {
+        n: "01",
+        titulo: "A bola organiza",
+        texto: "A posse com intenção organiza a equipe: com a bola decidimos onde e como jogar.",
+        abrir: { modo: "fases", valor: 1 },
+      },
+      {
+        n: "02",
+        titulo: "Uma estrutura equilibrada",
+        texto: "Uma estrutura que ataca já se preparando para defender.",
+        abrir: { modo: "sistemas", valor: "SB" },
+      },
+      {
+        n: "03",
+        titulo: "Viajar juntos + cinco segundos",
+        texto: "Distâncias curtas entre linhas e, após perder a bola, cinco segundos para recuperá-la.",
+        abrir: { modo: "perdida" },
+      },
+    ],
+  },
 };
 
 export function abrirPizarra(detalle) {
@@ -71,7 +100,7 @@ export function abrirPizarra(detalle) {
 
 export default function Principios() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   return (
     <section id="el-juego" className="bg-ink-950 py-20 md:py-28 border-t scroll-mt-16 border-bone/10">
       <div className="container-x">

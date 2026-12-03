@@ -16,11 +16,17 @@ const COPY = {
     nota: "Win rate = (W + D/2) / MP. Source: coaching staff records. Updated: December 2026.",
     pj: "MP",
   },
+  pt: {
+    title: "Aproveitamento por temporada",
+    todos: "Todos",
+    nota: "Aproveitamento = (V + E/2) / J. Fonte: registros da comissão técnica. Atualizado: dezembro de 2026.",
+    pj: "J",
+  },
 };
 
 export default function ExploradorNumeros() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [club, setClub] = useState(null);
 
   const temporadas = useMemo(() => {

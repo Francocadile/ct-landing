@@ -5,15 +5,15 @@ import { SITE } from "../data/site";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const NAV = [
-  { es: "Cuerpo técnico", en: "Staff",       href: "/#staff" },
-  { es: "El juego",       en: "The game",    href: "/#el-juego" },
-  { es: "Rendimiento",    en: "Performance", href: "/#records" },
-  { es: "Método",         en: "Method",      href: "/#metodo" },
-  { es: "OpenBase",       en: "OpenBase",    href: "/#openbase" },
-  { es: "Videos",         en: "Videos",      href: "/#videos" },
-  { es: "Modelo",         en: "Model",       href: "/modelo" },
-  { es: "Manual",         en: "Manual",      href: "/manual-modelo" },
-  { es: "Contacto",       en: "Contact",     href: "/#contacto" },
+  { es: "Cuerpo técnico", en: "Staff", pt: "Comissão técnica",       href: "/#staff" },
+  { es: "El juego",       en: "The game", pt: "O jogo",    href: "/#el-juego" },
+  { es: "Rendimiento",    en: "Performance", pt: "Desempenho", href: "/#records" },
+  { es: "Método",         en: "Method", pt: "Método",      href: "/#metodo" },
+  { es: "OpenBase",       en: "OpenBase", pt: "OpenBase",    href: "/#openbase" },
+  { es: "Videos",         en: "Videos", pt: "Vídeos",      href: "/#videos" },
+  { es: "Modelo",         en: "Model", pt: "Modelo",       href: "/modelo" },
+  { es: "Manual",         en: "Manual", pt: "Manual",      href: "/manual-modelo" },
+  { es: "Contacto",       en: "Contact", pt: "Contato",     href: "/#contacto" },
 ];
 
 function LangToggle({ className = "" }) {
@@ -36,6 +36,7 @@ function LangToggle({ className = "" }) {
     <div className={`inline-flex items-center gap-0.5 rounded-md border border-bone/15 p-0.5 ${className}`}>
       {opt("es", "ES")}
       {opt("en", "EN")}
+      {opt("pt", "PT")}
     </div>
   );
 }
@@ -87,7 +88,7 @@ export default function Header() {
           <button
             onClick={() => setOpen((v) => !v)}
             className="p-2 text-bone/80 hover:text-bone"
-            aria-label={lang === "es" ? "Abrir menú" : "Open menu"}
+            aria-label={lang === "es" ? "Abrir menú" : lang === "pt" ? "Abrir menu" : "Open menu"}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>

@@ -17,11 +17,18 @@ const COPY = {
       { t: "The art of being protagonists", d: "An essay on positional play.", href: "/el-arte-de-ser-protagonistas" },
     ],
   },
+  pt: {
+    links: [
+      { t: "Modelo de jogo completo", d: "Objetivos, mapa conceitual, protocolo, fases e princípios.", href: "/modelo" },
+      { t: "Manual do modelo", d: "O documento de referência da comissão técnica.", href: "/manual-modelo" },
+      { t: "A arte de ser protagonistas", d: "Um ensaio sobre o jogo de posição.", href: "/el-arte-de-ser-protagonistas" },
+    ],
+  },
 };
 
 export default function Metodo() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   return (
     <section className="bg-ink-900 py-20 md:py-28 border-t border-bone/10">
       <div className="container-x">

@@ -4,11 +4,12 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 const COPY = {
   es: { eyebrow: "Pizarra", title: "El juego, en movimiento.", lead: "Los sistemas, las fases y la reacción tras pérdida, explicados en la cancha.", ensayo: "Leer el ensayo", modelo: "Ver el modelo completo" },
   en: { eyebrow: "Board", title: "The game, in motion.", lead: "Systems, phases and reaction after losing the ball, explained on the pitch.", ensayo: "Read the essay", modelo: "See the full model" },
+  pt: { eyebrow: "Prancheta", title: "O jogo, em movimento.", lead: "Sistemas, fases e reação após a perda, explicados no campo.", ensayo: "Ler o ensaio", modelo: "Ver o modelo completo" },
 };
 
 export default function PizarraSeccion() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   return (
     <section id="pizarra" className="bg-ink-900 py-20 md:py-28 border-t border-bone/10 scroll-mt-16">
       <div className="container-x">

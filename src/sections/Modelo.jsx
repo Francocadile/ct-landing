@@ -507,7 +507,7 @@ const COPY = {
 
 export default function Modelo() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const navItems = NAV_ITEMS[lang];
   const objetivosA = lang === "en" ? objetivosAEn : objetivosAEs;
   const objetivosB = lang === "en" ? objetivosBEn : objetivosBEs;

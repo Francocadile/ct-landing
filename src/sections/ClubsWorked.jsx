@@ -3,16 +3,19 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 import { FLAVIO_TIMELINE } from "../data/experience";
 
 const CLUBS = [
-  { name: "Águilas Doradas", logo: "/img/clubs/aguilas-doradas.png", country: { es: "Colombia", en: "Colombia" } },
-  { name: "Bolívar", logo: "/img/clubs/bolivar.png", country: { es: "Bolivia", en: "Bolivia" } },
-  { name: "Millonarios", logo: "/img/clubs/millonarios.png", country: { es: "Colombia", en: "Colombia" } },
-  { name: "Barcelona SC", logo: "/img/clubs/barcelona-sc.png", country: { es: "Ecuador", en: "Ecuador" } },
-  { name: "Cúcuta Deportivo", logo: "/img/clubs/cucuta-deportivo.png", country: { es: "Colombia", en: "Colombia" } },
-  { name: "Atlético Huila", logo: "/img/clubs/atletico-huila.png", country: { es: "Colombia", en: "Colombia" } },
-  { name: "Nacional Potosí", logo: "/img/clubs/nacional-potosi.png", country: { es: "Bolivia", en: "Bolivia" } },
-  { name: "Jaguares", logo: "/img/clubs/jaguares-fc.png", country: { es: "Colombia", en: "Colombia" } },
-  { name: "Alianza Atlético Sullana", logo: "/img/clubs/alianza-atletico.png", country: { es: "Perú", en: "Peru" } },
+  { name: "Águilas Doradas", logo: "/img/clubs/aguilas-doradas.png", country: { es: "Colombia", en: "Colombia", pt: "Colômbia" } },
+  { name: "Bolívar", logo: "/img/clubs/bolivar.png", country: { es: "Bolivia", en: "Bolivia", pt: "Bolívia" } },
+  { name: "Millonarios", logo: "/img/clubs/millonarios.png", country: { es: "Colombia", en: "Colombia", pt: "Colômbia" } },
+  { name: "Barcelona SC", logo: "/img/clubs/barcelona-sc.png", country: { es: "Ecuador", en: "Ecuador", pt: "Equador" } },
+  { name: "Cúcuta Deportivo", logo: "/img/clubs/cucuta-deportivo.png", country: { es: "Colombia", en: "Colombia", pt: "Colômbia" } },
+  { name: "Atlético Huila", logo: "/img/clubs/atletico-huila.png", country: { es: "Colombia", en: "Colombia", pt: "Colômbia" } },
+  { name: "Nacional Potosí", logo: "/img/clubs/nacional-potosi.png", country: { es: "Bolivia", en: "Bolivia", pt: "Bolívia" } },
+  { name: "Jaguares", logo: "/img/clubs/jaguares-fc.png", country: { es: "Colombia", en: "Colombia", pt: "Colômbia" } },
+  { name: "Alianza Atlético Sullana", logo: "/img/clubs/alianza-atletico.png", country: { es: "Perú", en: "Peru", pt: "Peru" } },
 ];
+
+const PAIS = { Ecuador: { en: "Ecuador", pt: "Equador" }, Colombia: { en: "Colombia", pt: "Colômbia" }, "Perú": { en: "Peru", pt: "Peru" }, Bolivia: { en: "Bolivia", pt: "Bolívia" }, Argentina: { en: "Argentina", pt: "Argentina" } };
+const pais = (c, lang) => PAIS[c]?.[lang] ?? c;
 
 const COPY = {
   es: {
@@ -41,11 +44,24 @@ const COPY = {
     at: "Assistant coach",
     hoy: "Now",
   },
+  pt: {
+    eyebrow: "Trajetória",
+    title: (
+      <>
+        Clubes onde a<br />
+        comissão técnica trabalhou
+      </>
+    ),
+    timeline: "Trajetória",
+    dt: "Treinador principal",
+    at: "Auxiliar técnico",
+    hoy: "Hoje",
+  },
 };
 
 export default function ClubsWorked() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const tl = useRef(null);
   useEffect(() => { if (tl.current) tl.current.scrollLeft = tl.current.scrollWidth; }, []);
 
@@ -110,7 +126,7 @@ export default function ClubsWorked() {
                     </div>
                     <div className={`mt-3 text-sm font-semibold leading-tight ${actual ? "text-gold-400" : "text-bone"}`}>{c.team}</div>
                     <div className="text-[10px] uppercase tracking-[0.14em] text-bone/40 mt-1">{dt ? t.dt : t.at}</div>
-                    <div className="text-[10px] text-bone/35 mt-0.5">{c.country}</div>
+                    <div className="text-[10px] text-bone/35 mt-0.5">{pais(c.country, lang)}</div>
                   </li>
                 );
               })}
@@ -131,7 +147,7 @@ export default function ClubsWorked() {
                     <img src={c.logo} alt="" className="w-9 h-9 object-contain flex-shrink-0" loading="lazy" />
                     <div className="min-w-0">
                       <div className={`text-sm font-semibold leading-tight ${actual ? "text-gold-400" : "text-bone"}`}>{c.team}</div>
-                      <div className="text-[11px] text-bone/45 mt-0.5">{dt ? t.dt : t.at} · {c.country}</div>
+                      <div className="text-[11px] text-bone/45 mt-0.5">{dt ? t.dt : t.at} · {pais(c.country, lang)}</div>
                     </div>
                     <div className="ml-auto text-[11px] tabular-nums text-bone/50 text-right flex-shrink-0">{y1}{y2 && y2 !== y1 ? `–${y2.slice(2)}` : ""}{actual ? <div className="text-gold-400">{t.hoy}</div> : null}</div>
                   </div>

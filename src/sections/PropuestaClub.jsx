@@ -24,11 +24,22 @@ const COPY = {
       { title: "A process that lasts", desc: "We don't depend on a single result: we leave processes and a way of working that endures." },
     ],
   },
+  pt: {
+    eyebrow: "Proposta",
+    title: "O que entregamos",
+    lead: "Um sistema integral, implementação concreta, resultados sustentáveis.",
+    items: [
+      { title: "Competitividade real", desc: "A equipe compete desde o primeiro dia, com fome e uma identidade clara." },
+      { title: "Jogadores que crescem", desc: "Treinamos para desenvolver jogadores, somar pontos e deixar ativos para o clube." },
+      { title: "Gestão do grupo", desc: "Um vestiário unido, com papéis claros e todos remando para o mesmo lado." },
+      { title: "Um processo que perdura", desc: "Não dependemos de um único resultado: deixamos processos e uma forma de trabalhar que permanece." },
+    ],
+  },
 };
 
 export default function PropuestaClub() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
 
   return (
     <section id="propuesta" className="bg-ink-900 py-24 md:py-36 border-t border-bone/10">

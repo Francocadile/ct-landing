@@ -70,6 +70,39 @@ const DIAS = {
       obj: "Compete. Everything in the week points to this day.",
       tac: ["Competition"], cog: [], fis: [] },
   ],
+  pt: [
+    { dia: "Segunda", corto: "Seg", md: "MD+1", ori: "Descanso", carga: 0,
+      obj: "Folga para o grupo. A comissão analisa o rendimento da partida.",
+      tac: ["Análise do rendimento da partida"], cog: [], fis: ["Compensatório individual"] },
+    { dia: "Terça", corto: "Ter", md: "MD+2", ori: "Recuperação", carga: 1,
+      obj: "Recuperar quem jogou e completar a carga de quem não jogou.",
+      tac: ["Jogo condicionado (reservas)", "Regenerativo (titulares)"],
+      cog: ["Treino do campo visual"],
+      fis: ["Força de core · propriocepção dinâmica · excêntricos"] },
+    { dia: "Quarta", corto: "Qua", md: "MD-4", ori: "Força", carga: 3,
+      obj: "O dia de maior tensão, longe da partida: força pesada a cerca de 72 horas.",
+      tac: ["Jogo reduzido orientado ao sistema de jogo"],
+      cog: ["Memória em circuito de passes"],
+      fis: ["Força-potência neuromuscular com contrastes", "Blocos: força → pliometria → frenagem → assistidos"] },
+    { dia: "Quinta", corto: "Qui", md: "MD-3", ori: "Estrutura", carga: 3,
+      obj: "O dia de volume: o jogo em sua estrutura completa e com as instruções do modelo.",
+      tac: ["Futebol com instruções em espaços amplos"],
+      cog: ["Sensoperceptivo · estímulo auditivo"],
+      fis: ["Força de core · propriocepção dinâmica", "Resistência: tempo e corrida em alta velocidade"] },
+    { dia: "Sexta", corto: "Sex", md: "MD-2", ori: "Velocidade", carga: 2,
+      obj: "Velocidade máxima com pouca fadiga, e o plano contra o adversário no campo.",
+      tac: ["Finalização e transições", "Ações específicas contra o adversário"],
+      cog: ["Tomada de decisão · finalização"],
+      fis: ["Circuito neuromuscular · velocidade máxima"] },
+    { dia: "Sábado", corto: "Sáb", md: "MD-1", ori: "Ativação", carga: 1,
+      obj: "Chegar descansados, unidos e com o plano claro.",
+      tac: ["Revisão: saída de bola, laterais e bolas paradas"],
+      cog: ["Socioafetivo · jogos em equipe"],
+      fis: ["Ativação neuromuscular"] },
+    { dia: "Domingo", corto: "Dom", md: "MD", ori: "Partida", carga: 4,
+      obj: "Competir. Tudo na semana aponta para este dia.",
+      tac: ["Competição"], cog: [], fis: [] },
+  ],
 };
 
 const COPY = {
@@ -103,13 +136,28 @@ const COPY = {
       "Every day is measured: GPS, perceived effort and wellness, in OpenBase.",
     ],
   },
+  pt: {
+    eyebrow: "O método",
+    title: <>Uma semana <span className="italic text-gold-500">com intenção.</span></>,
+    lead: "Cada dia tem uma orientação. Toque em um dia para ver o trabalho tático, cognitivo e físico.",
+    carga: "Perfil de carga",
+    niveles: ["Livre", "Baixa", "Média", "Alta", "Partida"],
+    tac: "Tático", cog: "Cognitivo", fis: "Físico",
+    reglasT: "Regras da semana",
+    reglas: [
+      "Todo dia inclui trabalho compensatório individual-grupal.",
+      "A força pesada fica longe da partida (MD-4).",
+      "A corrida em alta velocidade da semana nunca passa de 1,5 vez a da partida.",
+      "Todo dia é medido: GPS, esforço percebido e bem-estar, no OpenBase.",
+    ],
+  },
 };
 
 const ALTO = ["h-[6%]", "h-[30%]", "h-[55%]", "h-[80%]", "h-full"];
 
 export default function SemanaTipo() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const dias = DIAS[lang];
   const [i, setI] = useState(2);
   const d = dias[i];

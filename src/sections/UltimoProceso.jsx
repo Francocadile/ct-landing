@@ -30,8 +30,8 @@ const AGUILAS = {
         { id: "BzjATYPcq0s", label: "Deportivo Pasto" },
         { id: "GTsWgOmOT-o", label: "Independiente Santa Fe" },
       ],
-      titulo: { es: "Análisis del rival", en: "Opposition analysis" },
-      momento: { es: "Antes del partido", en: "Before the match" },
+      titulo: { es: "Análisis del rival", en: "Opposition analysis", pt: "Análise do adversário" },
+      momento: { es: "Antes del partido", en: "Before the match", pt: "Antes da partida" },
     },
     {
       id: "PLZT7HF7XZ5GU",
@@ -55,8 +55,8 @@ const AGUILAS = {
         { id: "pWQjH7Xl5OU", label: "Llaneros FC" },
         { id: "dSywyGtsU0o", label: "Independiente Santa Fe" },
       ],
-      titulo: { es: "Planes de partido", en: "Match plans" },
-      momento: { es: "Cómo lo vamos a jugar", en: "How we'll play it" },
+      titulo: { es: "Planes de partido", en: "Match plans", pt: "Planos de jogo" },
+      momento: { es: "Cómo lo vamos a jugar", en: "How we'll play it", pt: "Como vamos jogar" },
     },
     {
       id: "PLL8q2WP1LhN0",
@@ -75,8 +75,8 @@ const AGUILAS = {
         { id: "NilyGgTey9U", label: "Deportivo Pasto" },
         { id: "8s6cIRWP2-A", label: "Independiente Santa Fe" },
       ],
-      titulo: { es: "Cumplimiento de consignas", en: "Tactical task compliance" },
-      momento: { es: "Qué se hizo en cancha", en: "What happened on the pitch" },
+      titulo: { es: "Cumplimiento de consignas", en: "Tactical task compliance", pt: "Cumprimento das instruções" },
+      momento: { es: "Qué se hizo en cancha", en: "What happened on the pitch", pt: "O que foi feito em campo" },
     },
   ],
 };
@@ -171,11 +171,31 @@ const COPY = {
     watch: "Watch here",
     nowPlaying: "Now playing",
   },
+  pt: {
+    procEyebrow: "Último processo · Águilas Doradas 2026-II",
+    procTitle: (
+      <>
+        Assim trabalhamos,<br />
+        <span className="italic text-gold-500">do início ao fim.</span>
+      </>
+    ),
+    statLead: "na América do Sul em intensidade sem a bola",
+    statSub: "Melhor equipe da Colômbia",
+    statMetric: "% da distância sem a bola percorrida acima de 20 km/h",
+    statSource: "Ranking América do Sul · CIES Football Observatory",
+    leagueLabel: "Posição na liga colombiana",
+    tweetLabel: "O que dizem",
+    mainTitle: "Nossa ideia de jogo",
+    mainDesc: "O ponto de partida: como a equipe quer jogar.",
+    videos: "vídeos",
+    watch: "Assistir aqui",
+    nowPlaying: "Reproduzindo",
+  },
 };
 
 export default function UltimoProceso() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [playing, setPlaying] = useState(false);
   const [active, setActive] = useState(null);
   const [vid, setVid] = useState(null);
@@ -254,7 +274,7 @@ export default function UltimoProceso() {
                 <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
                   {CURRENT_PROCESS.stats.map((st) => (
                     <div key={st.es} className="bg-ink-900/60 rounded-lg p-2">
-                      <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{lang === "en" ? st.en : st.es}</div>
+                      <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{st[lang] ?? st.es}</div>
                       <Rank value={st.rank} className="text-2xl" />
                       <div className="text-[10px] text-bone/50 mt-1 tabular-nums">{st.value}</div>
                     </div>

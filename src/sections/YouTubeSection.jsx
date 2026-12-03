@@ -6,18 +6,18 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 const VIDEOS = [
   {
     id: "yiE9CGtAq40",
-    titulo: { es: "Cómo entrenar la posesión y la progresión", en: "How to train possession and progression" },
-    descripcion: { es: "Dos tareas técnico-tácticas · Águilas Doradas", en: "Two technical-tactical drills · Águilas Doradas" },
+    titulo: { es: "Cómo entrenar la posesión y la progresión", en: "How to train possession and progression", pt: "Como treinar a posse e a progressão" },
+    descripcion: { es: "Dos tareas técnico-tácticas · Águilas Doradas", en: "Two technical-tactical drills · Águilas Doradas", pt: "Duas tarefas técnico-táticas · Águilas Doradas" },
   },
   {
     id: "fWKm9ZGOC7k",
-    titulo: { es: "Tarea en 3 zonas: defender, recuperar y volver a jugar", en: "3-zone drill: defend, win it back and play again" },
-    descripcion: { es: "Tarea táctica · Águilas Doradas", en: "Tactical drill · Águilas Doradas" },
+    titulo: { es: "Tarea en 3 zonas: defender, recuperar y volver a jugar", en: "3-zone drill: defend, win it back and play again", pt: "Tarefa em 3 zonas: defender, recuperar e voltar a jogar" },
+    descripcion: { es: "Tarea táctica · Águilas Doradas", en: "Tactical drill · Águilas Doradas", pt: "Tarefa tática · Águilas Doradas" },
   },
   {
     id: "4CTMSKYRt1E",
-    titulo: { es: "Pressing + tenencia + superioridades: 4 zonas para atacar", en: "Pressing + possession + superiorities: 4 zones to attack" },
-    descripcion: { es: "Sesión de entrenamiento", en: "Training session" },
+    titulo: { es: "Pressing + tenencia + superioridades: 4 zonas para atacar", en: "Pressing + possession + superiorities: 4 zones to attack", pt: "Pressing + posse + superioridades: 4 zonas para atacar" },
+    descripcion: { es: "Sesión de entrenamiento", en: "Training session", pt: "Sessão de treino" },
   },
 ];
 
@@ -42,11 +42,21 @@ const COPY = {
     lead: "Tactical analysis, model concepts, training sessions and more exclusive content.",
     cta: "Visit the full channel",
   },
+  pt: {
+    eyebrow: "Conteúdo",
+    title: (
+      <>
+        Siga-nos no <span className="text-gold-500">YouTube</span>
+      </>
+    ),
+    lead: "Análises táticas, conceitos do modelo, treinos e mais conteúdo exclusivo.",
+    cta: "Visitar o canal completo",
+  },
 };
 
 export default function YouTubeSection() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [inline, setInline] = useState(null); // video de "Más del canal" reproduciéndose
   return (
     <section className="bg-ink-950 py-24 md:py-36 border-t border-bone/10">

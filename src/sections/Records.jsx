@@ -1,5 +1,5 @@
 import { RECORDS, SEASONS, CURRENT_PROCESS } from "../data/results";
-import { useLang } from "../i18n/LanguageContext.jsx";
+import { useLang, tx } from "../i18n/LanguageContext.jsx";
 import { useState } from "react";
 import ExploradorNumeros from "../components/ExploradorNumeros.jsx";
 
@@ -42,6 +42,25 @@ const COPY = {
     currentLabel: "Current process",
     leagueRank: "League ranking",
   },
+  pt: {
+    eyebrow: "Recordes",
+    title: (
+      <>
+        Recordes da<br />
+        <span className="italic text-gold-500">comissão técnica.</span>
+      </>
+    ),
+    numbersTitle: "Comissão técnica em números",
+    globalLabel: "Processo Global",
+    stat: { pj: "J", g: "V", e: "E", p: "D", gf: "GP", gc: "GC" },
+    dg: "SG",
+    avg: "Méd",
+    perGame: "gols/j",
+    verTodos: "Ver todos os recordes",
+    verTemp: "Ver todas as temporadas",
+    currentLabel: "Processo atual",
+    leagueRank: "Posição na liga",
+  },
 };
 
 function Rank({ value, className = "" }) {
@@ -56,7 +75,7 @@ function Rank({ value, className = "" }) {
 
 export default function Records() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const allRecords = RECORDS;
   const [todosLogros, setTodosLogros] = useState(false);
   const [todasTemp, setTodasTemp] = useState(false);
@@ -104,12 +123,12 @@ export default function Records() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-display text-xl md:text-2xl font-bold text-bone leading-tight mb-1.5">
-                    {lang === "en" ? record.title_en ?? record.title : record.title}
+                    {tx(record, "title", lang)}
                   </h3>
                   <div className="flex items-baseline gap-2 text-sm mb-3">
                     <span className="text-bone/60">{record.club}</span>
                     <span className="text-bone/30">·</span>
-                    <span className="text-bone/60">{lang === "en" ? record.role_en ?? record.role : record.role}</span>
+                    <span className="text-bone/60">{tx(record, "role", lang)}</span>
                   </div>
                   <div className="flex items-baseline gap-3 text-xs">
                     <span className="text-gold-500 font-semibold">{record.year}</span>
@@ -213,14 +232,14 @@ export default function Records() {
             <div className="grid grid-cols-3 gap-2 text-center mb-3">
               {CURRENT_PROCESS.stats.map((st) => (
                 <div key={st.es} className="bg-ink-900/50 rounded p-2">
-                  <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{lang === "en" ? st.en : st.es}</div>
+                  <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{st[lang] ?? st.es}</div>
                   <Rank value={st.rank} className="text-lg" />
                   <div className="text-[9px] text-bone/40 mt-0.5 tabular-nums">{st.value}</div>
                 </div>
               ))}
             </div>
             <div className="pt-2 border-t border-bone/10 text-[9px] text-bone/50">
-              {CURRENT_PROCESS.highlight.rank} {lang === "en" ? CURRENT_PROCESS.highlight.en : CURRENT_PROCESS.highlight.es} · {lang === "en" ? CURRENT_PROCESS.highlight.sub_en : CURRENT_PROCESS.highlight.sub_es}
+              {CURRENT_PROCESS.highlight.rank} {CURRENT_PROCESS.highlight[lang] ?? CURRENT_PROCESS.highlight.es} · {CURRENT_PROCESS.highlight[`sub_${lang}`] ?? CURRENT_PROCESS.highlight.sub_es}
               <div className="mt-1">{t.leagueRank}</div>
             </div>
           </div>
@@ -295,8 +314,8 @@ export default function Records() {
                 <div className="pt-2 border-t border-bone/10 text-[9px] text-bone/50">
                   {t.dg}: {dg > 0 ? '+' : ''}{dg} · {t.avg}: {prom} {t.perGame}
                   {(() => {
-                    const n = [].concat((lang === "en" ? season.notes_en ?? season.notes : season.notes) || [])
-                      .filter((x) => !/^(DG|GD|Prom|Avg)\b/.test(x));
+                    const n = [].concat(tx(season, "notes", lang) || [])
+                      .filter((x) => !/^(DG|GD|SG|Prom|Avg|Méd)/.test(x));
                     return n.length > 0 && <div className="mt-1 text-gold-500/80">{n.join(" · ")}</div>;
                   })()}
                 </div>

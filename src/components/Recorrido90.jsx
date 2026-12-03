@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useLang } from "../i18n/LanguageContext.jsx";
+import { useLang, tx } from "../i18n/LanguageContext.jsx";
 import { TEAM } from "../data/staff";
 import { RECORDS, CURRENT_PROCESS } from "../data/results";
 
@@ -37,6 +37,21 @@ const COPY = {
     dossier: "See Bolívar dossier",
     ver: "See the board",
   },
+  pt: {
+    titulo: "O projeto em 90 segundos",
+    cerrar: "Fechar",
+    pasos: ["Quem somos", "Como jogamos", "O que conquistamos", "Onde estamos hoje", "Vamos conversar"],
+    s1: { t: "Uma comissão técnica com ideia própria.", d: "Uma ideia que não depende do adversário, do orçamento nem do cenário." },
+    kpis: [["257", "jogos dirigidos"], ["67%", "aproveitamento"], ["5", "países"]],
+    s2: { t: "A forma importa.", d: "Três princípios que ordenam tudo o que fazemos." },
+    principios: ["A bola organiza", "Uma estrutura equilibrada", "Viajar juntos + cinco segundos"],
+    s3: { t: "Resultados que sustentam a ideia." },
+    s4: { t: "Águilas Doradas 2026-II" },
+    s5: { t: "Vamos conversar sobre o seu projeto.", d: "Enviamos o dossiê completo e uma proposta pensada para o seu clube." },
+    mail: "Escrever para a comissão técnica",
+    dossier: "Ver dossiê Bolívar",
+    ver: "Ver a prancheta",
+  },
 };
 
 function Ordinal({ v, className = "" }) {
@@ -50,7 +65,7 @@ function Ordinal({ v, className = "" }) {
 
 export default function Recorrido90({ onClose }) {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [paso, setPaso] = useState(0);
   const [t0, setT0] = useState(Date.now());
   const [prog, setProg] = useState(0);
@@ -144,7 +159,7 @@ export default function Recorrido90({ onClose }) {
                 </div>
                 <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-bone/60">
                   {TEAM.map((m) => (
-                    <span key={m.slug}><span className="text-bone">{m.name}</span> · {lang === "en" ? m.role_en : m.role}</span>
+                    <span key={m.slug}><span className="text-bone">{m.name}</span> · {tx(m, "role", lang)}</span>
                   ))}
                 </div>
               </div>
@@ -174,7 +189,7 @@ export default function Recorrido90({ onClose }) {
                     <div key={r.title + r.year} className="bg-ink-900 p-5 md:p-6 flex items-center gap-4">
                       <img src={r.logo} alt="" className="w-10 h-10 object-contain flex-shrink-0" />
                       <div>
-                        <div className="font-display text-lg md:text-xl font-bold text-bone leading-tight">{lang === "en" ? r.title_en ?? r.title : r.title}</div>
+                        <div className="font-display text-lg md:text-xl font-bold text-bone leading-tight">{tx(r, "title", lang)}</div>
                         <div className="text-xs text-bone/50 mt-1">{r.club} · <span className="text-gold-500">{r.year}</span></div>
                       </div>
                     </div>
@@ -192,14 +207,14 @@ export default function Recorrido90({ onClose }) {
                 <div className="mt-10 flex items-end gap-5">
                   <Ordinal v={CURRENT_PROCESS.highlight.rank} className="text-8xl md:text-9xl" />
                   <div className="pb-3">
-                    <div className="font-display text-2xl md:text-3xl font-bold text-bone leading-tight">{lang === "en" ? CURRENT_PROCESS.highlight.en : CURRENT_PROCESS.highlight.es}</div>
-                    <div className="text-gold-500 mt-1">{lang === "en" ? CURRENT_PROCESS.highlight.sub_en : CURRENT_PROCESS.highlight.sub_es}</div>
+                    <div className="font-display text-2xl md:text-3xl font-bold text-bone leading-tight">{CURRENT_PROCESS.highlight[lang] ?? CURRENT_PROCESS.highlight.es}</div>
+                    <div className="text-gold-500 mt-1">{CURRENT_PROCESS.highlight[`sub_${lang}`] ?? CURRENT_PROCESS.highlight.sub_es}</div>
                   </div>
                 </div>
                 <div className="mt-10 grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
                   {CURRENT_PROCESS.stats.map((st) => (
                     <div key={st.es} className="bg-ink-900 border border-bone/10 rounded-xl p-3">
-                      <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{lang === "en" ? st.en : st.es}</div>
+                      <div className="text-[9px] uppercase tracking-wider text-bone/40 mb-1 truncate">{st[lang] ?? st.es}</div>
                       <Ordinal v={st.rank} className="text-3xl" />
                     </div>
                   ))}

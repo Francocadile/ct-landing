@@ -1,7 +1,7 @@
 import { TEAM } from "../data/staff";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { useLang } from "../i18n/LanguageContext.jsx";
+import { useLang, tx } from "../i18n/LanguageContext.jsx";
 
 const COPY = {
   es: {
@@ -26,13 +26,24 @@ const COPY = {
     fullProfile: "View full profile",
     profile: "View profile",
   },
+  pt: {
+    eyebrow: "Comissão Técnica",
+    title: (
+      <>
+        Uma equipe<br />
+        <span className="italic text-gold-500">por trás da equipe.</span>
+      </>
+    ),
+    fullProfile: "Ver perfil completo",
+    profile: "Ver perfil",
+  },
 };
 
 export default function Staff() {
   const { lang } = useLang();
-  const t = COPY[lang];
-  const role = (m) => (lang === "en" ? m.role_en ?? m.role : m.role);
-  const bio = (m) => (lang === "en" ? m.bio_en ?? m.bio : m.bio);
+  const t = (COPY[lang] ?? COPY.es);
+  const role = (m) => tx(m, "role", lang);
+  const bio = (m) => tx(m, "bio", lang);
   const flavio = TEAM[0];
   const rest = TEAM.slice(1);
 

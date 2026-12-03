@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { MEDIA, CHANNEL_URL } from "../data/media";
-import { useLang } from "../i18n/LanguageContext.jsx";
+import { useLang, tx } from "../i18n/LanguageContext.jsx";
+
+const TAGS_PT = { "Sesión de entrenamiento": "Sessão de treino", "Juego posicional": "Jogo posicional", "Pretemporada · Águilas Doradas": "Pré-temporada · Águilas Doradas" };
+const tagTxt = (tag, lang) => (lang === "pt" ? TAGS_PT[tag] ?? tag : tag);
 
 const COPY = {
   es: {
@@ -31,6 +34,20 @@ const COPY = {
     trainingLead: "Day-to-day drills and field tasks.",
     videos: "videos",
   },
+  pt: {
+    eyebrow: "Conteúdo",
+    title: (
+      <>
+        Material<br />
+        <span className="italic text-gold-500">audiovisual.</span>
+      </>
+    ),
+    lead: "Treinos recentes: assim se treina a ideia.",
+    canal: "Ver todas as sessões no YouTube",
+    training: "Treinos recentes",
+    trainingLead: "Exercícios e tarefas de campo do dia a dia.",
+    videos: "vídeos",
+  },
 };
 
 function getYTId(url) {
@@ -43,6 +60,7 @@ function getYTThumb(url) {
 }
 
 function VideoCard({ video, title, playing, onPlay }) {
+  const { lang } = useLang();
   const id = getYTId(video.url);
   return (
     <div
@@ -81,7 +99,7 @@ function VideoCard({ video, title, playing, onPlay }) {
         )}
       </div>
       <div className="p-5">
-        {video.tag && <div className="text-[10px] uppercase tracking-[0.18em] text-gold-500 mb-1.5">{video.tag}</div>}
+        {video.tag && <div className="text-[10px] uppercase tracking-[0.18em] text-gold-500 mb-1.5">{tagTxt(video.tag, lang)}</div>}
         <h3 className="font-display text-lg font-bold text-bone leading-tight line-clamp-2 group-hover:text-gold-500 transition-colors">
           {title}
         </h3>
@@ -92,8 +110,8 @@ function VideoCard({ video, title, playing, onPlay }) {
 
 export default function Media() {
   const { lang } = useLang();
-  const t = COPY[lang];
-  const title = (v) => (lang === "en" ? v.title_en ?? v.title : v.title);
+  const t = (COPY[lang] ?? COPY.es);
+  const title = (v) => tx(v, "title", lang);
   const [playing, setPlaying] = useState(null);
   return (
     <section id="media" className="bg-ink-900 py-24 md:py-36 border-t border-bone/10">

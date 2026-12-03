@@ -46,11 +46,32 @@ const COPY = {
       { value: "67%", label: "Win rate" },
     ],
   },
+  pt: {
+    eyebrow: "Comissão Técnica · Flavio Robatto",
+    h1: (
+      <>
+        A forma<br />
+        <span className="italic text-gold-500">importa.</span>
+      </>
+    ),
+    lead:
+      "Podemos mudar estruturas, alturas, posições e estratégias. O que nunca negociamos é a forma, porque é nela que vive a nossa identidade.",
+    cta1: "O projeto em 90 segundos",
+    cta2: "Contato direto",
+    proceso: "Último processo",
+    manual: "Manual do Modelo",
+    kpis: [
+      { value: "5", label: "Títulos como treinador principal" },
+      { value: "5", label: "Países" },
+      { value: "257", label: "Jogos dirigidos" },
+      { value: "67%", label: "Aproveitamento" },
+    ],
+  },
 };
 
 export default function Hero() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [tour, setTour] = useState(false);
 
   const flecha = (
