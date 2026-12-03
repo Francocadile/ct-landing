@@ -86,9 +86,8 @@ export default function Hero() {
           <path d="M610 455 L900 590 L1040 460" strokeDasharray="8 8" />
         </svg>
         {/* Compu: Flavio a la derecha, señalando el título */}
-        <div className="hidden md:block absolute bottom-0 md:right-[-14%] lg:right-[2%] xl:right-[10%] md:h-[76%] lg:h-[86%] aspect-[1024/2051]">
+        <div className="hidden md:block absolute bottom-0 md:right-[-10%] lg:right-[6%] xl:right-[14%] md:h-[76%] lg:h-[86%] aspect-[1024/2051]">
           <img src="/img/flavio/flavio-hero.webp" alt="Flavio Robatto" fetchpriority="high" className="absolute inset-0 w-full h-full object-contain object-bottom select-none" />
-          <div className="absolute right-[97%] top-[22%] w-40 lg:w-56">{flecha}</div>
         </div>
         <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-ink-900 via-ink-900/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-900 via-ink-900/70 to-transparent" />
@@ -99,9 +98,8 @@ export default function Hero() {
         <div className="max-w-4xl md:pt-16">
           {/* Celular: el título al lado de Flavio, que lo señala */}
           <div className="md:hidden relative h-[60svh] -mx-5">
-            <div className="absolute bottom-0 right-[-9%] h-full aspect-[1024/2051]">
+            <div className="absolute bottom-0 right-[-4%] h-full aspect-[1024/2051]">
               <img src="/img/flavio/flavio-hero.webp" alt="Flavio Robatto" fetchpriority="high" className="absolute inset-0 w-full h-full object-contain object-bottom select-none [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)]" />
-              <div className="absolute right-[92%] top-[21%] w-24">{flecha}</div>
             </div>
             <div className="relative z-10 px-5 pt-[2svh] max-w-[64%]">
               <div className="eyebrow mb-4 leading-relaxed">{t.eyebrow}</div>
