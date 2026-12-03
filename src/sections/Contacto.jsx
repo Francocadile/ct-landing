@@ -1,5 +1,6 @@
 import { Mail, Twitter, Instagram, Youtube } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import ContactForm from "../components/ContactForm.jsx";
 
 const COPY = {
   es: {
@@ -50,11 +51,13 @@ export default function Contacto() {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl">
+        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 items-start">
+          <ContactForm />
+          <div className="space-y-8">
           {/* Email */}
           <a
             href="mailto:cuerpotecnicorobatto@gmail.com"
-            className="group card-dark hover:border-gold-500/40 transition-all"
+            className="group block card-dark hover:border-gold-500/40 transition-all"
           >
             <div className="flex items-start gap-5">
               <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500 group-hover:bg-gold-500 group-hover:text-ink-900 transition-colors">
@@ -128,6 +131,7 @@ export default function Contacto() {
                 </div>
               </a>
             </div>
+          </div>
           </div>
         </div>
 
