@@ -99,9 +99,9 @@ export default function Hero() {
         <div className="max-w-4xl md:pt-16">
           {/* Celular: el título al lado de Flavio, que lo señala */}
           <div className="md:hidden relative h-[60svh] -mx-5">
-            <div className="absolute bottom-0 right-[-16%] h-full aspect-[1024/2051]">
+            <div className="absolute bottom-0 right-[-9%] h-full aspect-[1024/2051]">
               <img src="/img/flavio/flavio-hero.webp" alt="Flavio Robatto" fetchpriority="high" className="absolute inset-0 w-full h-full object-contain object-bottom select-none [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)]" />
-              <div className="absolute right-[92%] top-[16%] w-24">{flecha}</div>
+              <div className="absolute right-[92%] top-[21%] w-24">{flecha}</div>
             </div>
             <div className="relative z-10 px-5 pt-[2svh] max-w-[64%]">
               <div className="eyebrow mb-4 leading-relaxed">{t.eyebrow}</div>
