@@ -13,7 +13,7 @@ const COPY = {
       </>
     ),
     lead:
-      "Una idea de juego que no depende del rival, del presupuesto ni del escenario. Cambia el contexto; la forma de jugar, no.",
+      "Podemos cambiar estructuras, alturas, posiciones y estrategias. Lo que nunca negociamos son las formas, porque allí vive nuestra identidad.",
     cta1: "El proyecto en 90 segundos",
     cta2: "Contacto directo",
     proceso: "Último proceso",
@@ -34,7 +34,7 @@ const COPY = {
       </>
     ),
     lead:
-      "A playing idea that doesn't depend on the opponent, the budget or the stage. The context changes; the way we play doesn't.",
+      "We can change structures, heights, positions and strategies. What we never negotiate is the way we play, because that is where our identity lives.",
     cta1: "The project in 90 seconds",
     cta2: "Direct contact",
     proceso: "Latest process",
