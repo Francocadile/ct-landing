@@ -5,15 +5,14 @@ import { SITE } from "../data/site";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const NAV = [
-  { es: "Inicio",      en: "Home",       href: "/#home" },
-  { es: "Modelo",      en: "Model",      href: "/#modelo" },
-  { es: "Manual",      en: "Manual",     href: "/manual-modelo" },
-  { es: "Ensayo",      en: "Essay",      href: "/el-arte-de-ser-protagonistas" },
-  { es: "Trayectoria", en: "Career",     href: "/#clubes" },
-  { es: "Staff",       en: "Staff",      href: "/#staff" },
-  { es: "Logros",      en: "Records",    href: "/#records" },
-  { es: "OpenBase",    en: "OpenBase",   href: "/openbase" },
-  { es: "Contacto",    en: "Contact",    href: "/#contacto" },
+  { es: "Cuerpo técnico", en: "Staff",       href: "/#staff" },
+  { es: "El juego",       en: "The game",    href: "/#el-juego" },
+  { es: "Rendimiento",    en: "Performance", href: "/#records" },
+  { es: "Método",         en: "Method",      href: "/#metodo" },
+  { es: "Videos",         en: "Videos",      href: "/#videos" },
+  { es: "Modelo",         en: "Model",       href: "/modelo" },
+  { es: "Manual",         en: "Manual",      href: "/manual-modelo" },
+  { es: "Contacto",       en: "Contact",     href: "/#contacto" },
 ];
 
 function LangToggle({ className = "" }) {

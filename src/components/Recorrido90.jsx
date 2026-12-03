@@ -93,7 +93,7 @@ export default function Recorrido90({ onClose }) {
   const irAPizarra = () => {
     onClose();
     setTimeout(() => {
-      document.getElementById("juego-posicion")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      (document.getElementById("pizarra") || document.getElementById("juego-posicion"))?.scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(() => window.dispatchEvent(new CustomEvent("pizarra:abrir", { detail: { modo: "sistemas", valor: "IP" } })), 600);
     }, 50);
   };

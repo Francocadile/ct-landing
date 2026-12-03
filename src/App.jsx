@@ -16,6 +16,7 @@ import JuniorProyecto from "./pages/JuniorProyecto.jsx";
 import AguilasDoradasProyecto from "./pages/AguilasDoradasProyecto.jsx";
 import ManualModelo from "./pages/ManualModelo.jsx";
 import Protagonistas from "./pages/ElArteDeSerProtagonistas.jsx";
+import ModeloPage from "./pages/ModeloPage.jsx";
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/america-cali-proyecto-2026" element={<AmericaCaliProyecto />} />
         <Route path="/junior-proyecto-2026" element={<JuniorProyecto />} />
         <Route path="/aguilas-doradas-proyecto-2026" element={<AguilasDoradasProyecto />} />
+        <Route path="/modelo" element={<ModeloPage />} />
         <Route path="/manual-modelo" element={<ManualModelo />} />
         <Route path="/el-arte-de-ser-protagonistas" element={<Protagonistas />} />
         <Route path="/dossier-bolivar-2025" element={<DossierBolivar />} />

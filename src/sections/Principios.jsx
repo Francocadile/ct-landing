@@ -4,7 +4,7 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 // Textos breves a validar con Flavio antes de publicar.
 const COPY = {
   es: {
-    eyebrow: "Identidad",
+    eyebrow: "El juego",
     title: (
       <>
         Tres principios que <span className="italic text-gold-500">ordenan todo.</span>
@@ -33,7 +33,7 @@ const COPY = {
     ],
   },
   en: {
-    eyebrow: "Identity",
+    eyebrow: "The game",
     title: (
       <>
         Three principles that <span className="italic text-gold-500">order everything.</span>
@@ -64,7 +64,7 @@ const COPY = {
 };
 
 export function abrirPizarra(detalle) {
-  const el = document.getElementById("juego-posicion");
+  const el = document.getElementById("pizarra") || document.getElementById("juego-posicion");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   setTimeout(() => window.dispatchEvent(new CustomEvent("pizarra:abrir", { detail: detalle })), 500);
 }
@@ -73,7 +73,7 @@ export default function Principios() {
   const { lang } = useLang();
   const t = COPY[lang];
   return (
-    <section id="principios-identidad" className="bg-ink-950 py-20 md:py-28 border-t border-bone/10">
+    <section id="el-juego" className="bg-ink-950 py-20 md:py-28 border-t scroll-mt-16 border-bone/10">
       <div className="container-x">
         <div className="max-w-3xl mb-12">
           <div className="eyebrow mb-5">{t.eyebrow}</div>

@@ -1,15 +1,16 @@
 import Hero from "./sections/Hero";
-import Principios from "./sections/Principios";
-import PropuestaClub from "./sections/PropuestaClub";
-import WorldComparison from "./sections/WorldComparison";
-import Convicciones from "./sections/Convicciones";
-import ClubsWorked from "./sections/ClubsWorked";
-import Staff from "./sections/Staff";
-import Records from "./sections/Records";
 import UltimoProceso from "./sections/UltimoProceso";
-import YouTubeSection from "./sections/YouTubeSection";
-import Modelo from "./sections/Modelo";
+import Staff from "./sections/Staff";
+import Principios from "./sections/Principios";
+import Convicciones from "./sections/Convicciones";
+import PizarraSeccion from "./sections/PizarraSeccion";
+import Records from "./sections/Records";
+import WorldComparison from "./sections/WorldComparison";
+import ClubsWorked from "./sections/ClubsWorked";
+import PropuestaClub from "./sections/PropuestaClub";
+import Metodo from "./sections/Metodo";
 import OpenbaseHome from "./sections/OpenbaseHome";
+import YouTubeSection from "./sections/YouTubeSection";
 import Media from "./sections/Media";
 import Contacto from "./sections/Contacto";
 
@@ -17,18 +18,25 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Principios />
       <UltimoProceso />
+      <Staff />
+      {/* El juego */}
+      <Principios />
+      <Convicciones />
+      <PizarraSeccion />
+      {/* El rendimiento */}
       <Records />
       <WorldComparison />
       <ClubsWorked />
+      {/* El método */}
+      <div id="metodo" className="scroll-mt-16" />
       <PropuestaClub />
-      <Modelo />
-      <Convicciones />
-      <Staff />
+      <Metodo />
+      <OpenbaseHome />
+      {/* Videoteca */}
+      <div id="videos" className="scroll-mt-16" />
       <YouTubeSection />
       <Media />
-      <OpenbaseHome />
       <Contacto />
     </>
   );
