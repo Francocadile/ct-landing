@@ -936,7 +936,7 @@ function VideoBlock({ title, videoId, eyebrow, watchLabel, playLabel }) {
 
 export default function Protagonistas() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
 
   return (
     <div className="bg-ink-900 min-h-screen">

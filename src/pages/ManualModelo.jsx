@@ -467,7 +467,7 @@ const COPY = {
 
 export default function ManualModelo() {
   const { lang } = useLang();
-  const t = COPY[lang];
+  const t = (COPY[lang] ?? COPY.es);
   const [expandido, setExpandido] = useState(null);
 
   return (
