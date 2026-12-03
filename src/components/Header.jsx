@@ -73,7 +73,7 @@ export default function Header() {
           {SITE.name}
         </a>
 
-        <nav className="hidden gap-5 lg:gap-7 md:flex md:items-center">
+        <nav className="hidden gap-6 xl:flex xl:items-center">
           {NAV.map((item) => (
             <a key={item.href} href={item.href} className={linkCls(item.href)}>
               {item[lang]}
@@ -82,7 +82,7 @@ export default function Header() {
           <LangToggle className="ml-1" />
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <LangToggle />
           <button
             onClick={() => setOpen((v) => !v)}
@@ -95,7 +95,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-bone/10 bg-ink-800 md:hidden">
+        <div className="border-t border-bone/10 bg-ink-800 xl:hidden">
           {NAV.map((item) => (
             <a
               key={item.href}
