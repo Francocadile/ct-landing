@@ -13,13 +13,13 @@ const COPY = {
       </>
     ),
     lead:
-      "Una idea de juego construida en 5 países y consagrada con Bolívar. Trabajo, identidad y resultados que dejan huella.",
+      "Una idea de juego que no depende del rival, del presupuesto ni del escenario. Cambia el contexto; la forma de jugar, no.",
     cta1: "El proyecto en 90 segundos",
     cta2: "Contacto directo",
     proceso: "Último proceso",
     manual: "Manual del Modelo",
     kpis: [
-      { value: "4", label: "Títulos con Bolívar" },
+      { value: "5", label: "Títulos como entrenador principal" },
       { value: "5", label: "Países" },
       { value: "257", label: "Partidos dirigidos" },
       { value: "67%", label: "Efectividad" },
@@ -34,13 +34,13 @@ const COPY = {
       </>
     ),
     lead:
-      "A philosophy of play built across 5 countries and crowned with Bolívar. Work, identity and results that leave a mark.",
+      "A playing idea that doesn't depend on the opponent, the budget or the stage. The context changes; the way we play doesn't.",
     cta1: "The project in 90 seconds",
     cta2: "Direct contact",
     proceso: "Latest process",
     manual: "The Model Manual",
     kpis: [
-      { value: "4", label: "Titles with Bolívar" },
+      { value: "5", label: "Titles as head coach" },
       { value: "5", label: "Countries" },
       { value: "257", label: "Matches managed" },
       { value: "67%", label: "Win rate" },
