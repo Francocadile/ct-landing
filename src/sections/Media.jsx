@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MEDIA, TRAINING, TRAINING_LISTS } from "../data/media";
+import { MEDIA, CHANNEL_URL } from "../data/media";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 const COPY = {
@@ -11,7 +11,8 @@ const COPY = {
         <span className="italic text-gold-500">audiovisual.</span>
       </>
     ),
-    lead: "Videos, análisis tácticos y entrenamientos del cuerpo técnico.",
+    lead: "Sesiones de entrenamiento recientes: así se entrena la idea.",
+    canal: "Ver todas las sesiones en YouTube",
     training: "Entrenamientos recientes",
     trainingLead: "Ejercicios y tareas de campo del día a día.",
     videos: "videos",
@@ -24,7 +25,8 @@ const COPY = {
         <span className="italic text-gold-500">material.</span>
       </>
     ),
-    lead: "Videos, tactical analysis and training sessions from the coaching staff.",
+    lead: "Recent training sessions: this is how the idea is trained.",
+    canal: "See all sessions on YouTube",
     training: "Recent training",
     trainingLead: "Day-to-day drills and field tasks.",
     videos: "videos",
@@ -112,24 +114,8 @@ export default function Media() {
           ))}
         </div>
 
-        <div className="mt-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
-          <div>
-            <h3 className="font-display text-2xl md:text-3xl font-bold text-bone">{t.training}</h3>
-            <p className="text-bone/50 mt-2">{t.trainingLead}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {TRAINING_LISTS.map((l) => (
-              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-bone/15 text-xs text-bone/70 hover:text-gold-400 hover:border-gold-500/50 transition-colors">
-                {title(l)} <span className="text-bone/40">· {l.count} {t.videos}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TRAINING.map((video) => (
-            <VideoCard key={video.url} video={video} title={title(video)} playing={playing === video.url} onPlay={() => setPlaying(video.url)} />
-          ))}
+        <div className="mt-10 text-center">
+          <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">{t.canal}</a>
         </div>
       </div>
     </section>

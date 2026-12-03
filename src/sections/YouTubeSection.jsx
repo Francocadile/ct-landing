@@ -5,19 +5,19 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 
 const VIDEOS = [
   {
-    id: "MENg3uZzJdE",
-    titulo: { es: "Presión alta mano a mano en inicio rival", en: "High man-to-man press on the opponent's build-up" },
-    descripcion: { es: "Agresividad colectiva desde el primer pase del rival", en: "Collective aggression from the opponent's first pass" },
+    id: "yiE9CGtAq40",
+    titulo: { es: "Cómo entrenar la posesión y la progresión", en: "How to train possession and progression" },
+    descripcion: { es: "Dos tareas técnico-tácticas · Águilas Doradas", en: "Two technical-tactical drills · Águilas Doradas" },
   },
   {
-    id: "9mpSMvbfZ8w",
-    titulo: { es: "Identidad de juego reconocible", en: "A recognizable playing identity" },
-    descripcion: { es: "Juego de posición y principios estructurales", en: "Positional play and structural principles" },
+    id: "fWKm9ZGOC7k",
+    titulo: { es: "Tarea en 3 zonas: defender, recuperar y volver a jugar", en: "3-zone drill: defend, win it back and play again" },
+    descripcion: { es: "Tarea táctica · Águilas Doradas", en: "Tactical drill · Águilas Doradas" },
   },
   {
-    id: "QJUQSiFhaH4",
-    titulo: { es: "Modelo de juego", en: "Playing model" },
-    descripcion: { es: "Entrenamiento estructurado bajo los principios del modelo", en: "Structured training under the principles of the model" },
+    id: "4CTMSKYRt1E",
+    titulo: { es: "Pressing + tenencia + superioridades: 4 zonas para atacar", en: "Pressing + possession + superiorities: 4 zones to attack" },
+    descripcion: { es: "Sesión de entrenamiento", en: "Training session" },
   },
 ];
 
