@@ -5,60 +5,70 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 // carga: 0 libre · 1 baja · 2 media · 3 alta · 4 partido (cualitativa, no es un valor medido)
 const DIAS = {
   es: [
-    { dia: "Lunes", corto: "Lun", md: "MD+1", ori: "Recuperación", carga: 1,
+    { dia: "Lunes", corto: "Lun", md: "MD+1", ori: "Descanso", carga: 0,
+      obj: "Día libre para el plantel. El cuerpo técnico analiza el rendimiento del partido.",
+      tac: ["Análisis de rendimiento del partido"], cog: [], fis: ["Entrenamiento compensatorio individual"] },
+    { dia: "Martes", corto: "Mar", md: "MD+2", ori: "Recuperación", carga: 1,
       obj: "Recuperar a los que jugaron y completar la carga de los que no.",
-      campo: ["Titulares: regenerativo y movilidad", "Suplentes: compensatorio con carreras a alta velocidad para completar la semana"],
-      gym: ["Titulares: movilidad y gemelo", "Suplentes: fuerza de mantenimiento"] },
-    { dia: "Martes", corto: "Mar", md: "MD+2", ori: "Descanso", carga: 0,
-      obj: "Día libre para el plantel. El cuerpo técnico analiza el partido y cierra el plan de la semana.",
-      campo: [], gym: [] },
+      tac: ["Partido condicionado (suplentes)", "Regenerativo (titulares)"],
+      cog: ["Entrenamiento de campo visual"],
+      fis: ["Fuerza core · propiocepción dinámica · excéntricos"] },
     { dia: "Miércoles", corto: "Mié", md: "MD-4", ori: "Fuerza", carga: 3,
-      obj: "El día de mayor tensión: fuerza pesada lejos del partido, a unas 72 horas.",
-      campo: ["Juegos reducidos con muchas acciones de fuerza: aceleraciones, frenadas y duelos"],
-      gym: ["Bloques por patrón: fuerza → pliometría → desaceleración → asistido", "Carga regulada por esfuerzo percibido y velocidad de ejecución"] },
+      obj: "El día de mayor tensión, lejos del partido: fuerza pesada a unas 72 horas.",
+      tac: ["Reducido orientado al sistema de juego"],
+      cog: ["Memoria en circuito de pases"],
+      fis: ["Fuerza-potencia neuromuscular con contrastes", "Bloques: fuerza → pliometría → desaceleración → asistido"] },
     { dia: "Jueves", corto: "Jue", md: "MD-3", ori: "Estructura", carga: 3,
-      obj: "El día de volumen: el juego en su estructura completa y en espacios amplios.",
-      campo: ["Partido condicionado 11 vs 11 en espacios grandes", "Resistencia: tempo y carreras a alta velocidad"],
-      gym: ["Preventivo y core"] },
+      obj: "El día de volumen: el juego en su estructura completa y con las consignas del modelo.",
+      tac: ["Fútbol con consignas en espacios amplios"],
+      cog: ["Senso-perceptivo · estímulo auditivo"],
+      fis: ["Fuerza core · propiocepción dinámica", "Resistencia: tempo y carreras a alta velocidad"] },
     { dia: "Viernes", corto: "Vie", md: "MD-2", ori: "Velocidad", carga: 2,
-      obj: "Velocidad máxima con fatiga baja y el plan de partido en la cancha.",
-      campo: ["Sprints y velocidad máxima", "Ataques posicionales y plan de partido"],
-      gym: ["Activación previa al sprint"] },
+      obj: "Velocidad máxima con fatiga baja y el plan contra el rival en la cancha.",
+      tac: ["Finalizaciones y transiciones", "Acciones específicas según el rival"],
+      cog: ["Toma de decisiones · definición"],
+      fis: ["Circuito neuromuscular · velocidad máxima"] },
     { dia: "Sábado", corto: "Sáb", md: "MD-1", ori: "Activación", carga: 1,
-      obj: "Llegar frescos, activados y con el plan claro.",
-      campo: ["Activación y velocidad de reacción", "Balón parado y repaso del plan"],
-      gym: [] },
+      obj: "Llegar frescos, unidos y con el plan claro.",
+      tac: ["Repaso: salidas, laterales y balón parado"],
+      cog: ["Socio-afectivo · juegos en equipo"],
+      fis: ["Activación neuromuscular"] },
     { dia: "Domingo", corto: "Dom", md: "MD", ori: "Partido", carga: 4,
       obj: "Competir. Todo lo de la semana apunta a este día.",
-      campo: ["Partido"], gym: [] },
+      tac: ["Competencia"], cog: [], fis: [] },
   ],
   en: [
-    { dia: "Monday", corto: "Mon", md: "MD+1", ori: "Recovery", carga: 1,
+    { dia: "Monday", corto: "Mon", md: "MD+1", ori: "Rest", carga: 0,
+      obj: "Day off for the squad. The staff analyzes the match performance.",
+      tac: ["Match performance analysis"], cog: [], fis: ["Individual compensatory training"] },
+    { dia: "Tuesday", corto: "Tue", md: "MD+2", ori: "Recovery", carga: 1,
       obj: "Recover those who played and top up the load of those who didn't.",
-      campo: ["Starters: regenerative work and mobility", "Subs: compensatory session with high-speed running to complete the week"],
-      gym: ["Starters: mobility and calves", "Subs: maintenance strength"] },
-    { dia: "Tuesday", corto: "Tue", md: "MD+2", ori: "Rest", carga: 0,
-      obj: "Day off for the squad. The staff analyzes the match and closes the week's plan.",
-      campo: [], gym: [] },
+      tac: ["Conditioned game (subs)", "Regenerative session (starters)"],
+      cog: ["Visual field training"],
+      fis: ["Core strength · dynamic proprioception · eccentrics"] },
     { dia: "Wednesday", corto: "Wed", md: "MD-4", ori: "Strength", carga: 3,
-      obj: "The highest-tension day: heavy strength far from the match, about 72 hours out.",
-      campo: ["Small-sided games with many strength actions: accelerations, braking and duels"],
-      gym: ["Blocks by pattern: strength → plyometrics → deceleration → assisted", "Load regulated by perceived effort and lifting velocity"] },
+      obj: "The highest-tension day, far from the match: heavy strength about 72 hours out.",
+      tac: ["Small-sided game oriented to the playing system"],
+      cog: ["Memory in passing circuit"],
+      fis: ["Neuromuscular strength-power with contrasts", "Blocks: strength → plyometrics → deceleration → assisted"] },
     { dia: "Thursday", corto: "Thu", md: "MD-3", ori: "Structure", carga: 3,
-      obj: "The volume day: the game in its full structure and in large spaces.",
-      campo: ["Conditioned 11 v 11 in large spaces", "Endurance: tempo and high-speed running"],
-      gym: ["Prevention and core"] },
+      obj: "The volume day: the game in its full structure and with the model's instructions.",
+      tac: ["Football with instructions in large spaces"],
+      cog: ["Sensory-perceptive · auditory stimulus"],
+      fis: ["Core strength · dynamic proprioception", "Endurance: tempo and high-speed running"] },
     { dia: "Friday", corto: "Fri", md: "MD-2", ori: "Speed", carga: 2,
-      obj: "Top speed with low fatigue, and the match plan on the pitch.",
-      campo: ["Sprints and maximum speed", "Positional attacks and match plan"],
-      gym: ["Pre-sprint activation"] },
+      obj: "Top speed with low fatigue, and the plan against the opponent on the pitch.",
+      tac: ["Finishing and transitions", "Opponent-specific actions"],
+      cog: ["Decision-making · finishing"],
+      fis: ["Neuromuscular circuit · top speed"] },
     { dia: "Saturday", corto: "Sat", md: "MD-1", ori: "Activation", carga: 1,
-      obj: "Arrive fresh, activated and with a clear plan.",
-      campo: ["Activation and reaction speed", "Set pieces and plan review"],
-      gym: [] },
+      obj: "Arrive fresh, united and with a clear plan.",
+      tac: ["Review: build-up, throw-ins and set pieces"],
+      cog: ["Socio-affective · team games"],
+      fis: ["Neuromuscular activation"] },
     { dia: "Sunday", corto: "Sun", md: "MD", ori: "Match", carga: 4,
       obj: "Compete. Everything in the week points to this day.",
-      campo: ["Match"], gym: [] },
+      tac: ["Competition"], cog: [], fis: [] },
   ],
 };
 
@@ -66,12 +76,13 @@ const COPY = {
   es: {
     eyebrow: "El método",
     title: <>Una semana <span className="italic text-gold-500">con intención.</span></>,
-    lead: "Cada día tiene una orientación. Tocá un día para ver qué se trabaja en el campo y en el gimnasio.",
+    lead: "Cada día tiene una orientación. Tocá un día para ver qué se trabaja en lo táctico, lo cognitivo y lo físico.",
     carga: "Perfil de carga",
     niveles: ["Libre", "Baja", "Media", "Alta", "Partido"],
-    campo: "Campo", gym: "Gimnasio",
+    tac: "Táctico", cog: "Cognitivo", fis: "Físico",
     reglasT: "Reglas de la semana",
     reglas: [
+      "Todos los días hay trabajo compensatorio individual-grupal.",
       "La fuerza pesada va lejos del partido (MD-4).",
       "Las carreras a alta velocidad de la semana no superan 1,5 veces las del partido.",
       "Todos los días se mide: GPS, esfuerzo percibido y bienestar, en OpenBase.",
@@ -80,12 +91,13 @@ const COPY = {
   en: {
     eyebrow: "The method",
     title: <>A week <span className="italic text-gold-500">with intent.</span></>,
-    lead: "Every day has an orientation. Tap a day to see what's done on the pitch and in the gym.",
+    lead: "Every day has an orientation. Tap a day to see the tactical, cognitive and physical work.",
     carga: "Load profile",
     niveles: ["Off", "Low", "Medium", "High", "Match"],
-    campo: "Pitch", gym: "Gym",
+    tac: "Tactical", cog: "Cognitive", fis: "Physical",
     reglasT: "Rules of the week",
     reglas: [
+      "Every day includes individual-group compensatory work.",
       "Heavy strength stays far from the match (MD-4).",
       "Weekly high-speed running never exceeds 1.5 times the match's.",
       "Every day is measured: GPS, perceived effort and wellness, in OpenBase.",
@@ -142,10 +154,10 @@ export default function SemanaTipo() {
           </div>
           <p className="text-bone/70 leading-relaxed max-w-2xl">{d.obj}</p>
 
-          {(d.campo.length > 0 || d.gym.length > 0) && (
-            <div className="mt-6 grid md:grid-cols-2 gap-3 md:gap-4">
-              {[[t.campo, d.campo], [t.gym, d.gym]].filter(([, l]) => l.length).map(([tit, l]) => (
-                <div key={tit} className="rounded-xl bg-ink-900 border border-bone/5 p-4 md:p-5">
+          {(d.tac.length + d.cog.length + d.fis.length) > 0 && (
+            <div className="mt-6 grid md:grid-cols-3 gap-3 md:gap-4">
+              {[[t.tac, d.tac, true], [t.cog, d.cog], [t.fis, d.fis]].filter(([, l]) => l.length).map(([tit, l, main]) => (
+                <div key={tit} className={`rounded-xl p-4 md:p-5 border ${main ? "bg-gold-500/[0.06] border-gold-500/30" : "bg-ink-900 border-bone/5"}`}>
                   <div className="text-[10px] uppercase tracking-[0.2em] text-gold-500 mb-3">{tit}</div>
                   <ul className="space-y-2">
                     {l.map((b) => (
@@ -163,7 +175,7 @@ export default function SemanaTipo() {
         {/* Reglas */}
         <div className="border-t border-bone/10 bg-ink-900/60 p-5 md:p-8">
           <div className="text-[10px] uppercase tracking-[0.2em] text-bone/40 mb-4">{t.reglasT}</div>
-          <ol className="grid md:grid-cols-3 gap-3 md:gap-6">
+          <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
             {t.reglas.map((r, k) => (
               <li key={r} className="flex gap-3">
                 <span className="font-display text-xl font-black text-gold-500/80 tabular-nums leading-none">0{k + 1}</span>
