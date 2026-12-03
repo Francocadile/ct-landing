@@ -463,6 +463,176 @@ const COPY = {
       "Manipulate the opponent emotionally through control of the game",
     ],
   },
+  pt: {
+    eyebrow: "Documentação Técnica",
+    backToEssay: "Antes, leia o Ensaio Filosófico",
+    heroTitle: (
+      <>
+        Manual do <span className="text-gold-500">Modelo</span>
+      </>
+    ),
+    heroLead:
+      "Fundamentos conceituais do jogo de posição. Princípios, situações táticas e aplicação prática do modelo.",
+    philosophy: (
+      <>
+        <span className="block">
+          O verdadeiro jogo de posição não começa com a bola.<br />
+          <strong className="text-gold-400">Começa com a cabeça.</strong>
+        </span>
+
+        <span className="block">
+          Muitas equipes acreditam que jogar bem é dar muitos passes. Não.<br />
+          Jogar bem é entender onde se posicionar, quando atrair, quando fixar e como gerar superioridades para que o adversário comece a correr atrás das nossas decisões.
+        </span>
+
+        <span className="block font-display text-xl text-gold-400 font-bold">
+          A bola deve organizar a equipe e desorganizar emocionalmente o adversário.<br />
+          Aí nasce o domínio real.
+        </span>
+
+        <span className="block">
+          As grandes equipes não jogam desesperadas.<br />
+          Jogam com <strong className="text-bone">estrutura</strong>, com <strong className="text-bone">sentido</strong> e com <strong className="text-bone">inteligência coletiva</strong>.
+        </span>
+
+        <span className="block">
+          Quando um jogador compreende o espaço, deixa de correr por necessidade e começa a se mover com intenção.
+        </span>
+
+        <span className="block text-bone/70 italic">
+          O futebol moderno exige cada vez menos improvisação vazia e mais compreensão do jogo.
+        </span>
+      </>
+    ),
+    heroQuote:
+      '"O jogo de posição não se trata apenas de mover a bola. Trata-se de mover adversários."',
+    heroQuoteSub:
+      "A fixação é a capacidade de manipular comportamentos defensivos por meio de posicionamento, ameaça e relações espaciais.",
+    fijacionTitle: "Conceitos de Fixação",
+    fijacionLead: "Três formas de manipular a estrutura defensiva adversária",
+    situacionLabel: "Situação de jogo",
+    fijacionClosing: (
+      <>
+        A grande equipe não joga onde está a bola.<br />
+        <span className="text-gold-400">Joga onde a vantagem vai aparecer.</span>
+      </>
+    ),
+    manualTitle: (
+      <>
+        Manual Básico do <span className="text-gold-500">Jogo de Posição</span>
+      </>
+    ),
+    manualLead: "Quinze princípios fundamentais que estruturam o modelo",
+    apuntesTitle: (
+      <>
+        Anotações <span className="text-gold-500">Práticas</span>
+      </>
+    ),
+    apuntesLead: "Conceitos táticos aplicados com exemplos em vídeo",
+    videoPending: "Vídeo pendente",
+    videoComingSoon: (id) => `Anotação #${id} - Vídeo em breve`,
+    resumenTitle: "Princípios do Jogo de Posição",
+    resumenLead: "Síntese operacional do modelo",
+    conceptosFijacion: [
+      {
+        id: 1,
+        titulo: "Fixar pela Amplitude",
+        subtitulo: "Abrir para esticar a estrutura adversária",
+        principio: "O ponta mantém a máxima amplitude para impedir que o lateral adversário feche por dentro. Aí aparece a primeira vantagem: se o lateral não pode fechar, o meia adversário fica longe demais do corredor interior.",
+        situacion: [
+          "Saída em 3-2-5",
+          "Ponta esquerda bem colado à linha",
+          "Lateral adversário obrigado a respeitar a amplitude",
+          "Meia esquerdo recebe entre o lateral e o volante adversário",
+        ],
+        conclusion: "Talvez o ponta nem toque na bola. Mas sua posição libera o intervalo interior.",
+      },
+      {
+        id: 2,
+        titulo: "Fixar por Dentro",
+        subtitulo: "Atrair para liberar por fora",
+        principio: "Aqui o objetivo muda: concentramos jogadores por dentro para atrair a pressão e liberar o lado fraco. O adversário colapsa por dentro. Então aparece a mudança de orientação.",
+        situacion: [
+          "O 5 joga com o meia direito e o falso ponta por dentro",
+          "O adversário fecha por dentro, encurta distâncias, salta sobre o receptor",
+          "Então: o zagueiro quebra a linha com um passe longo cruzado para o ponta oposto",
+        ],
+        conclusion: "A vantagem não nasce do passe longo. Nasce da acumulação prévia.",
+      },
+      {
+        id: 3,
+        titulo: "Fixar a Profundidade",
+        subtitulo: "Ameaçar as costas para ganhar tempo",
+        principio: "Um dos conceitos mais subestimados. Quando o atacante ameaça constantemente a profundidade: a linha defensiva recua, aparece tempo entre linhas e cresce o espaço para os meias. Mesmo que o passe nunca chegue.",
+        situacion: [
+          "O atacante fixa os zagueiros atacando permanentemente as costas",
+          "Então: os zagueiros não conseguem antecipar e o volante adversário hesita",
+          "O meia recebe livre à frente dos volantes",
+        ],
+        conclusion: "A ameaça em profundidade organiza toda a estrutura adversária.",
+      },
+    ],
+    manualBasico: [
+      { num: 1, titulo: "O objetivo do modelo", contenido: "O jogo de posição busca dominar a partida por meio da ocupação racional do espaço, da circulação inteligente da bola e da geração constante de superioridades. A posse não é um fim estético: é uma ferramenta para controlar emocional e taticamente o adversário." },
+      { num: 2, titulo: "Ocupação racional do espaço", contenido: "Cada jogador deve ocupar uma zona útil para gerar linhas de passe, ampliar o campo, criar intervalos e sustentar o equilíbrio coletivo. O posicionamento correto dos jogadores permite continuidade, conexões e controle espacial." },
+      { num: 3, titulo: "Superioridades", contenido: "O objetivo permanente é liberar um jogador. Tipos: numérica, posicional, qualitativa e dinâmica. A circulação deve provocar dúvidas, saltos, desordem e espaços livres." },
+      { num: 4, titulo: "O homem livre", contenido: "Todo ataque deve buscar o jogador sem pressão. A bola circula para atrair adversários, fixar marcações e liberar vantagens. O homem livre representa a vantagem tática do sistema." },
+      { num: 5, titulo: "Fixar para liberar", contenido: "Um jogador ocupa ou ameaça uma zona para liberar outra. Pode-se fixar pela amplitude, por dentro ou pela profundidade. A função principal é manipular comportamentos defensivos." },
+      { num: 6, titulo: "O terceiro homem", contenido: "O passe intermediário elimina a pressão e libera uma nova linha. Sequência típica: zagueiro → volante → meia livre. Objetivo: superar linhas, acelerar a circulação e progredir coletivamente." },
+      { num: 7, titulo: "Distâncias de relação", contenido: "A equipe deve respeitar distâncias funcionais entre os companheiros. Muito perto: facilita a pressão adversária. Muito longe: rompe as conexões. A estrutura deve permitir apoios constantes, velocidade associativa e continuidade do jogo." },
+      { num: 8, titulo: "Atacar preparados para defender", contenido: "A organização ofensiva deve preparar a futura recuperação. A equipe ataca mantendo equilíbrio estrutural, distâncias corretas e posições que facilitem a pressão imediata pós-perda. Não existe separação total entre ataque e defesa." },
+      { num: 9, titulo: "Pressão pós-perda", contenido: "A perda inicia imediatamente a fase defensiva. A equipe deve reagir rápido, cercar a zona da perda, recuperar perto e impedir a transição adversária. A organização ofensiva deve preparar a recuperação." },
+      { num: 10, titulo: "Jogar o que se vê", contenido: "O jogador deve interpretar tempo, espaço, pressão, orientação adversária e vantagens contextuais. Não executar mecanicamente. O jogador deve compreender e interpretar o jogo constantemente." },
+      { num: 11, titulo: "Interpretar contexto e vantagens", contenido: "Cada situação de jogo apresenta vantagens específicas segundo a posição adversária, os espaços disponíveis, o momento da partida e o estado físico. O jogador deve ler o contexto constantemente para identificar onde aparece a vantagem tática." },
+      { num: 12, titulo: "Viajar juntos como estrutura coletiva", contenido: "A equipe viaja junta. A bola organiza deslocamentos, alturas, pressões e coberturas. Todos os movimentos devem sustentar equilíbrio, compactação, controle e relações coletivas. A equipe se move como um organismo único." },
+      { num: 13, titulo: "Manter o equilíbrio ofensivo e defensivo", contenido: "A estrutura deve garantir equilíbrio permanente entre capacidade ofensiva e segurança defensiva. Posições, alturas e relações se ajustam para sustentar as duas fases ao mesmo tempo, evitando exposição excessiva." },
+      { num: 14, titulo: "Usar a bola como organizadora coletiva", contenido: "A bola não apenas inicia ataques. A bola organiza as distâncias, as alturas, as relações, as coberturas e a pressão futura. A bola é a organizadora central do comportamento coletivo da equipe." },
+      { num: 15, titulo: "Manipular emocionalmente o adversário", contenido: "O jogo de posição também busca confiança, controle emocional, autoridade psicológica e identidade coletiva. O adversário deve se sentir incomodado, desorganizado e cansado mentalmente. O controle da bola gera o controle emocional da partida." },
+    ],
+    apuntes: [
+      {
+        id: 1,
+        categoria: "EQUIPE",
+        titulo: "Viajar juntos: a regra dos 5 segundos",
+        contenido: "A equipe deve ter claro o conceito de viajar juntos. É isso que torna possível a regra dos 5 segundos, que indica aos jogadores próximos da perda ir em VELOCIDADE MÁXIMA recuperar. Nessa situação, todo o resto da equipe se desloca no mínimo 5 metros em direção à bola (fechamento dos jogadores do lado oposto). Isso facilita estarmos mais juntos diante de uma possível saída adversária da pressão.",
+        quote: "Viajar juntos: 5 segundos, velocidade máxima",
+        videoId: "AhDtsUIvk5Y",
+      },
+      {
+        id: 2,
+        categoria: "EQUIPE",
+        titulo: "A bola nos organiza",
+        contenido: "A bola não apenas inicia ataques. A bola nos organiza: as distâncias, as alturas, as relações, as coberturas, a pressão futura. Por isso não existe separação total entre ataque e defesa: a equipe se posiciona pensando nos dois momentos ao mesmo tempo. Ideia central: atacamos preparados para defender. Defendemos preparados para atacar. Isso gera continuidade estrutural, menos desorganização e melhores transições.",
+        quote: "Atacamos preparados para defender. Defendemos preparados para atacar.",
+        videoId: "OcVw1KNfF3U",
+      },
+      {
+        id: 3,
+        categoria: "INDIVIDUAL",
+        titulo: "A posição gera vantagens",
+        contenido: "A posição serve principalmente para gerar vantagens. A bola chega ao jogador, e não o contrário. Respeitar as distâncias de relação, jogar a partir da minha posição e confiar no passe do meu companheiro para que ela me chegue com alguma vantagem; saber me mover dentro de espaços dinâmicos, que se abrem e se fecham conforme a interação do adversário, sem invadir o espaço dos companheiros. E, dentro desses espaços, perfilar bem o corpo com a intenção de uma jogada futura, aproveitando minha posição: esse é o objetivo.",
+        quote: "A bola chega ao jogador, não o contrário",
+        videoId: "cyS-CSZ-hVQ",
+      },
+    ],
+    principiosResumen: [
+      "Ocupar racionalmente os espaços",
+      "Manter o posicionamento coletivo correto",
+      "Gerar superioridades constantes",
+      "Encontrar permanentemente o homem livre",
+      "Fixar para liberar espaços e vantagens",
+      "Usar o terceiro homem para progredir",
+      "Respeitar as distâncias de relação",
+      "Atacar preparados para defender",
+      "Pressionar imediatamente após a perda",
+      "Jogar o que se vê",
+      "Interpretar contexto e vantagens",
+      "Viajar juntos como estrutura coletiva",
+      "Manter o equilíbrio ofensivo e defensivo",
+      "Usar a bola como organizadora coletiva",
+      "Manipular emocionalmente o adversário por meio do controle do jogo",
+    ],
+  },
 };
 
 export default function ManualModelo() {

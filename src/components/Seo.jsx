@@ -26,9 +26,9 @@ const RUTAS = {
     pt: ["A arte de ser protagonistas · Flavio Robatto", "Ensaio de Flavio Robatto sobre o jogo de posição."],
   },
   "/cv": {
-    es: ["CV · Flavio Robatto", "Currículum ejecutivo y ampliado de Flavio Robatto: trayectoria, palmarés, estadísticas e idea de juego. Descargable en PDF."],
-    en: ["CV · Flavio Robatto", "Flavio Robatto's executive and extended CV: career, honours, statistics and playing idea. Downloadable as PDF."],
-    pt: ["Currículo · Flavio Robatto", "Currículo executivo e completo de Flavio Robatto: trajetória, títulos, estatísticas e ideia de jogo. Para baixar em PDF."],
+    es: ["CV · Flavio Robatto", "Currículum de Flavio Robatto en una hoja: trayectoria, palmarés, estadísticas e idea de juego. Descargable en PDF."],
+    en: ["CV · Flavio Robatto", "Flavio Robatto's one-page CV: career, honours, statistics and playing idea. Downloadable as PDF."],
+    pt: ["Currículo · Flavio Robatto", "Currículo de Flavio Robatto em uma página: trajetória, títulos, estatísticas e ideia de jogo. Para baixar em PDF."],
   },
   "/ejercicios": {
     es: ["Biblioteca de ejercicios · Flavio Robatto", "Tareas de entrenamiento de Flavio Robatto con objetivo, consignas y video, filtrables por momento del juego."],

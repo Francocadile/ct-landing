@@ -164,30 +164,22 @@ function fecha(v, lang) {
 
 function Hoja({ children, n, total, t }) {
   return (
-    <section className="cv-hoja relative mx-auto bg-[#FBF8F1] text-[#16161A] shadow-2xl w-full max-w-[210mm] md:min-h-[297mm] px-6 py-8 md:px-[16mm] md:py-[14mm] mb-8 print:mb-0 print:shadow-none">
+    <section className="cv-hoja relative mx-auto bg-[#FBF8F1] text-[#16161A] shadow-2xl w-[210mm] h-[297mm] overflow-hidden px-[16mm] py-[14mm] mb-8 print:mb-0 print:shadow-none">
       {children}
-      <div className="hidden md:flex print:flex absolute bottom-[8mm] left-[16mm] right-[16mm] justify-between text-[8pt] text-[#16161A]/40">
-        <span>Flavio Robatto · {WEB}</span>
-        <span>{t.pag} {n} / {total}</span>
-      </div>
     </section>
   );
 }
 
 const H = ({ children }) => (
-  <h2 className="text-[8.5pt] uppercase tracking-[0.22em] font-semibold text-[#9A7330] border-b border-[#16161A]/15 pb-1.5 mb-3 mt-6 first:mt-0">{children}</h2>
+  <h2 className="text-[8.5pt] uppercase tracking-[0.22em] font-semibold text-[#9A7330] border-b border-[#16161A]/15 pb-1.5 mb-1 mt-[3.2mm] first:mt-0">{children}</h2>
 );
 
 export default function CVPage() {
   const { lang } = useLang();
   const t = T[lang] ?? T.es;
   const params = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
-  const [ver, setVer] = useState(params.get("v") === "ampliado" ? "ampliado" : "ejecutivo");
   const printMode = params.get("print") === "1";
 
-  useEffect(() => {
-    document.title = `Flavio Robatto · CV ${ver === "ampliado" ? t.ampliado : t.ejecutivo}`;
-  }, [ver, t]);
 
   const flavio = TEAM.find((m) => m.slug === "flavio-robatto");
   const temporadas = SEASONS.filter((s) => s.year);
@@ -201,8 +193,7 @@ export default function CVPage() {
   const at = RECORDS.filter((r) => /Asistente/.test(r.role));
   const pais = (c) => (lang === "es" ? c : PAIS[c]?.[lang] ?? c);
   const rol = (r) => (lang === "es" ? r : ROL[r]?.[lang] ?? r);
-  const pdf = (v) => `/cv/flavio-robatto-cv-${v}-${lang}.pdf`;
-  const total = ver === "ejecutivo" ? 2 : 4;
+  const pdf = () => `/docs/flavio-robatto-cv-${lang}.pdf`;
 
   const Cabecera = (
     <header className="flex items-start justify-between gap-6 border-b-2 border-[#16161A] pb-4 mb-5">
@@ -333,101 +324,135 @@ export default function CVPage() {
     </div>
   );
 
-  const ejecutivo = [
-    <Hoja key="e1" n={1} total={2} t={t}>
-      {Cabecera}
-      <H>{t.perfilT}</H>
-      <p className="text-[9.5pt] leading-relaxed">{t.perfil}</p>
-      <H>{t.kpiT}</H>
-      {Kpis}
-      <H>{t.trayT}</H>
-      {Trayectoria}
-      <H>{t.idT}</H>
-      {Idea}
-    </Hoja>,
-    <Hoja key="e2" n={2} total={2} t={t}>
-      <H>{t.palT}</H>
-      {Palmares}
-      <H>{t.hitosT}</H>
-      <Lista items={t.hitos} />
-      <H>{t.actualT}</H>
-      {Actual}
-      <H>{t.compT}</H>
-      <div className="flex flex-wrap gap-1.5">
-        {t.comp.map((c) => <span key={c} className="text-[8.5pt] border border-[#16161A]/15 rounded-full px-2.5 py-0.5">{c}</span>)}
-      </div>
-      <H>{t.ctT}</H>
-      {Staff}
-      <H>{t.contactoT}</H>
-      <p className="text-[9pt]">{EMAIL} · {WEB}</p>
-    </Hoja>,
-  ];
-
-  const ampliado = [
-    <Hoja key="a1" n={1} total={4} t={t}>
-      {Cabecera}
-      <H>{t.perfilT}</H>
-      <p className="text-[9.5pt] leading-relaxed">{t.perfil}</p>
-      <H>{t.bioT}</H>
-      <p className="text-[9pt] leading-relaxed text-[#16161A]/85">{tx(flavio, "bio", lang)}</p>
-      <H>{t.kpiT}</H>
-      {Kpis}
-      <H>{t.trayT}</H>
-      {Trayectoria}
-    </Hoja>,
-    <Hoja key="a2" n={2} total={4} t={t}>
-      <H>{t.palT}</H>
-      {Palmares}
-      <H>{t.hitosT}</H>
-      <Lista items={t.hitos} />
-      <H>{t.actualT}</H>
-      {Actual}
-    </Hoja>,
-    <Hoja key="a3" n={3} total={4} t={t}>
-      <H>{t.statsT}</H>
-      {Stats}
-      <H>{t.idT}</H>
-      {Idea}
-      <H>{t.sistT}</H>
-      <p className="text-[9pt] leading-relaxed">{t.sist}</p>
-    </Hoja>,
-    <Hoja key="a4" n={4} total={4} t={t}>
-      <H>{t.metT}</H>
-      <Lista items={t.met} />
-      <H>{t.compT}</H>
-      <Lista items={t.comp} />
-      <H>{t.pubT}</H>
-      <Lista items={t.pub} />
-      <H>{t.ctT}</H>
-      {Staff}
-      <H>{t.contactoT}</H>
-      <p className="text-[9pt]">{EMAIL} · {WEB}</p>
-    </Hoja>,
-  ];
-
-  return (
-    <main className={`min-h-screen ${printMode ? "bg-white" : "bg-ink-900 py-10 md:py-14"} print:bg-white print:p-0`}>
-      <style>{`@page { size: A4; margin: 0 } @media print { header.sticky, .cv-barra { display: none !important } .cv-hoja { min-height: 297mm; height: 297mm; overflow: hidden; break-after: page; padding: 14mm 16mm !important } }`}</style>
-      {!printMode && (
-        <div className="cv-barra container-x mb-8 flex flex-wrap items-center justify-between gap-4">
+  const flavioImg = "/img/staff/flavio-robatto.png";
+  const unaHoja = (
+    <Hoja n={1} total={1} t={t}>
+      <div className="grid grid-cols-[62mm_1fr] gap-[7mm] h-full">
+        {/* Columna lateral */}
+        <aside className="bg-[#0F1A2E] text-[#F4EFE4] -my-[14mm] -ml-[16mm] pl-[9mm] pr-[6mm] py-[11mm] flex flex-col gap-[4.5mm]">
+          <div className="relative rounded-md overflow-hidden bg-gradient-to-b from-[#1C2A44] to-[#0F1A2E] h-[56mm]">
+            <img src={flavioImg} alt="Flavio Robatto" className="absolute bottom-0 left-1/2 -translate-x-1/2 h-full w-auto object-contain object-bottom" />
+          </div>
           <div>
-            <div className="eyebrow mb-2">{t.titulo}</div>
-            <div className="inline-flex rounded-lg border border-bone/15 p-1">
-              {["ejecutivo", "ampliado"].map((v) => (
-                <button key={v} type="button" onClick={() => setVer(v)}
-                  className={`px-4 py-1.5 text-sm rounded-md transition-colors ${ver === v ? "bg-gold-500 text-ink-900 font-semibold" : "text-bone/70 hover:text-gold-500"}`}>
-                  {t[v]}
-                </button>
+            <div className="text-[7pt] uppercase tracking-[0.22em] text-[#D4A24C] mb-1.5">{t.kpiT}</div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {[[tot.pj, t.kpis[0]], [`${ef(tot)}%`, t.kpis[1]], ["5", t.kpis[2]], ["5", t.kpis[3]]].map(([v, l]) => (
+                <div key={l} className="border border-[#F4EFE4]/15 rounded px-1.5 py-1.5">
+                  <div className="font-display text-[15pt] font-black leading-none text-[#F4EFE4]">{v}</div>
+                  <div className="text-[6pt] uppercase tracking-wide text-[#F4EFE4]/55 mt-0.5 leading-tight">{l}</div>
+                </div>
               ))}
             </div>
           </div>
+          <div>
+            <div className="text-[7pt] uppercase tracking-[0.22em] text-[#D4A24C] mb-1.5">{t.idT}</div>
+            <div className="space-y-1.5">
+              {t.id.map(([a, b], i) => (
+                <div key={a} className="text-[7.5pt] leading-snug">
+                  <div className="font-semibold"><span className="text-[#D4A24C] mr-1">0{i + 1}</span>{a}</div>
+                  <div className="text-[#F4EFE4]/60">{b}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div className="text-[7pt] uppercase tracking-[0.22em] text-[#D4A24C] mb-1.5">{t.compT}</div>
+            <ul className="text-[7.5pt] leading-snug space-y-0.5 text-[#F4EFE4]/80">
+              {t.comp.map((c) => <li key={c}>· {c}</li>)}
+            </ul>
+          </div>
+          <div>
+            <div className="text-[7pt] uppercase tracking-[0.22em] text-[#D4A24C] mb-1.5">{t.ctT}</div>
+            <ul className="text-[7.5pt] leading-snug space-y-0.5">
+              {TEAM.map((m) => <li key={m.slug}><span className="text-[#F4EFE4]">{m.name}</span> <span className="text-[#F4EFE4]/50">· {tx(m, "role", lang)}</span></li>)}
+            </ul>
+          </div>
+          <div className="mt-auto">
+            <div className="text-[7pt] uppercase tracking-[0.22em] text-[#D4A24C] mb-1.5">{t.contactoT}</div>
+            <div className="text-[7.5pt] leading-relaxed text-[#F4EFE4]/80 break-words">
+              <div>{EMAIL}</div><div>{WEB}</div><div>youtube.com/@FlavioRobatto</div><div>x.com/DtFlavioRobatto</div>
+            </div>
+          </div>
+        </aside>
+
+        {/* Columna principal */}
+        <div className="flex flex-col min-w-0">
+          <header className="border-b-2 border-[#16161A] pb-2.5 mb-1">
+            <div className="font-display text-[26pt] font-black leading-none tracking-tight">Flavio Robatto</div>
+            <div className="mt-1.5 flex items-baseline justify-between gap-3">
+              <span className="text-[9pt] uppercase tracking-[0.2em] text-[#9A7330] font-semibold">{t.rol}</span>
+              <span className="font-display italic text-[10pt] text-[#16161A]/65">{t.lema}</span>
+            </div>
+          </header>
+          <H>{t.perfilT}</H>
+          <p className="text-[8pt] leading-snug">{t.perfil}</p>
+
+          <H>{t.trayT}</H>
+          <div className="text-[8pt]">
+            {tray.map((c) => (
+              <div key={c.team + c.start} className="flex items-center gap-2 py-[1px] border-b border-[#16161A]/8 last:border-0">
+                <img src={c.logo} alt="" className="w-[5mm] h-[5mm] object-contain shrink-0" />
+                <span className="font-semibold w-[30mm] truncate">{c.team}</span>
+                <span className="text-[#16161A]/65 flex-1 truncate text-[7.4pt]">{rol(c.role)} · {pais(c.country)}</span>
+                <span className="text-[#16161A]/55 tabular-nums whitespace-nowrap">{fecha(c.start, lang)} – {c.end ? fecha(c.end, lang) : t.hoy}</span>
+              </div>
+            ))}
+          </div>
+
+          <H>{t.palT}</H>
+          <div className="grid grid-cols-2 gap-x-4 text-[7.8pt]">
+            {[[t.comoDT, dt], [t.comoAT, at]].map(([tit, lista]) => (
+              <div key={tit}>
+                <div className="font-semibold mb-1 text-[8pt]">{tit}</div>
+                {lista.map((r) => (
+                  <div key={r.title + r.year} className="flex items-start gap-1.5 mb-1 leading-snug">
+                    <img src={r.logo} alt="" className="w-[4.2mm] h-[4.2mm] object-contain shrink-0 mt-[1px]" />
+                    <span><span className="text-[#9A7330] font-semibold tabular-nums">{r.year}</span> · {tx(r, "title", lang)}{/Euroamericana/.test(r.title) ? <span className="text-[#16161A]/50"> ({t.amistoso})</span> : null}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <H>{t.hitosT}</H>
+          <ul className="space-y-1 text-[7.8pt] leading-snug list-disc pl-3.5 marker:text-[#9A7330]">
+            {t.hitos.map((x) => <li key={x}>{x}</li>)}
+          </ul>
+
+          <H>{t.actualT}</H>
+          <div className="flex items-start gap-2.5">
+            <img src={CURRENT_PROCESS.logo} alt="" className="w-[9mm] h-[9mm] object-contain shrink-0" />
+            <div className="text-[7.8pt] min-w-0">
+              <p className="leading-snug mb-1.5">{t.actual}</p>
+              <div className="grid grid-cols-3 gap-1">
+                {CURRENT_PROCESS.stats.map((s) => (
+                  <div key={s.es} className="flex items-baseline justify-between border border-[#16161A]/10 rounded px-1.5 py-[2px]">
+                    <span className="text-[#16161A]/60 text-[6.8pt] truncate">{s[lang] ?? s.es}</span>
+                    <span className="text-[7.5pt]"><b>{s.rank}</b> <span className="text-[#16161A]/50">{s.value}</span></span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </Hoja>
+  );
+
+  return (
+    <main className={`min-h-screen ${printMode ? "bg-white" : "bg-ink-900 py-10 md:py-14"} print:bg-white print:p-0`}>
+      <style>{`${printMode ? "header.sticky{display:none!important}" : ""} @page { size: A4; margin: 0 } @media print { header.sticky, .cv-barra { display: none !important } .cv-hoja { min-height: 297mm; height: 297mm; overflow: hidden; break-after: page; padding: 14mm 16mm !important } }`}</style>
+      {!printMode && (
+        <div className="cv-barra container-x mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="eyebrow">{t.titulo}</div>
           <div className="flex gap-2">
-            <a href={pdf(ver)} download className="btn-gold inline-flex items-center gap-2"><Download size={16} />{t.descargar}</a>
+            <a href={pdf()} download className="btn-gold inline-flex items-center gap-2"><Download size={16} />{t.descargar}</a>
             <button type="button" onClick={() => window.print()} className="hidden md:inline-flex items-center gap-2 rounded-full border border-bone/20 px-5 py-2.5 text-sm text-bone/80 hover:text-gold-500"><Printer size={16} />{t.imprimir}</button>
           </div>
         </div>
       )}
-      <div className={printMode ? "" : "px-3 md:px-0"}>{ver === "ejecutivo" ? ejecutivo : ampliado}</div>
+      <div className={printMode ? "" : "overflow-x-auto px-3 md:px-0"}><div className="min-w-[210mm] md:min-w-0">{unaHoja}</div></div>
     </main>
   );
 }

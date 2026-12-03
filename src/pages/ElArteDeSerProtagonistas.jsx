@@ -742,6 +742,364 @@ const COPY = {
     s7VideoTitle: "A philosophy, not a system",
     ctaLabel: "From the essay to practice · The Playing Model Manual",
   },
+  pt: {
+    pilares: [
+      "Ocupação correta dos espaços",
+      "Aproximar-se por meio do passe",
+      "Gerar superioridades numéricas e posicionais",
+      "Atrair adversários para liberar companheiros",
+      "Ser largos para ser profundos",
+    ],
+    statsAbp: [
+      { value: 30, label: "Gols de escanteio" },
+      { value: 18, label: "Gols de pênalti" },
+      { value: 14, label: "Gols de falta" },
+      { value: 68, label: "Total bola parada 2024-25", accent: true },
+    ],
+
+    videoEyebrow: "Assistir no YouTube · Material complementar",
+    watchOnYouTube: "Assistir no YouTube",
+    playLabel: (title) => `Reproduzir: ${title}`,
+
+    heroEyebrow: "Ensaio · Uma resenha conceitual",
+    heroTitle: (
+      <>
+        A Arte de Ser{" "}
+        <span className="italic font-medium text-gold-500">Protagonistas</span>
+      </>
+    ),
+    heroSubtitle: "Uma resenha conceitual sobre o Jogo de Posição",
+    heroAuthor: "Flavio Robatto",
+    heroDate: "Maio de 2026",
+    heroReadTime: "12 min de leitura",
+    heroLead: (
+      <>
+        Controlar o jogo não é um estilo entre muitos. É uma convicção
+        filosófica: a crença de que a equipe que organiza melhor o espaço, move
+        melhor a bola e pensa mais rápido que o adversário sempre terá
+        vantagem. Essa é a ideia que guia cada treino, cada estrutura e cada
+        decisão da Comissão Técnica de Flavio Robatto.
+      </>
+    ),
+
+    s1Eyebrow: "I · A ideia-mãe",
+    s1Title: "Protagonismo sempre",
+    s1P1: (
+      <>
+        Antes de falar de sistemas ou de movimentos, existe uma declaração de
+        intenções. No dossiê da Comissão Técnica ela é chamada de{" "}
+        <em>"ideia-mãe"</em>: ser sempre protagonista das partidas por meio da
+        posse de bola, em casa e fora, diante de qualquer adversário. Não como
+        um recurso circunstancial, mas como identidade irredutível.
+      </>
+    ),
+    s1P2: (
+      <>
+        Essa ideia não nasceu numa prancheta. É a herança de uma escola de
+        pensamento que tem em Pep Guardiola seu expoente mais visível, mas cujas
+        raízes estão em Johan Cruyff, em Menotti, em Bielsa. Uma escola que
+        entende o futebol como um problema de inteligência coletiva. Guardiola,
+        recolhendo essa herança, a formula com voz própria:
+      </>
+    ),
+    s1Quote: (
+      <>
+        Quando você tem a bola, o adversário não pode te machucar. E quando a
+        perde, a recupera imediatamente. É isso que eu quero: uma equipe que
+        nunca te deixe respirar.
+      </>
+    ),
+    s1QuoteAuthor: "Pep Guardiola",
+    s1P3: (
+      <>
+        Essa frase de Guardiola captura com precisão o que a CT Robatto define
+        como seu modelo: a posse não é um fim em si mesma, mas a plataforma a
+        partir da qual se gera todo o resto. O dossiê o explicita com clareza:{" "}
+        <em>"A posse de bola é o meio, não o fim."</em> Tê-la serve para
+        controlar o jogo, desgastar o adversário e, sobretudo, criar o maior
+        número possível de situações de gol.
+      </>
+    ),
+    s1VideoTitle:
+      "Identidade de jogo reconhecível: jogo de posição — Club Bolívar 2025",
+
+    s2Eyebrow: "II · Fundamento",
+    s2Title: "O que é o Jogo de Posição?",
+    s2P1: (
+      <>
+        O Jogo de Posição não é sinônimo de ter a bola por ter. É uma forma
+        conceitual de jogar: avanço harmônico da bola, dos jogadores e de suas
+        posições no campo; criação de superioridades sobre as linhas
+        adversárias; circulação para mover adversários e aproveitar os espaços
+        que se geram.
+      </>
+    ),
+    s2PilaresLabel: "Os cinco pilares — CT Robatto",
+    s2P2: (
+      <>
+        O princípio que sintetiza tudo isso está expresso no dossiê com uma
+        simplicidade filosófica poderosa:{" "}
+        <em>
+          "A bola se move em direção às posições dos jogadores, não os
+          jogadores em direção à bola."
+        </em>{" "}
+        Uma ideia que parece simples e que, no entanto, exige anos de trabalho
+        para se tornar instinto coletivo.
+      </>
+    ),
+    s2Quote: (
+      <>
+        O futebol de posição implica que cada jogador sabe onde estão seus
+        companheiros antes de receber a bola. É uma questão de geometria e de
+        antecipação mental.
+      </>
+    ),
+    s2QuoteAuthor: "Johan Cruyff, referência de Guardiola e da escola posicional",
+    s2P3: (
+      <>
+        A CT Robatto traduz esse princípio em estruturas concretas: a equipe
+        varia suas distribuições espaciais no ataque —3-2-2-3, 2-3-2-3, 3-4-3
+        em losango, 4-2-1-3— não por capricho tático, mas porque cada
+        posicionamento é uma resposta às fraquezas específicas do adversário. A
+        geometria muda; a ideia permanece.
+      </>
+    ),
+    s2VideoTitle: "Resultados de jogar bem o futebol — Jogo de Posição",
+
+    s3Eyebrow: "III · Ética do jogo",
+    s3Title: "Jogar bem como obrigação moral",
+    s3P1: (
+      <>
+        Jorge Valdano foi um dos primeiros a articular com profundidade a
+        dimensão ética do jogo ofensivo. Para ele, o futebol não é apenas um
+        resultado, mas um espetáculo com responsabilidades para com quem o
+        assiste. Essa dimensão estética —o respeito pela forma— está presente
+        com força na filosofia da CT Robatto.
+      </>
+    ),
+    s3Quote1: (
+      <>
+        Ganhar é importante, mas a forma como se ganha define a identidade de
+        uma equipe. O futebol tem uma dívida com a beleza.
+      </>
+    ),
+    s3Quote1Author: "Jorge Valdano",
+    s3P2: (
+      <>
+        O dossiê da CT recolhe essa convicção em termos quase idênticos:{" "}
+        <em>
+          "Para ganhar, primeiro é preciso jogar bem. Os resultados são
+          consequência do jogo, do rendimento e da eficácia. São consequência,
+          sobretudo, de jogar bem."
+        </em>{" "}
+        Não é resignação diante do resultado; é a certeza de que o caminho
+        correto acaba produzindo os frutos corretos.
+      </>
+    ),
+    s3P3: (
+      <>
+        Essa postura implica também um compromisso com o torcedor. O dossiê o
+        diz sem rodeios: o espectador é o mais importante que rodeia o futebol,
+        mais que o árbitro, mais que o jornalista. Jogar bem é também uma forma
+        de respeito a quem sofre e se alegra nas arquibancadas.
+      </>
+    ),
+    s3Quote2: (
+      <>
+        Uma equipe que joga bem se torna patrimônio da sua gente. As pessoas
+        não esquecem a equipe que as fez felizes.
+      </>
+    ),
+    s3Quote2Author: "Jorge Valdano",
+    s3VideoTitle: "Jogar bem como obrigação moral",
+
+    s4Eyebrow: "IV · Recuperar para seguir atacando",
+    s4Title: "Bielsa e a pressão",
+    s4P1: (
+      <>
+        Marcelo Bielsa trouxe ao futebol sul-americano uma obsessão que hoje é
+        comum no futebol de elite: a pressão imediata após a perda, a recusa em
+        abrir mão do protagonismo mesmo sem a bola. Para Bielsa, defender é
+        simplesmente a antessala de voltar a atacar.
+      </>
+    ),
+    s4Quote: (
+      <>
+        Criar muitas situações de gol e não deixar que criem muitas contra você.
+        Isso é jogar bem. Todo o resto são consequências.
+      </>
+    ),
+    s4QuoteAuthor: "Marcelo Bielsa",
+    s4P2: (
+      <>
+        Essa definição bielsista do bom futebol —citada explicitamente por
+        Robatto em entrevistas— se materializa no dossiê no que a comissão
+        técnica chama de <em>"ser uma equipe que pressiona"</em>. Ao perder a
+        bola, a equipe tentará estar bem adiantada para recuperá-la e seguir
+        atacando. A pressão não é defensiva: é a continuação do ataque por
+        outros meios.
+      </>
+    ),
+    s4P3: (
+      <>
+        Os resultados em bola parada confirmam que essa agressividade bem
+        organizada tem consequências concretas. Durante o ciclo 2024-2025 no
+        Club Bolívar, a CT marcou{" "}
+        <strong className="text-gold-400 font-semibold">
+          68 gols em jogadas de bola parada
+        </strong>
+        : um número que reflete a capacidade da equipe de dominar situações
+        específicas do jogo graças à preparação prévia e ao estudo do
+        adversário.
+      </>
+    ),
+    s4StatsLabel: "Bola parada · Ciclo 2024-25 · Club Bolívar",
+    s4P4: (
+      <>
+        O posicionamento defensivo base —o 4-1-4-1— busca fechar os passes
+        frontais, limitar os espaços entre linhas e manter a equipe pressionando
+        constantemente. As linhas ficam curtas, com uma referência de apenas 30
+        metros de profundidade, para que a pressão seja sempre coletiva e nunca
+        individual.
+      </>
+    ),
+    s4VideoTitle:
+      "A tática não é combinar números num desenho, mas saber o que fazer em cada momento",
+
+    s5Eyebrow: "V · Na adversidade",
+    s5Title: "A identidade como âncora",
+    s5P1: (
+      <>
+        Todo sistema de jogo enfrenta sua prova mais dura não quando ganha, mas
+        quando perde. O que faz uma equipe posicional quando o resultado
+        adverso a tenta a abandonar sua ideia? A resposta da CT Robatto é clara
+        e está escrita no dossiê: a equipe deve contar com{" "}
+        <em>
+          "uma identidade de jogo reconhecível, na qual os jogadores possam se
+          apoiar em momentos de incerteza e na qual acreditem fervorosamente
+          apesar das adversidades."
+        </em>
+      </>
+    ),
+    s5Quote1: (
+      <>
+        A identidade de uma equipe é seu escudo. Quando as coisas vão mal, os
+        jogadores precisam se agarrar a algo que conhecem e em que acreditam.
+        Sem identidade, o medo vence.
+      </>
+    ),
+    s5Quote1Author: "Pep Guardiola",
+    s5P2: (
+      <>
+        Essa convicção se traduz em uma exigência concreta sobre a saída de
+        bola: sempre a partir do goleiro, sempre buscando a superioridade
+        numérica, sempre com os onze jogadores envolvidos. Não há partida em
+        que essa premissa seja abandonada. A saída de trás não é um recurso
+        técnico; é uma declaração de identidade.
+      </>
+    ),
+    s5Quote2: (
+      <>
+        A coragem no futebol não é correr mais que o adversário. É se atrever a
+        jogar quando o resultado aperta, quando o medo pede que você chute
+        longo.
+      </>
+    ),
+    s5Quote2Author: "Marcelo Bielsa",
+    s5P3: (
+      <>
+        O dossiê enumera as condições que cada saída de bola própria deve
+        cumprir: convicção, coragem, paciência e conhecimento tático. Não há
+        acaso nessas palavras. Jogar bem sob pressão exige não apenas
+        habilidade técnica, mas força mental coletiva, cultivada partida a
+        partida.
+      </>
+    ),
+    s5VideoTitle: "A identidade como âncora na adversidade",
+
+    s6Eyebrow: "VI · Evolução 2024",
+    s6Title: "O goleiro como jogador número onze",
+    s6P1: (
+      <>
+        Uma das evoluções mais significativas no modelo de jogo da CT Robatto
+        em 2024 foi a incorporação sistemática do goleiro ao desenvolvimento do
+        jogo. A partir da segunda metade daquela temporada, o goleiro passou a
+        ser um componente ativo da primeira linha de construção, gerando
+        situações de superioridade no meio-campo —normalmente 4 contra 2— que
+        antes eram impossíveis sem sua participação.
+      </>
+    ),
+    s6P2: (
+      <>
+        Essa decisão não é apenas tática. É também filosófica. Guardiola
+        entendeu isso há mais de uma década, quando começou a exigir de seus
+        goleiros a mesma qualidade técnica que de seus defensores. O goleiro
+        que joga com os pés não é um goleiro que faz algo a mais: é um goleiro
+        que cumpre sua função completa em uma equipe que tem a bola.
+      </>
+    ),
+    s6Quote: (
+      <>
+        Um goleiro que não sabe jogar com os pés é como um meio-campista que
+        não sabe defender. É meio jogador.
+      </>
+    ),
+    s6QuoteAuthor: "Pep Guardiola",
+    s6VideoTitle:
+      "Uso do goleiro no nosso desenvolvimento do jogo — Club Bolívar 2024",
+
+    s7Eyebrow: "VII · Encerramento",
+    s7Title: (
+      <>
+        Uma filosofia,{" "}
+        <span className="italic text-gold-500">não um sistema</span>
+      </>
+    ),
+    s7P1: (
+      <>
+        O que distingue o Jogo de Posição, como a CT Robatto o concebe, de uma
+        simples preferência tática é seu caráter filosófico. As formações
+        mudam —4-3-3, 4-2-1-3, 3-4-3—, os posicionamentos se adaptam partida a
+        partida ao adversário da vez, as saídas variam conforme a pressão do
+        rival. O que não muda é a convicção de fundo: a equipe que domina a
+        bola e o espaço domina a partida.
+      </>
+    ),
+    s7P2: (
+      <>
+        Valdano dizia que o futebol tem uma dívida com a beleza. Bielsa dizia
+        que jogar bem é criar muitas situações de gol e não deixar que as criem
+        contra você. Guardiola diz que, quando você tem a bola, o adversário
+        não pode te machucar. A CT Robatto diz que a posse é o meio, não o fim,
+        e que os resultados são consequência de jogar bem.
+      </>
+    ),
+    s7P3: (
+      <>
+        São frases diferentes que apontam para o mesmo norte: um futebol
+        inteligente, coletivo, corajoso. Um futebol que não negocia sua
+        identidade diante da adversidade. Um futebol que acredita que a melhor
+        forma de ganhar é, também, a mais bonita.
+      </>
+    ),
+    s7Quote: (
+      <>
+        O futebol é o único esporte em que onze homens têm de pensar como um
+        só. Quando conseguem, é a coisa mais bonita do mundo.
+      </>
+    ),
+    s7QuoteAuthor: "Jorge Valdano",
+    s7Closing: (
+      <>
+        Essa é, afinal, a ambição que está por trás de cada página do dossiê da
+        CT Flavio Robatto: construir esse momento em que onze homens pensam
+        como um. E fazê-lo partida após partida, em cada campo, diante de
+        qualquer adversário.
+      </>
+    ),
+    s7VideoTitle: "Uma filosofia, não um sistema",
+    ctaLabel: "Do ensaio à prática · Manual do Modelo",
+  },
 };
 
 function PullQuote({ children, author, variant = "aside" }) {
