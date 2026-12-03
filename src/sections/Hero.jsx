@@ -53,56 +53,73 @@ export default function Hero() {
   const t = COPY[lang];
   const [tour, setTour] = useState(false);
 
+  const flecha = (
+    <svg viewBox="0 0 160 60" className="w-full h-auto overflow-visible" fill="none" aria-hidden="true">
+      <path d="M155 40 C 115 52, 70 50, 12 22" stroke="#D4A24C" strokeWidth="2.2" strokeDasharray="7 6" className="hero-pase" />
+      <path d="M22 14 L10 21 L23 29" stroke="#D4A24C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+
   return (
     <section className="relative min-h-[100svh] bg-ink-900 overflow-hidden">
-      {/* Fondo propio: negro, resplandor dorado y líneas de cancha */}
+      <style>{`
+        .hero-pase { stroke-dashoffset: 120; animation: heroPase 1.4s 0.6s ease-out forwards; opacity: 0; }
+        @keyframes heroPase { to { stroke-dashoffset: 0; opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .hero-pase { animation: none; opacity: 1; stroke-dashoffset: 0; } }
+      `}</style>
+
+      {/* Fondo propio: la pizarra en dorado tenue */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgba(212,162,76,0.22),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_100%,rgba(212,162,76,0.08),transparent_50%)]" />
-        <svg className="absolute right-[-30%] md:right-[-6%] top-[8%] h-[85%] md:h-[92%] w-auto opacity-[0.10]" viewBox="0 0 380 600" fill="none" stroke="#D4A24C" strokeWidth="1.5">
-          <rect x="10" y="10" width="360" height="580" />
-          <line x1="10" y1="300" x2="370" y2="300" />
-          <circle cx="190" cy="300" r="55" />
-          <circle cx="190" cy="300" r="3" fill="#D4A24C" />
-          <rect x="95" y="10" width="190" height="95" />
-          <rect x="145" y="10" width="90" height="35" />
-          <rect x="95" y="495" width="190" height="95" />
-          <rect x="145" y="555" width="90" height="35" />
-          <path d="M150 105 A55 55 0 0 0 230 105" />
-          <path d="M150 495 A55 55 0 0 1 230 495" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_25%,rgba(212,162,76,0.16),transparent_45%)] md:bg-[radial-gradient(ellipse_at_78%_40%,rgba(212,162,76,0.20),transparent_55%)]" />
+        <svg className="absolute inset-0 w-full h-full opacity-[0.09]" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#D4A24C" strokeWidth="1.4">
+          <rect x="40" y="60" width="1360" height="800" />
+          <line x1="720" y1="60" x2="720" y2="860" />
+          <circle cx="720" cy="460" r="95" />
+          <rect x="1180" y="250" width="220" height="420" />
+          <rect x="1310" y="360" width="90" height="200" />
+          <rect x="40" y="250" width="220" height="420" />
+          <g fill="#D4A24C" stroke="none">
+            <circle cx="430" cy="300" r="9" /><circle cx="470" cy="610" r="9" /><circle cx="610" cy="455" r="9" />
+            <circle cx="880" cy="330" r="9" /><circle cx="900" cy="590" r="9" /><circle cx="1040" cy="460" r="9" />
+          </g>
+          <path d="M430 300 L610 455 L880 330" strokeDasharray="8 8" />
+          <path d="M610 455 L900 590 L1040 460" strokeDasharray="8 8" />
         </svg>
-        <img
-          src="/img/flavio/flavio-hero-recorte.webp"
-          alt="Flavio Robatto"
-          fetchpriority="high"
-          className="hidden md:block absolute bottom-0 md:right-[2%] lg:right-[6%] md:h-[86%] w-auto max-w-none object-contain object-bottom select-none"
-        />
-        <img
-          src="/img/flavio/flavio-hero-recorte.webp"
-          alt=""
-          fetchpriority="high"
-          className="md:hidden absolute top-14 left-1/2 -translate-x-1/2 h-[54svh] w-auto max-w-none object-contain object-top select-none [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
-        />
-        <div className="md:hidden absolute inset-x-0 top-[28svh] bottom-0 bg-[linear-gradient(to_bottom,transparent_0%,rgba(10,10,11,0.85)_35%,rgba(10,10,11,0.97)_60%,rgba(10,10,11,0.97)_100%)]" />
-        {/* Velos para leer el texto */}
-                <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-ink-900 via-ink-900/75 to-transparent" />
+        {/* Compu: Flavio a la derecha, señalando el título */}
+        <div className="hidden md:block absolute bottom-0 md:right-[-14%] lg:right-[2%] xl:right-[10%] md:h-[76%] lg:h-[86%] aspect-[609/1230]">
+          <img src="/img/flavio/flavio-hero-pizarra.webp" alt="Flavio Robatto" fetchpriority="high" className="absolute inset-0 w-full h-full object-contain object-bottom select-none" />
+          <div className="absolute right-[97%] top-[17%] w-40 lg:w-56">{flecha}</div>
+        </div>
+        <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-ink-900 via-ink-900/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-900 via-ink-900/70 to-transparent" />
       </div>
 
       {/* Contenido */}
-      <div className="relative container-x flex flex-col justify-between min-h-[100svh] pt-[44svh] pb-16 md:py-32">
+      <div className="relative container-x flex flex-col justify-between min-h-[100svh] pt-16 pb-14 md:py-32">
         <div className="max-w-4xl md:pt-16">
-          <div className="eyebrow mb-6">{t.eyebrow}</div>
+          {/* Celular: el título al lado de Flavio, que lo señala */}
+          <div className="md:hidden relative h-[60svh] -mx-5">
+            <div className="absolute bottom-0 right-[-16%] h-full aspect-[609/1230]">
+              <img src="/img/flavio/flavio-hero-pizarra.webp" alt="Flavio Robatto" fetchpriority="high" className="absolute inset-0 w-full h-full object-contain object-bottom select-none [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)]" />
+              <div className="absolute right-[92%] top-[16%] w-24">{flecha}</div>
+            </div>
+            <div className="relative z-10 px-5 pt-[2svh] max-w-[64%]">
+              <div className="eyebrow mb-4 leading-relaxed">{t.eyebrow}</div>
+              <h1 className="display-1 text-[clamp(2.6rem,13vw,3.6rem)] leading-[0.95] [text-shadow:_0_2px_12px_rgb(0_0_0_/_80%)]">{t.h1}</h1>
+            </div>
+          </div>
 
-          <h1 className="display-1 text-[clamp(2.75rem,8vw,7rem)] [text-shadow:_0_2px_12px_rgb(0_0_0_/_80%)]">
-            {t.h1}
-          </h1>
+          {/* Compu */}
+          <div className="hidden md:block">
+            <div className="eyebrow mb-6">{t.eyebrow}</div>
+            <h1 className="display-1 text-[clamp(2.75rem,8vw,7rem)] [text-shadow:_0_2px_12px_rgb(0_0_0_/_80%)]">{t.h1}</h1>
+          </div>
 
-          <p className="mt-8 text-lg md:text-xl text-bone/70 max-w-2xl leading-relaxed">
+          <p className="mt-6 md:mt-8 text-lg md:text-xl text-bone/70 max-w-2xl leading-relaxed">
             {t.lead}
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 md:mt-10 flex flex-wrap gap-3">
             <button type="button" onClick={() => setTour(true)} className="btn-gold">
               <Play size={16} className="fill-current" /> {t.cta1}
             </button>
