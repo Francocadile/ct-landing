@@ -48,8 +48,39 @@ function setMeta(sel, attr, val) {
   el.setAttribute(attr, val);
 }
 
+// Lleva a la sección del link (/#records, /#staff…) aunque se llegue desde otra página:
+// espera a que la sección exista y recién ahí hace scroll, descontando el header fijo.
+function irAlAncla(hash) {
+  const id = decodeURIComponent((hash || "").replace(/^#/, ""));
+  if (!id || id === "tour") return;
+  const inicio = performance.now();
+  const buscar = () => {
+    const el = document.getElementById(id);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      // segundo ajuste por si imágenes o videos cambiaron la altura mientras scrolleaba
+      setTimeout(() => {
+        const y2 = el.getBoundingClientRect().top + window.scrollY - 72;
+        if (Math.abs(window.scrollY - y2) > 40) window.scrollTo({ top: y2, behavior: "smooth" });
+      }, 700);
+    } else if (performance.now() - inicio < 4000) {
+      requestAnimationFrame(buscar);
+    }
+  };
+  requestAnimationFrame(buscar);
+}
+
 export default function Seo() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    irAlAncla(window.location.hash);
+    const onHash = () => irAlAncla(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  useEffect(() => { if (hash) irAlAncla(hash); }, [pathname, hash]);
   const { lang } = useLang();
   useEffect(() => {
     const r = RUTAS[pathname];

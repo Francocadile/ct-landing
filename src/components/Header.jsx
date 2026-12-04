@@ -84,6 +84,16 @@ export default function Header() {
     };
   }, []);
 
+  // En la home, los links /#seccion no recargan la página: actualizan la URL y bajan a la sección
+  const irA = (e, href) => {
+    setOpen(false);
+    if (href.startsWith("/#") && window.location.pathname === "/") {
+      e.preventDefault();
+      history.pushState(null, "", href);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    }
+  };
+
   const linkCls = (href) =>
     `text-sm transition-colors ${
       active === href
@@ -109,7 +119,7 @@ export default function Header() {
                 <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute left-0 top-full pt-2">
                   <div className="min-w-[240px] rounded-xl border border-bone/10 bg-ink-900/95 backdrop-blur-md p-2 shadow-2xl">
                     {g.items.map((it) => (
-                      <a key={it.href} href={it.href} className={`block rounded-lg px-3 py-2.5 hover:bg-bone/5 ${linkCls(it.href)}`}>
+                      <a key={it.href} href={it.href} onClick={(e) => irA(e, it.href)} className={`block rounded-lg px-3 py-2.5 hover:bg-bone/5 ${linkCls(it.href)}`}>
                         {it[lang]}
                       </a>
                     ))}
@@ -119,7 +129,7 @@ export default function Header() {
             );
           })}
           <a href="/cv" className="ml-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide rounded-md border border-gold-500/50 text-gold-500 hover:bg-gold-500 hover:text-ink-900 transition-colors">CV</a>
-          <a href="/#contacto" className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wide rounded-md bg-gold-500 text-ink-900 hover:bg-gold-400 transition-colors">{CTA[lang]}</a>
+          <a href="/#contacto" onClick={(e) => irA(e, "/#contacto")} className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wide rounded-md bg-gold-500 text-ink-900 hover:bg-gold-400 transition-colors">{CTA[lang]}</a>
           <LangToggle className="ml-2" />
         </nav>
 
@@ -145,7 +155,7 @@ export default function Header() {
                 <a
                   key={it.href}
                   href={it.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => irA(e, it.href)}
                   className={`block py-2.5 text-[15px] ${linkCls(it.href)}`}
                 >
                   {it[lang]}
