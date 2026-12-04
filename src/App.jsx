@@ -20,6 +20,7 @@ import Protagonistas from "./pages/ElArteDeSerProtagonistas.jsx";
 import ModeloPage from "./pages/ModeloPage.jsx";
 import CVPage from "./pages/CVPage.jsx";
 import EjerciciosPage from "./pages/EjerciciosPage.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 export default function App() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/staff/:slug" element={<StaffProfile />} />
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
