@@ -4,6 +4,7 @@ import { Play, Clock, Ruler, Users, X } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { EJERCICIOS, CATEGORIAS, FORMATOS } from "../data/ejercicios.js";
 import Contacto from "../sections/Contacto.jsx";
+import ArchivoTareas from "../components/ArchivoTareas.jsx";
 
 const COPY = {
   es: {
@@ -140,6 +141,7 @@ export default function EjerciciosPage() {
         </div>
       )}
 
+      <ArchivoTareas />
       <Contacto />
     </main>
   );

@@ -12,4 +12,4 @@ export const MEDIA = [
   { title: "Juego de posesión 4 vs 3 + 2", title_en: "Possession game 4 v 3 + 2", title_pt: "Jogo de posse 4 x 3 + 2", tag: "Pretemporada · Águilas Doradas", url: "https://www.youtube.com/watch?v=Wn5bNXwuu2I" },
 ];
 
-export const CHANNEL_URL = "https://www.youtube.com/@FlavioRobatto/videos";
+export const CHANNEL_URL = "https://www.youtube.com/playlist?list=PLPp4ulAvy3o_lpI1WHeAj_sXrP6fbccCn";
