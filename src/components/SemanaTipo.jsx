@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Target, Brain, Dumbbell } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
 // Semana tipo basada en el método del área física (orientación del día por periodización táctica).
@@ -154,6 +155,14 @@ const COPY = {
 };
 
 const ALTO = ["h-[6%]", "h-[30%]", "h-[55%]", "h-[80%]", "h-full"];
+// Color por intensidad de carga (solo en esta sección: acá el color codifica información)
+const CARGA_COLOR = ["#4A4A50", "#5FA383", "#E0A63E", "#DB6B3F", "#E8C26A"];
+// Color por dimensión: táctico dorado · cognitivo azul acero · físico terracota
+const DIM = {
+  tac: { color: "#D4A24C", Icon: Target },
+  cog: { color: "#7FA6CF", Icon: Brain },
+  fis: { color: "#CF7556", Icon: Dumbbell },
+};
 
 export default function SemanaTipo() {
   const { lang } = useLang();
@@ -180,42 +189,57 @@ export default function SemanaTipo() {
               return (
                 <button key={x.md} type="button" onClick={() => setI(k)} className="group flex flex-col items-center" aria-pressed={on}>
                   <div className="relative w-full h-20 md:h-28 flex items-end">
-                    <div className={`w-full rounded-t-md transition-all duration-500 ${ALTO[x.carga]} ${
-                      x.carga === 4 ? (on ? "bg-gold-400" : "bg-gold-500/60") : on ? "bg-gold-500" : "bg-bone/15 group-hover:bg-bone/25"}`} />
+                    <div className={`w-full rounded-t-md transition-all duration-500 ${ALTO[x.carga]} ${on ? "" : "opacity-55 group-hover:opacity-85"}`}
+                      style={{ background: `linear-gradient(to top, ${CARGA_COLOR[x.carga]}55, ${CARGA_COLOR[x.carga]})`, boxShadow: on ? `0 0 24px -4px ${CARGA_COLOR[x.carga]}` : "none" }} />
                   </div>
                   <div className={`mt-2 text-[11px] md:text-xs font-semibold ${on ? "text-bone" : "text-bone/45"}`}>{x.corto}</div>
                   <div className={`text-[9px] md:text-[10px] tabular-nums mb-3 ${on ? "text-gold-400" : "text-bone/30"}`}>{x.md}</div>
-                  <div className={`h-0.5 w-full rounded ${on ? "bg-gold-500" : "bg-transparent"}`} />
+                  <div className="h-0.5 w-full rounded" style={{ background: on ? CARGA_COLOR[x.carga] : "transparent" }} />
                 </button>
               );
             })}
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pb-4 pt-1 text-[10px] uppercase tracking-[0.14em] text-bone/45">
+            {t.niveles.map((n, k) => (
+              <span key={n} className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: CARGA_COLOR[k] }} />{n}</span>
+            ))}
           </div>
         </div>
 
         {/* Detalle del día */}
         <div key={i} className="border-t border-bone/10 p-5 md:p-8 animate-[semFade_0.35s_ease-out]">
           <style>{`@keyframes semFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`}</style>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
-            <span className="font-display text-2xl md:text-3xl font-bold text-bone">{d.dia}</span>
-            <span className="text-xs font-semibold tabular-nums text-gold-400">{d.md}</span>
-            <span className="ml-auto px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.14em] border border-gold-500/50 text-gold-400 bg-gold-500/10">{d.ori}</span>
+          <div className="flex flex-wrap items-end gap-x-4 gap-y-2 mb-3">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-bone/50">{d.dia} · <span className="tabular-nums">{d.md}</span></div>
+              <div className="font-display text-4xl md:text-6xl font-black leading-none mt-1" style={{ color: d.carga === 0 ? "#B8B4AA" : CARGA_COLOR[d.carga] }}>{d.ori}</div>
+            </div>
+            <span className="mb-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] border" style={{ color: d.carga === 0 ? "#B8B4AA" : CARGA_COLOR[d.carga], borderColor: `${CARGA_COLOR[d.carga]}66`, background: `${CARGA_COLOR[d.carga]}14` }}>
+              <span className="w-2 h-2 rounded-full" style={{ background: CARGA_COLOR[d.carga] }} />{lang === "en" ? "Load" : "Carga"}: {t.niveles[d.carga]}
+            </span>
           </div>
           <p className="text-bone/70 leading-relaxed max-w-2xl">{d.obj}</p>
 
           {(d.tac.length + d.cog.length + d.fis.length) > 0 && (
             <div className="mt-6 grid md:grid-cols-3 gap-3 md:gap-4">
-              {[[t.tac, d.tac, true], [t.cog, d.cog], [t.fis, d.fis]].filter(([, l]) => l.length).map(([tit, l, main]) => (
-                <div key={tit} className={`rounded-xl p-4 md:p-5 border ${main ? "bg-gold-500/[0.06] border-gold-500/30" : "bg-ink-900 border-bone/5"}`}>
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-gold-500 mb-3">{tit}</div>
-                  <ul className="space-y-2">
-                    {l.map((b) => (
-                      <li key={b} className="flex gap-2.5 text-sm text-bone/75 leading-relaxed">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gold-500/70 flex-shrink-0" />{b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {[[t.tac, d.tac, "tac"], [t.cog, d.cog, "cog"], [t.fis, d.fis, "fis"]].filter(([, l]) => l.length).map(([tit, l, k]) => {
+                const { color, Icon } = DIM[k];
+                return (
+                  <div key={tit} className="rounded-xl p-4 md:p-5 border border-t-2" style={{ background: `${color}0D`, borderColor: `${color}33`, borderTopColor: color }}>
+                    <div className="flex items-center gap-2 mb-3">
+                      <span className="w-7 h-7 rounded-lg grid place-items-center" style={{ background: `${color}22`, color }}><Icon size={15} /></span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color }}>{tit}</span>
+                    </div>
+                    <ul className="space-y-2">
+                      {l.map((b) => (
+                        <li key={b} className="flex gap-2.5 text-sm text-bone/80 leading-relaxed">
+                          <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: color }} />{b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
