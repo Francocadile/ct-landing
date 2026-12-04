@@ -18,7 +18,7 @@ const NAV = [
   ] },
   { es: "El método", en: "The method", pt: "O método", items: [
     { es: "Semana tipo", en: "Typical week", pt: "Semana tipo", href: "/#metodo" },
-    { es: "Biblioteca de ejercicios", en: "Drill library", pt: "Biblioteca de exercícios", href: "/ejercicios" },
+    { es: "Bitácora de ejercicios", en: "Drill log", pt: "Diário de exercícios", href: "/ejercicios" },
     { es: "OpenBase", en: "OpenBase", pt: "OpenBase", href: "/#openbase" },
   ] },
   { es: "El pensamiento", en: "The thinking", pt: "O pensamento", items: [

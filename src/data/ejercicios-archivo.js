@@ -1,7 +1,7 @@
 // src/data/ejercicios-archivo.js — archivo completo de tareas en video (generado desde las listas de YouTube)
 export const COLECCIONES = [
-  { id: "b26", es: "Club Bolívar 2026 · Tareas", en: "Club Bolívar 2026 · Drills", pt: "Club Bolívar 2026 · Tarefas", url: "https://www.youtube.com/playlist?list=PLPp4ulAvy3o9wGUvWxwi9TZs0V0wdItIR" },
-  { id: "b24", es: "Club Bolívar 2024 · Bitácora", en: "Club Bolívar 2024 · Log", pt: "Club Bolívar 2024 · Diário", url: "https://www.youtube.com/playlist?list=PLPp4ulAvy3o_lpI1WHeAj_sXrP6fbccCn" },
+  { id: "b26", es: "2026 · Club Bolívar", en: "2026 · Club Bolívar", pt: "2026 · Club Bolívar", url: "https://www.youtube.com/playlist?list=PLPp4ulAvy3o9wGUvWxwi9TZs0V0wdItIR" },
+  { id: "b24", es: "2024 · Club Bolívar", en: "2024 · Club Bolívar", pt: "2024 · Club Bolívar", url: "https://www.youtube.com/playlist?list=PLPp4ulAvy3o_lpI1WHeAj_sXrP6fbccCn" },
 ];
 
 export const TIPOS = [

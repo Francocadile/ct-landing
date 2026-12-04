@@ -16,7 +16,7 @@ const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const chip = (on) =>
   `px-3.5 py-1.5 rounded-full text-sm border whitespace-nowrap transition-colors ${on ? "bg-gold-500 text-ink-900 border-gold-500 font-semibold" : "border-bone/15 text-bone/70 hover:text-gold-500"}`;
 
-export default function ArchivoTareas() {
+export default function ArchivoTareas({ sinEncabezado = false }) {
   const { lang } = useLang();
   const t = COPY[lang] ?? COPY.es;
   const L = (o) => o?.[lang] ?? o?.es;
@@ -43,11 +43,15 @@ export default function ArchivoTareas() {
   const colAct = col && COLECCIONES.find((c) => c.id === col);
 
   return (
-    <section id="archivo" className="border-t border-bone/10 scroll-mt-20">
-      <div className="container-x py-16 md:py-20">
-        <div className="eyebrow mb-4">{t.eyebrow}</div>
-        <h2 className="display-2 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05] text-bone">{t.title}</h2>
-        <p className="mt-4 text-bone/60 text-lg max-w-2xl">{t.lead}</p>
+    <section id="archivo" className={`scroll-mt-20 ${sinEncabezado ? "" : "border-t border-bone/10"}`}>
+      <div className={`container-x ${sinEncabezado ? "pt-6 pb-16 md:pb-20" : "py-16 md:py-20"}`}>
+        {!sinEncabezado && (
+          <>
+            <div className="eyebrow mb-4">{t.eyebrow}</div>
+            <h2 className="display-2 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05] text-bone">{t.title}</h2>
+            <p className="mt-4 text-bone/60 text-lg max-w-2xl">{t.lead}</p>
+          </>
+        )}
 
         <div className="mt-8 space-y-4">
           <div>

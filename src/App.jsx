@@ -37,6 +37,7 @@ export default function App() {
         <Route path="/modelo" element={<ModeloPage />} />
         <Route path="/cv" element={<CVPage />} />
         <Route path="/ejercicios" element={<EjerciciosPage />} />
+        <Route path="/bitacora" element={<EjerciciosPage />} />
         <Route path="/manual-modelo" element={<ManualModelo />} />
         <Route path="/el-arte-de-ser-protagonistas" element={<Protagonistas />} />
         <Route path="/dossier-bolivar-2025" element={<DossierBolivar />} />

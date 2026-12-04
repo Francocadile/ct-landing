@@ -8,22 +8,22 @@ import ArchivoTareas from "../components/ArchivoTareas.jsx";
 
 const COPY = {
   es: {
-    eyebrow: "El método", title: <>Biblioteca de <span className="italic text-gold-500">ejercicios.</span></>,
-    lead: "Tareas reales de nuestros entrenamientos, con su objetivo y sus consignas. Filtrá por momento del juego o por formato.",
+    eyebrow: "El método", title: <>Bitácora de <span className="italic text-gold-500">ejercicios.</span></>,
+    lead: "Todo lo que trabajamos en el campo, junto: primero las fichas explicadas y después todas las tareas en video, sesión por sesión.",
     todos: "Todos", momento: "Momento del juego", formato: "Formato", objetivo: "Objetivo", consignas: "Consignas",
     ver: "Ver la tarea", cerrar: "Cerrar", n: "tareas", vacio: "No hay tareas con esos filtros.",
     nota: "Fichas armadas a partir de los videos publicados en el canal de Flavio Robatto. Espacio y duración se indican solo cuando el video los declara.",
   },
   en: {
-    eyebrow: "The method", title: <>Drill <span className="italic text-gold-500">library.</span></>,
-    lead: "Real drills from our training sessions, with their objective and instructions. Filter by moment of the game or by format.",
+    eyebrow: "The method", title: <>Drill <span className="italic text-gold-500">log.</span></>,
+    lead: "Everything we work on the pitch, together: first the explained drill cards, then every drill on video, session by session.",
     todos: "All", momento: "Moment of the game", formato: "Format", objetivo: "Objective", consignas: "Instructions",
     ver: "Watch the drill", cerrar: "Close", n: "drills", vacio: "No drills match those filters.",
     nota: "Cards built from the videos published on Flavio Robatto's channel. Space and duration are shown only when the video states them.",
   },
   pt: {
-    eyebrow: "O método", title: <>Biblioteca de <span className="italic text-gold-500">exercícios.</span></>,
-    lead: "Tarefas reais dos nossos treinos, com seu objetivo e suas instruções. Filtre por momento do jogo ou por formato.",
+    eyebrow: "O método", title: <>Diário de <span className="italic text-gold-500">exercícios.</span></>,
+    lead: "Tudo o que trabalhamos em campo, junto: primeiro as fichas explicadas e depois todas as tarefas em vídeo, sessão por sessão.",
     todos: "Todos", momento: "Momento do jogo", formato: "Formato", objetivo: "Objetivo", consignas: "Instruções",
     ver: "Ver a tarefa", cerrar: "Fechar", n: "tarefas", vacio: "Não há tarefas com esses filtros.",
     nota: "Fichas montadas a partir dos vídeos publicados no canal de Flavio Robatto. Espaço e duração aparecem apenas quando o vídeo os informa.",
@@ -43,7 +43,7 @@ export default function EjerciciosPage() {
   const [fmt, setFmt] = useState(null);
   const [abierto, setAbierto] = useState(null);
 
-  useEffect(() => { document.title = `${lang === "es" ? "Biblioteca de ejercicios" : lang === "pt" ? "Biblioteca de exercícios" : "Drill library"} · Flavio Robatto`; }, [lang]);
+  useEffect(() => { document.title = `${lang === "es" ? "Bitácora de ejercicios" : lang === "pt" ? "Diário de exercícios" : "Drill log"} · Flavio Robatto`; }, [lang]);
   useEffect(() => {
     const k = (e) => e.key === "Escape" && setAbierto(null);
     window.addEventListener("keydown", k);
@@ -142,6 +142,13 @@ export default function EjerciciosPage() {
       )}
 
       <ArchivoTareas />
+
+      <section className="container-x pb-16">
+        <a href="/bitacora-entrenamientos-2025" className="group inline-flex items-center gap-3 rounded-xl border border-bone/10 bg-ink-800/40 px-5 py-4 hover:border-gold-500/40 transition-colors">
+          <span className="text-gold-500 font-semibold">PDF</span>
+          <span className="text-bone/80 group-hover:text-gold-400">{lang === "en" ? "Written training log 2025" : lang === "pt" ? "Diário de treinos 2025 por escrito" : "Bitácora 2025 por escrito"} →</span>
+        </a>
+      </section>
       <Contacto />
     </main>
   );

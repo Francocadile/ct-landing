@@ -13,7 +13,7 @@ const GRUPOS = [
 ];
 const ytId = (url) => (url.match(/[?&]v=([^&]+)/) || [])[1];
 const catsDe = (url) => EJERCICIOS.find((e) => e.id === ytId(url))?.cats ?? [];
-const MAS = { es: "Biblioteca de ejercicios con fichas", en: "Drill library with full cards", pt: "Biblioteca de exercícios com fichas" };
+const MAS = { es: "Bitácora de ejercicios", en: "Drill log", pt: "Diário de exercícios" };
 
 const COPY = {
   es: {
@@ -25,7 +25,7 @@ const COPY = {
       </>
     ),
     lead: "Sesiones de entrenamiento recientes: así se entrena la idea.",
-    canal: "Ver todas las sesiones en YouTube",
+    canal: "Ver todas las sesiones",
     training: "Entrenamientos recientes",
     trainingLead: "Ejercicios y tareas de campo del día a día.",
     videos: "videos",
@@ -39,7 +39,7 @@ const COPY = {
       </>
     ),
     lead: "Recent training sessions: this is how the idea is trained.",
-    canal: "See all sessions on YouTube",
+    canal: "See all sessions",
     training: "Recent training",
     trainingLead: "Day-to-day drills and field tasks.",
     videos: "videos",
@@ -53,7 +53,7 @@ const COPY = {
       </>
     ),
     lead: "Treinos recentes: assim se treina a ideia.",
-    canal: "Ver todas as sessões no YouTube",
+    canal: "Ver todas as sessões",
     training: "Treinos recentes",
     trainingLead: "Exercícios e tarefas de campo do dia a dia.",
     videos: "vídeos",
@@ -156,7 +156,7 @@ export default function Media() {
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <a href="/ejercicios" className="btn-gold text-sm">{MAS[lang] ?? MAS.es} →</a>
-          <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">{t.canal}</a>
+          <a href="/ejercicios#archivo" className="btn-ghost text-sm">{t.canal}</a>
         </div>
       </div>
     </section>

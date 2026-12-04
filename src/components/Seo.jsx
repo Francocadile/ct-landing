@@ -31,9 +31,9 @@ const RUTAS = {
     pt: ["Currículo · Flavio Robatto", "Currículo de Flavio Robatto em uma página: trajetória, títulos, estatísticas e ideia de jogo. Para baixar em PDF."],
   },
   "/ejercicios": {
-    es: ["Biblioteca de ejercicios · Flavio Robatto", "Tareas de entrenamiento de Flavio Robatto con objetivo, consignas y video, filtrables por momento del juego."],
-    en: ["Drill library · Flavio Robatto", "Flavio Robatto's training drills with objective, instructions and video, filterable by moment of the game."],
-    pt: ["Biblioteca de exercícios · Flavio Robatto", "Tarefas de treino de Flavio Robatto com objetivo, instruções e vídeo, filtráveis por momento do jogo."],
+    es: ["Bitácora de ejercicios · Flavio Robatto", "Todas las tareas de entrenamiento de Flavio Robatto: fichas con objetivo y consignas, y 142 videos sesión por sesión, filtrables."],
+    en: ["Drill log · Flavio Robatto", "All of Flavio Robatto's training drills: cards with objective and instructions, and 142 videos session by session, filterable."],
+    pt: ["Diário de exercícios · Flavio Robatto", "Todas as tarefas de treino de Flavio Robatto: fichas com objetivo e instruções, e 142 vídeos sessão por sessão, filtráveis."],
   },
 };
 
