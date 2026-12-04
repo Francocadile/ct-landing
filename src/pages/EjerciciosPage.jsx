@@ -1,7 +1,7 @@
 // src/pages/EjerciciosPage.jsx — Bitácora de ejercicios: una sola lista unificada
 // (12 fichas explicadas + 142 tareas en video), con los mismos filtros para todo.
 import { useEffect, useMemo, useState } from "react";
-import { Play, Search, X, Users, Ruler, Clock, ArrowUpRight } from "lucide-react";
+import { Play, Search, X, Users, Ruler, Clock, ArrowUpRight, Download, FileText } from "lucide-react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { EJERCICIOS } from "../data/ejercicios.js";
 import { ARCHIVO } from "../data/ejercicios-archivo.js";
@@ -15,6 +15,7 @@ const COPY = {
     n: "tareas", mas: "Ver más", vacio: "No hay tareas con esos filtros.", sesion: "Sesión", ficha: "Ficha",
     objetivo: "Objetivo", consignas: "Consignas", cerrar: "Cerrar", conFicha: "Solo con ficha explicada",
     pdf: "Bitácora 2025 por escrito (PDF)",
+    dosT: "Dossier futbolístico · Club Bolívar 2025", dosD: "El proyecto completo: idea de juego, metodología, planificación y resultados.", dosB: "Descargar dossier", dosV: "Ver online",
   },
   en: {
     eyebrow: "The method", title: <>Drill <span className="italic text-gold-500">log.</span></>,
@@ -23,6 +24,7 @@ const COPY = {
     n: "drills", mas: "Show more", vacio: "No drills match those filters.", sesion: "Session", ficha: "Card",
     objetivo: "Objective", consignas: "Instructions", cerrar: "Close", conFicha: "Only explained drills",
     pdf: "Written 2025 log (PDF)",
+    dosT: "Football dossier · Club Bolívar 2025", dosD: "The full project: playing idea, methodology, planning and results (in Spanish).", dosB: "Download dossier", dosV: "View online",
   },
   pt: {
     eyebrow: "O método", title: <>Diário de <span className="italic text-gold-500">exercícios.</span></>,
@@ -31,6 +33,7 @@ const COPY = {
     n: "tarefas", mas: "Ver mais", vacio: "Não há tarefas com esses filtros.", sesion: "Sessão", ficha: "Ficha",
     objetivo: "Objetivo", consignas: "Instruções", cerrar: "Fechar", conFicha: "Só com ficha explicada",
     pdf: "Diário 2025 por escrito (PDF)",
+    dosT: "Dossiê futebolístico · Club Bolívar 2025", dosD: "O projeto completo: ideia de jogo, metodologia, planejamento e resultados (em espanhol).", dosB: "Baixar dossiê", dosV: "Ver online",
   },
 };
 
@@ -107,6 +110,20 @@ export default function EjerciciosPage() {
         <div className="eyebrow mb-4">{t.eyebrow}</div>
         <h1 className="display-2 text-[clamp(2.2rem,5vw,4rem)] leading-[1.05] text-bone max-w-3xl">{t.title}</h1>
         <p className="mt-5 text-bone/65 text-lg max-w-2xl leading-relaxed">{t.lead}</p>
+
+        <div className="mt-8 max-w-3xl rounded-2xl border border-gold-500/50 bg-gradient-to-r from-gold-500/15 via-gold-500/5 to-transparent p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-5 shadow-[0_0_40px_-12px_rgba(212,162,76,0.45)]">
+          <div className="flex items-start gap-4 flex-1">
+            <span className="w-12 h-12 rounded-xl bg-gold-500 text-ink-900 grid place-items-center shrink-0"><FileText size={24} /></span>
+            <div>
+              <div className="font-display text-lg md:text-xl font-bold text-bone leading-tight">{t.dosT}</div>
+              <div className="mt-1 text-sm text-bone/60">{t.dosD}</div>
+            </div>
+          </div>
+          <div className="grid grid-cols-[1fr_auto] sm:flex gap-2 shrink-0">
+            <a href="/docs/dossier-bolivar-2025.pdf" download className="btn-gold inline-flex items-center justify-center gap-2 whitespace-nowrap"><Download size={16} />{t.dosB}</a>
+            <a href="/dossier-bolivar-2025" className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-bone/20 px-4 py-2.5 text-sm text-bone/80 hover:text-gold-500 hover:border-gold-500/50">{t.dosV}</a>
+          </div>
+        </div>
 
         <div className="mt-10 space-y-4">
           <div>
