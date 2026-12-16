@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLang } from "../i18n/LanguageContext.jsx";
+import GraficosPropios from "./GraficosPropios.jsx";
 
 const HILO = "https://twitter.com/SportData87/status/2133166499044921621";
 
@@ -527,6 +528,8 @@ export default function AnalisisExterno() {
         </div>
 
         <EnDetalle lang={lang} />
+
+        <GraficosPropios lang={lang} />
 
         <GraficosHilo lang={lang} />
 
