@@ -1,6 +1,7 @@
 // src/sections/AnalisisExterno.jsx — "Lo que dicen los datos": análisis independiente de SportData (@SportData87)
 // Números tomados del hilo publicado por SportData el 16-dic-2026, rediseñados con la estética de la web y con su fuente.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
@@ -158,6 +159,96 @@ const EXPLICA = {
   },
 };
 
+// Los gráficos originales del hilo: se muestran embebiendo cada post de SportData (con su autoría), uno por vez
+const GRAFICOS = [
+  { id: "2133166499581902958", es: "Filosofía de juego", en: "Playing philosophy", pt: "Filosofia de jogo" },
+  { id: "2133166500374523968", es: "Presión", en: "Pressing", pt: "Pressão" },
+  { id: "2133166500789817783", es: "Recuperación", en: "Ball recovery", pt: "Recuperação" },
+  { id: "2133166501251129782", es: "Con la pelota", en: "On the ball", pt: "Com a bola" },
+  { id: "2133166501683233187", es: "Dominio territorial", en: "Territorial dominance", pt: "Domínio territorial" },
+  { id: "2133166502161351072", es: "Productividad ofensiva", en: "Attacking output", pt: "Produtividade ofensiva" },
+  { id: "2133166502626861279", es: "Origen de las ocasiones", en: "Where chances come from", pt: "Origem das chances" },
+  { id: "2133166503205773687", es: "Ante bloques bajos", en: "Against low blocks", pt: "Contra blocos baixos" },
+  { id: "2133166503876874625", es: "Intensidad · CIES", en: "Intensity · CIES", pt: "Intensidade · CIES" },
+  { id: "2133166504489123972", es: "Mérito deportivo", en: "Sporting merit", pt: "Mérito esportivo" },
+];
+const GCOPY = {
+  es: { t: "Los gráficos del análisis", d: "Las piezas originales de SportData, publicadas en su hilo.", cargando: "Cargando gráfico…", abrir: "Abrir en X" },
+  en: { t: "The analysis charts", d: "SportData's original graphics, as published in their thread.", cargando: "Loading chart…", abrir: "Open on X" },
+  pt: { t: "Os gráficos da análise", d: "As peças originais da SportData, publicadas no fio.", cargando: "Carregando gráfico…", abrir: "Abrir no X" },
+};
+
+function cargarWidgets() {
+  return new Promise((res) => {
+    if (window.twttr?.widgets) return res(window.twttr);
+    let sc = document.getElementById("twitter-wjs");
+    if (!sc) {
+      sc = document.createElement("script");
+      sc.id = "twitter-wjs"; sc.async = true; sc.src = "https://platform.twitter.com/widgets.js";
+      document.body.appendChild(sc);
+    }
+    const t0 = Date.now();
+    const chk = () => (window.twttr?.widgets ? res(window.twttr) : Date.now() - t0 > 10000 ? res(null) : setTimeout(chk, 200));
+    chk();
+  });
+}
+
+function GraficosHilo({ lang }) {
+  const g = GCOPY[lang] ?? GCOPY.es;
+  const [i, setI] = useState(0);
+  const [estado, setEstado] = useState("cargando");
+  const caja = useRef(null);
+  const tira = useRef(null);
+  const actual = GRAFICOS[i];
+
+  useEffect(() => {
+    let vivo = true;
+    setEstado("cargando");
+    if (caja.current) caja.current.innerHTML = "";
+    cargarWidgets().then((tw) => {
+      if (!vivo || !caja.current) return;
+      if (!tw) return setEstado("error");
+      tw.widgets.createTweet(actual.id, caja.current, { theme: "dark", conversation: "none", lang, dnt: true, align: "center" })
+        .then((el) => vivo && setEstado(el ? "ok" : "error"));
+    });
+    tira.current?.querySelector(`[data-i="${i}"]`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    return () => { vivo = false; };
+  }, [i, lang]);
+
+  const ir = (d) => setI((v) => (v + d + GRAFICOS.length) % GRAFICOS.length);
+
+  return (
+    <div className="mt-16">
+      <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+        <div>
+          <div className="text-[11px] uppercase tracking-[0.2em] text-gold-500">{g.t}</div>
+          <div className="mt-1 text-sm text-bone/50">{g.d}</div>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-bone/40 tabular-nums mr-1">{i + 1} / {GRAFICOS.length}</span>
+          <button type="button" onClick={() => ir(-1)} aria-label="Anterior" className="w-10 h-10 rounded-full border border-bone/15 grid place-items-center text-bone/70 hover:text-gold-500 hover:border-gold-500/50"><ChevronLeft size={18} /></button>
+          <button type="button" onClick={() => ir(1)} aria-label="Siguiente" className="w-10 h-10 rounded-full border border-bone/15 grid place-items-center text-bone/70 hover:text-gold-500 hover:border-gold-500/50"><ChevronRight size={18} /></button>
+        </div>
+      </div>
+      <div ref={tira} className="flex gap-2 overflow-x-auto pb-2 -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
+        {GRAFICOS.map((x, k) => (
+          <button key={x.id} data-i={k} type="button" onClick={() => setI(k)}
+            className={`px-3.5 py-1.5 rounded-full text-sm border whitespace-nowrap transition-colors ${k === i ? "bg-gold-500 text-ink-900 border-gold-500 font-semibold" : "border-bone/15 text-bone/70 hover:text-gold-500"}`}>
+            <span className="tabular-nums opacity-60 mr-1">{String(k + 1).padStart(2, "0")}</span>{x[lang] ?? x.es}
+          </button>
+        ))}
+      </div>
+      <div className="mt-5 rounded-2xl border border-bone/10 bg-ink-900/60 p-3 md:p-6 min-h-[420px] flex flex-col items-center justify-center">
+        {estado === "cargando" && <div className="text-sm text-bone/40 py-10">{g.cargando}</div>}
+        <div ref={caja} className="w-full max-w-[550px] [&>div]:!mx-auto" />
+        {estado === "error" && (
+          <a href={`https://x.com/SportData87/status/${actual.id}`} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2">{g.abrir} <ArrowUpRight size={16} /></a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function PostEmbebido({ lang, label }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -305,6 +396,8 @@ export default function AnalisisExterno() {
             })}
           </div>
         </div>
+
+        <GraficosHilo lang={lang} />
 
         <p className="mt-12 text-xs text-bone/40 max-w-3xl leading-relaxed">
           {t.fuente} <a href={HILO} target="_blank" rel="noopener noreferrer" className="text-gold-500/80 hover:text-gold-400 underline underline-offset-2">{t.verHilo}</a>
