@@ -78,6 +78,86 @@ const COPY = {
   },
 };
 
+
+// Explicaciones en lenguaje simple de cada dato
+const EXPLICA = {
+  es: {
+    guiaT: "Cómo leer estos datos",
+    guia: [
+      ["Percentil (P)", "Indica en qué lugar está Flavio frente a los 368 entrenadores del estudio. P99 significa que supera al 99%: está en el 1% de arriba. P50 sería el promedio."],
+      ["Por 90'", "Promedio por partido completo."],
+      ["xG y npxG", "Goles esperados: miden la calidad de las ocasiones según la probabilidad de gol de cada remate. npxG es lo mismo sin contar penales."],
+    ],
+    top: "Top",
+    perfil: [
+      "Qué tan coordinada y constante es la presión de todo el equipo para recuperar la pelota.",
+      "Cuánto sale el equipo a buscar la pelota en lugar de esperar al rival.",
+      "Capacidad de impedir que el rival avance y llegue a zonas de peligro.",
+      "Cuánto del juego transcurre en campo rival.",
+      "Cantidad de remates que generan sus equipos por partido.",
+      "Calidad de las ocasiones creadas menos las concedidas: +0,49 a favor por partido.",
+      "Qué tan adelantada defiende la última línea: un equipo que achica lejos de su arco.",
+      "Situaciones muy claras de gol que generan por partido.",
+    ],
+    comp: [
+      "Cada 100 pases del rival, sus equipos recuperan la pelota 16,83 veces. El entrenador típico de la muestra, 13,05: casi un 30% más.",
+      "Casi tres cuartos de la calidad de sus ocasiones nacen de ataques elaborados y solo un 4,2% de contraataques: crea con su idea, no esperando errores del rival.",
+      "Ante rivales que se cierran atrás, genera más peligro que contra el resto: 1,67 contra 1,17 goles esperados por partido, un 43% más.",
+    ],
+    tira: ["Tiempo con la pelota", "Pases por partido", "Pases que llegan a un compañero", "De las acciones en el último tercio, qué parte es propia: 6 de cada 10"],
+  },
+  en: {
+    guiaT: "How to read this data",
+    guia: [
+      ["Percentile (P)", "Where Flavio ranks among the 368 coaches in the study. P99 means better than 99%: the top 1%. P50 would be average."],
+      ["Per 90'", "Average per full match."],
+      ["xG and npxG", "Expected goals: chance quality based on the scoring probability of each shot. npxG excludes penalties."],
+    ],
+    top: "Top",
+    perfil: [
+      "How coordinated and constant the whole team's press is to win the ball back.",
+      "How much the team goes out to win the ball instead of waiting for the opponent.",
+      "Ability to stop the opponent from advancing into dangerous areas.",
+      "How much of the game is played in the opponent's half.",
+      "Shots his teams generate per match.",
+      "Quality of chances created minus chances conceded: +0.49 per match.",
+      "How high the back line defends: a team that squeezes far from its own goal.",
+      "Very clear scoring chances generated per match.",
+    ],
+    comp: [
+      "For every 100 opponent passes, his teams win the ball back 16.83 times. The typical coach in the sample: 13.05, almost 30% fewer.",
+      "Almost three quarters of his chance quality comes from built-up attacks and only 4.2% from counters: he creates through his idea, not by waiting for mistakes.",
+      "Against teams that sit deep, he creates more danger than against the rest: 1.67 vs 1.17 expected goals per match, 43% more.",
+    ],
+    tira: ["Time on the ball", "Passes per match", "Passes that reach a teammate", "Share of final-third actions that are his team's: 6 in 10"],
+  },
+  pt: {
+    guiaT: "Como ler estes dados",
+    guia: [
+      ["Percentil (P)", "Indica a posição de Flavio frente aos 368 treinadores do estudo. P99 significa que supera 99%: está no 1% do topo. P50 seria a média."],
+      ["Por 90'", "Média por jogo completo."],
+      ["xG e npxG", "Gols esperados: medem a qualidade das chances pela probabilidade de gol de cada finalização. npxG é o mesmo sem contar pênaltis."],
+    ],
+    top: "Top",
+    perfil: [
+      "Quão coordenada e constante é a pressão de toda a equipe para recuperar a bola.",
+      "Quanto a equipe sai para buscar a bola em vez de esperar o adversário.",
+      "Capacidade de impedir que o adversário avance e chegue a zonas de perigo.",
+      "Quanto do jogo acontece no campo adversário.",
+      "Finalizações que suas equipes geram por jogo.",
+      "Qualidade das chances criadas menos as cedidas: +0,49 a favor por jogo.",
+      "Quão adiantada defende a última linha: uma equipe que encurta longe do seu gol.",
+      "Situações muito claras de gol geradas por jogo.",
+    ],
+    comp: [
+      "A cada 100 passes do adversário, suas equipes recuperam a bola 16,83 vezes. O treinador típico da amostra, 13,05: quase 30% a mais.",
+      "Quase três quartos da qualidade das suas chances nascem de ataques elaborados e só 4,2% de contra-ataques: cria com sua ideia, não esperando erros do adversário.",
+      "Contra adversários que se fecham atrás, gera mais perigo que contra o resto: 1,67 contra 1,17 gols esperados por jogo, 43% a mais.",
+    ],
+    tira: ["Tempo com a bola", "Passes por jogo", "Passes que chegam a um companheiro", "Das ações no último terço, quanto é da própria equipe: 6 de cada 10"],
+  },
+};
+
 function PostEmbebido({ lang, label }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -104,6 +184,7 @@ function PostEmbebido({ lang, label }) {
 export default function AnalisisExterno() {
   const { lang } = useLang();
   const t = COPY[lang] ?? COPY.es;
+  const x = EXPLICA[lang] ?? EXPLICA.es;
 
   return (
     <section id="datos" className="bg-ink-950 py-24 md:py-32 border-t border-bone/10 relative overflow-hidden">
@@ -127,6 +208,18 @@ export default function AnalisisExterno() {
           </div>
         </div>
 
+        <div className="mb-10 rounded-2xl border border-bone/10 bg-ink-900/50 p-5 md:p-6">
+          <div className="text-[11px] uppercase tracking-[0.2em] text-gold-500 mb-4">{x.guiaT}</div>
+          <dl className="grid md:grid-cols-3 gap-5">
+            {x.guia.map(([term, def]) => (
+              <div key={term}>
+                <dt className="font-display text-lg font-bold text-bone">{term}</dt>
+                <dd className="mt-1 text-sm text-bone/60 leading-relaxed">{def}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
         <div className="grid lg:grid-cols-[0.9fr_1.4fr] gap-8 lg:gap-12 items-start">
           {/* Dato principal */}
           <div className="rounded-2xl border border-gold-500/40 bg-gradient-to-br from-gold-500/15 via-gold-500/5 to-transparent p-8 md:p-10 lg:sticky lg:top-24">
@@ -136,11 +229,16 @@ export default function AnalisisExterno() {
             </div>
             <div className="mt-2 font-display text-2xl md:text-3xl font-bold text-bone">{t.rank}</div>
             <p className="mt-3 text-sm text-bone/60 leading-relaxed">{t.rankSub}</p>
+            <a href={HILO} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-ink-900/60 px-3 py-1.5 text-xs text-bone/80 hover:text-gold-400 hover:border-gold-500/70 transition-colors">
+              <span className="text-gold-500 font-semibold uppercase tracking-[0.14em]">{lang === "en" ? "Source" : lang === "pt" ? "Fonte" : "Fuente"}</span>
+              SportData · @SportData87 ↗
+            </a>
             <div className="mt-8 grid grid-cols-2 gap-3">
-              {t.tira.map(([v, l]) => (
+              {t.tira.map(([v, l], k) => (
                 <div key={l} className="rounded-xl bg-ink-900/70 border border-bone/10 px-3 py-3">
                   <div className="font-display text-2xl font-black text-bone tabular-nums leading-none">{v}</div>
-                  <div className="mt-1 text-[10px] uppercase tracking-[0.14em] text-bone/50">{l}</div>
+                  <div className="mt-1 text-[10px] uppercase tracking-[0.14em] text-bone/60">{l}</div>
+                  <div className="mt-1.5 text-[11px] text-bone/45 leading-snug">{x.tira[k]}</div>
                 </div>
               ))}
             </div>
@@ -157,8 +255,12 @@ export default function AnalisisExterno() {
                 <div key={nombre}>
                   <div className="flex items-baseline justify-between gap-3 mb-1.5">
                     <span className="text-sm text-bone/80">{nombre}{valor && <span className="text-bone/40"> · {valor}</span>}</span>
-                    <span className={`font-display font-black tabular-nums ${p >= 97 ? "text-gold-400" : "text-bone/80"}`}>P{p}</span>
+                    <span className="shrink-0 flex items-baseline gap-2">
+                      <span className="text-[10px] uppercase tracking-wider text-bone/45">{x.top} {100 - p}%</span>
+                      <span className={`font-display font-black tabular-nums ${p >= 97 ? "text-gold-400" : "text-bone/80"}`}>P{p}</span>
+                    </span>
                   </div>
+                  <div className="-mt-1 mb-1.5 text-[12px] text-bone/45 leading-snug">{x.perfil[i]}</div>
                   <div className="h-2 rounded-full bg-bone/10 overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }} whileInView={{ width: `${p}%` }} viewport={{ once: true, margin: "-60px" }}
@@ -176,7 +278,7 @@ export default function AnalisisExterno() {
         <div className="mt-14">
           <div className="text-[11px] uppercase tracking-[0.2em] text-bone/40 mb-5">{t.compT}</div>
           <div className="grid md:grid-cols-3 gap-5">
-            {t.comp.map((c) => {
+            {t.comp.map((c, ci) => {
               const max = Math.max(c.a[1], c.b[1]);
               return (
                 <div key={c.t} className="rounded-2xl border border-bone/10 bg-ink-900/60 p-6 flex flex-col">
@@ -197,6 +299,7 @@ export default function AnalisisExterno() {
                       </div>
                     ))}
                   </div>
+                  <p className="mt-5 pt-4 border-t border-bone/10 text-[13px] text-bone/60 leading-relaxed">{x.comp[ci]}</p>
                 </div>
               );
             })}
