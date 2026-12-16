@@ -249,6 +249,135 @@ function GraficosHilo({ lang }) {
   );
 }
 
+// Datos de los gráficos del hilo, redibujados con el diseño de la web (valores tal cual los publica SportData)
+const DET = {
+  es: {
+    t: "En detalle", d: "Los números de cada gráfico del hilo, con nuestro diseño.",
+    z: { t: "Valor añadido del entrenador", d: "Cuánto por encima de lo esperado rinden sus equipos, en desvíos estándar (z). 0 = lo esperado; más de +2 ya es excepcional.",
+      items: [["Ataque", "+4,51", "producción por encima de lo esperado"], ["Defensa", "+2,36", "ocasiones evitadas"], ["Proceso", "+3,98", "saldo ajustado"]] },
+    pt: { t: "Presión y territorio", d: "Frente a 202 entrenadores (16/01 al 13/12/2026, mínimo 8 partidos).",
+      items: [["PPDA", "25,7", "30,2", "Pases que deja dar el rival antes de cada acción defensiva. Menos = presión más intensa."], ["Field tilt", "59,9%", "51,3%", "Qué parte de los pases en el último tercio es propia. Más = más dominio territorial."]], med: "mediana" },
+    bb: { t: "Contra rivales replegados", d: "61 partidos ante equipos de bloque bajo y poca presión, frente al resto.", cols: ["", "Bloque bajo", "Resto"],
+      filas: [["Puntos por partido", "1,93", "1,69"], ["Grandes ocasiones por partido", "2,17", "2,03"], ["npxG generado por partido", "1,67", "1,17"], ["npxG de ataque estructurado", "1,25", "0,84"], ["npxG recibido por partido", "0,78", "1,20"]],
+      nota: "Contra rivales replegados suma más, crea más y recibe menos." },
+    og: { t: "De dónde salen las ocasiones", d: "npxG medio por partido según el origen de la jugada.", leg: ["Ante bloque bajo", "Ante el resto"],
+      filas: [["Ataque estructurado", 1.25, 0.84], ["Balón parado", 0.34, 0.27], ["Transición", 0.09, 0.05]] },
+  },
+  en: {
+    t: "In detail", d: "The numbers from each chart in the thread, in our design.",
+    z: { t: "Coach added value", d: "How far above expectation his teams perform, in standard deviations (z). 0 = expected; above +2 is already exceptional.",
+      items: [["Attack", "+4.51", "output above expectation"], ["Defense", "+2.36", "chances prevented"], ["Process", "+3.98", "adjusted balance"]] },
+    pt: { t: "Pressing and territory", d: "Against 202 coaches (16 Jan to 13 Dec 2026, minimum 8 matches).",
+      items: [["PPDA", "25.7", "30.2", "Passes the opponent is allowed before each defensive action. Lower = more intense pressing."], ["Field tilt", "59.9%", "51.3%", "Share of final-third passes that are his team's. Higher = more territorial dominance."]], med: "median" },
+    bb: { t: "Against deep-lying teams", d: "61 matches against low-block, low-pressing teams, compared with the rest.", cols: ["", "Low block", "Rest"],
+      filas: [["Points per match", "1.93", "1.69"], ["Big chances per match", "2.17", "2.03"], ["npxG created per match", "1.67", "1.17"], ["npxG from structured attack", "1.25", "0.84"], ["npxG conceded per match", "0.78", "1.20"]],
+      nota: "Against deep-lying teams he earns more points, creates more and concedes less." },
+    og: { t: "Where chances come from", d: "Average npxG per match by type of play.", leg: ["Against a low block", "Against the rest"],
+      filas: [["Structured attack", 1.25, 0.84], ["Set pieces", 0.34, 0.27], ["Transition", 0.09, 0.05]] },
+  },
+  pt: {
+    t: "Em detalhe", d: "Os números de cada gráfico do fio, com o nosso design.",
+    z: { t: "Valor agregado do treinador", d: "Quanto acima do esperado rendem suas equipes, em desvios-padrão (z). 0 = o esperado; acima de +2 já é excepcional.",
+      items: [["Ataque", "+4,51", "produção acima do esperado"], ["Defesa", "+2,36", "chances evitadas"], ["Processo", "+3,98", "saldo ajustado"]] },
+    pt: { t: "Pressão e território", d: "Frente a 202 treinadores (16/01 a 13/12/2026, mínimo de 8 jogos).",
+      items: [["PPDA", "25,7", "30,2", "Passes que o adversário pode dar antes de cada ação defensiva. Menos = pressão mais intensa."], ["Field tilt", "59,9%", "51,3%", "Quanto dos passes no último terço é da própria equipe. Mais = mais domínio territorial."]], med: "mediana" },
+    bb: { t: "Contra adversários recuados", d: "61 jogos contra equipes de bloco baixo e pouca pressão, frente ao resto.", cols: ["", "Bloco baixo", "Resto"],
+      filas: [["Pontos por jogo", "1,93", "1,69"], ["Grandes chances por jogo", "2,17", "2,03"], ["npxG produzido por jogo", "1,67", "1,17"], ["npxG de ataque estruturado", "1,25", "0,84"], ["npxG sofrido por jogo", "0,78", "1,20"]],
+      nota: "Contra adversários recuados soma mais, cria mais e sofre menos." },
+    og: { t: "De onde saem as chances", d: "npxG médio por jogo segundo a origem da jogada.", leg: ["Contra bloco baixo", "Contra o resto"],
+      filas: [["Ataque estruturado", 1.25, 0.84], ["Bola parada", 0.34, 0.27], ["Transição", 0.09, 0.05]] },
+  },
+};
+
+function EnDetalle({ lang }) {
+  const D = DET[lang] ?? DET.es;
+  const num = (v) => (lang === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ","));
+  const card = "rounded-2xl border border-bone/10 bg-ink-900/60 p-6 md:p-7";
+  const tit = (t, d) => (<><div className="font-display text-xl font-bold text-bone">{t}</div><div className="mt-1 text-[13px] text-bone/50 leading-snug">{d}</div></>);
+  return (
+    <div className="mt-16">
+      <div className="text-[11px] uppercase tracking-[0.2em] text-gold-500">{D.t}</div>
+      <div className="mt-1 mb-6 text-sm text-bone/50">{D.d}</div>
+      <div className="grid lg:grid-cols-2 gap-5">
+        {/* Valor añadido (z) */}
+        <div className={card}>
+          {tit(D.z.t, D.z.d)}
+          <div className="mt-6 grid grid-cols-3 gap-3">
+            {D.z.items.map(([k, v, l]) => (
+              <div key={k} className="rounded-xl bg-gold-500/[0.07] border border-gold-500/25 p-3 md:p-4">
+                <div className="text-[10px] uppercase tracking-[0.16em] text-bone/55">{k}</div>
+                <div className="mt-1 font-display text-3xl md:text-4xl font-black text-gold-400 tabular-nums leading-none">{v}<span className="text-lg ml-0.5">z</span></div>
+                <div className="mt-2 text-[11px] text-bone/50 leading-snug">{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* PPDA y field tilt */}
+        <div className={card}>
+          {tit(D.pt.t, D.pt.d)}
+          <div className="mt-6 space-y-5">
+            {D.pt.items.map(([k, v, med, exp]) => (
+              <div key={k} className="grid grid-cols-[auto_1fr] gap-4 items-start">
+                <div className="min-w-[96px]">
+                  <div className="text-[10px] uppercase tracking-[0.16em] text-bone/55">{k}</div>
+                  <div className="font-display text-3xl font-black text-gold-400 tabular-nums leading-none mt-1">{v}</div>
+                  <div className="text-[11px] text-bone/45 mt-1">{D.pt.med}: {med}</div>
+                </div>
+                <p className="text-[13px] text-bone/60 leading-relaxed pt-4">{exp}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* Tabla bloque bajo */}
+        <div className={card}>
+          {tit(D.bb.t, D.bb.d)}
+          <table className="mt-5 w-full text-sm tabular-nums">
+            <thead>
+              <tr className="text-[10px] uppercase tracking-[0.14em] text-bone/45">
+                {D.bb.cols.map((c, k) => <th key={k} className={`pb-2 font-medium ${k ? "text-right" : "text-left"}`}>{c}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {D.bb.filas.map(([n, a, b]) => (
+                <tr key={n} className="border-t border-bone/10">
+                  <td className="py-2.5 text-bone/75">{n}</td>
+                  <td className="py-2.5 text-right font-display font-black text-gold-400 text-lg">{a}</td>
+                  <td className="py-2.5 text-right text-bone/50">{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-[13px] text-bone/60">{D.bb.nota}</p>
+        </div>
+        {/* Origen de las ocasiones */}
+        <div className={card}>
+          {tit(D.og.t, D.og.d)}
+          <div className="mt-6 space-y-5">
+            {D.og.filas.map(([n, a, b]) => (
+              <div key={n}>
+                <div className="text-sm text-bone/75 mb-1.5">{n}</div>
+                {[[a, true], [b, false]].map(([v, prim], k) => (
+                  <div key={k} className="flex items-center gap-3 mb-1">
+                    <div className="flex-1 h-3 rounded-full bg-bone/10 overflow-hidden">
+                      <motion.div initial={{ width: 0 }} whileInView={{ width: `${(v / 1.25) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                        className={`h-full rounded-full ${prim ? "bg-gradient-to-r from-gold-600 to-gold-400" : "bg-bone/30"}`} />
+                    </div>
+                    <span className={`w-10 text-right tabular-nums text-sm ${prim ? "text-gold-400 font-semibold" : "text-bone/50"}`}>{num(v)}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 flex gap-4 text-[11px] text-bone/50">
+            <span className="inline-flex items-center gap-1.5"><span className="w-3 h-2 rounded-sm bg-gold-500" />{D.og.leg[0]}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="w-3 h-2 rounded-sm bg-bone/30" />{D.og.leg[1]}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PostEmbebido({ lang, label }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -396,6 +525,8 @@ export default function AnalisisExterno() {
             })}
           </div>
         </div>
+
+        <EnDetalle lang={lang} />
 
         <GraficosHilo lang={lang} />
 
