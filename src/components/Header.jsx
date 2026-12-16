@@ -29,6 +29,7 @@ const NAV = [
   { es: "El rendimiento", en: "Performance", pt: "Desempenho", items: [
     { es: "Último proceso", en: "Latest process", pt: "Último processo", href: "/#ultimo-proceso" },
     { es: "En números", en: "In numbers", pt: "Em números", href: "/#records" },
+    { es: "Análisis externo", en: "External analysis", pt: "Análise externa", href: "/#datos" },
     { es: "Videoteca", en: "Video library", pt: "Videoteca", href: "/#videos" },
   ] },
   { es: "Institucional", en: "For clubs", pt: "Institucional", items: [
