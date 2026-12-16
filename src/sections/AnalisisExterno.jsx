@@ -26,7 +26,7 @@ const COPY = {
     tira: [["62,6%", "posesión"], ["408", "pases por 90'"], ["84,3%", "precisión de pase"], ["59,9%", "field tilt"]],
     cita: "Uno de los mejores entrenadores del continente: organización basada en la ocupación racional, presión, posesión productiva y dominio territorial.",
     citaAutor: "SportData",
-    hiloT: "El hilo completo",
+    hiloT: "La publicación original",
     fuente: "Fuente: SportData (@SportData87), hilo publicado el 16 de diciembre de 2026. Percentiles respecto de 368 entrenadores de la misma categoría de evaluación. Field tilt calculado sobre 22 partidos con datos espaciales.",
     verHilo: "Ver el hilo en X",
   },
@@ -49,7 +49,7 @@ const COPY = {
     tira: [["62.6%", "possession"], ["408", "passes per 90"], ["84.3%", "pass accuracy"], ["59.9%", "field tilt"]],
     cita: "One of the best coaches on the continent: organization built on rational occupation of space, pressing, productive possession and territorial dominance.",
     citaAutor: "SportData",
-    hiloT: "The full thread",
+    hiloT: "The original post",
     fuente: "Source: SportData (@SportData87), thread published on 16 December 2026. Percentiles relative to 368 coaches in the same evaluation category. Field tilt based on 22 matches with spatial data.",
     verHilo: "See the thread on X",
   },
@@ -72,7 +72,7 @@ const COPY = {
     tira: [["62,6%", "posse"], ["408", "passes por 90'"], ["84,3%", "precisão de passe"], ["59,9%", "field tilt"]],
     cita: "Um dos melhores treinadores do continente: organização baseada na ocupação racional, pressão, posse produtiva e domínio territorial.",
     citaAutor: "SportData",
-    hiloT: "O fio completo",
+    hiloT: "A publicação original",
     fuente: "Fonte: SportData (@SportData87), fio publicado em 16 de dezembro de 2026. Percentis em relação a 368 treinadores da mesma classe de avaliação. Field tilt calculado sobre 22 jogos com dados espaciais.",
     verHilo: "Ver o fio no X",
   },
@@ -109,10 +109,22 @@ export default function AnalisisExterno() {
     <section id="datos" className="bg-ink-950 py-24 md:py-32 border-t border-bone/10 relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] w-[600px] h-[600px] rounded-full bg-gold-500/[0.07] blur-3xl" />
       <div className="container-x relative">
-        <div className="max-w-3xl mb-14">
-          <div className="eyebrow mb-5">{t.eyebrow}</div>
-          <h2 className="display-2 text-[clamp(2rem,4.5vw,3.5rem)] text-bone leading-[1.05]">{t.title}</h2>
-          <p className="mt-6 text-lg text-bone/60 max-w-2xl">{t.lead}</p>
+        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 items-start mb-14">
+          <div>
+            <div className="eyebrow mb-5">{t.eyebrow}</div>
+            <h2 className="display-2 text-[clamp(2rem,4.5vw,3.5rem)] text-bone leading-[1.05]">{t.title}</h2>
+            <p className="mt-6 text-lg text-bone/60 max-w-2xl">{t.lead}</p>
+            <figure className="mt-10">
+              <blockquote className="font-display italic text-[clamp(1.4rem,2.6vw,2.1rem)] leading-snug text-bone">
+                <span className="text-gold-500">“</span>{t.cita}<span className="text-gold-500">”</span>
+              </blockquote>
+              <figcaption className="mt-4 text-sm uppercase tracking-[0.2em] text-gold-500">— {t.citaAutor}</figcaption>
+            </figure>
+          </div>
+          <div>
+            <div className="text-[11px] uppercase tracking-[0.2em] text-bone/40 mb-3">{t.hiloT}</div>
+            <PostEmbebido lang={lang} label={t.verHilo} />
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-[0.9fr_1.4fr] gap-8 lg:gap-12 items-start">
@@ -188,20 +200,6 @@ export default function AnalisisExterno() {
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* Cita + post original */}
-        <div className="mt-14 grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
-          <figure>
-            <blockquote className="font-display italic text-[clamp(1.5rem,3vw,2.3rem)] leading-snug text-bone">
-              <span className="text-gold-500">“</span>{t.cita}<span className="text-gold-500">”</span>
-            </blockquote>
-            <figcaption className="mt-4 text-sm uppercase tracking-[0.2em] text-gold-500">— {t.citaAutor}</figcaption>
-          </figure>
-          <div>
-            <div className="text-[11px] uppercase tracking-[0.2em] text-bone/40 mb-3">{t.hiloT}</div>
-            <PostEmbebido lang={lang} label={t.verHilo} />
           </div>
         </div>
 
