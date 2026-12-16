@@ -527,9 +527,9 @@ export default function AnalisisExterno() {
           </div>
         </div>
 
-        <EnDetalle lang={lang} />
-
         <GraficosPropios lang={lang} />
+
+        <EnDetalle lang={lang} />
 
         <p className="mt-12 text-xs text-bone/40 max-w-3xl leading-relaxed">
           {t.fuente} <a href={HILO} target="_blank" rel="noopener noreferrer" className="text-gold-500/80 hover:text-gold-400 underline underline-offset-2">{t.verHilo}</a>
