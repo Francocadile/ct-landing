@@ -558,7 +558,7 @@ export default function UCProyectoDeportivo2027() {
         <div className="grid md:grid-cols-4 gap-3 mt-5">{c12.principios.map((p) => <div key={p.t} className="rounded-xl p-4" style={{ background: LIGHT }}><div style={{ ...H, color: B1, fontSize: 18 }}>{p.t}</div><p className="text-[13px] mt-1">{p.d}</p></div>)}</div>
         <Sub>Comunicación con el jugador</Sub>
         <div className="grid md:grid-cols-4 gap-3">{c12.herramientas.map((h) => <div key={h.t} className="rounded-xl p-4 text-white" style={{ background: NAVY }}><div style={{ ...H, color: B3, fontSize: 18 }}>{h.t}</div><p className="text-[13px] mt-1">{h.d}</p></div>)}</div>
-        <Sub>Lo que ya hacemos</Sub>
+        <Sub>Nuestros compromisos</Sub>
         <div className="grid md:grid-cols-3 gap-4">{c12.evidencias.map((e) => <div key={e.t} className="flex gap-3 items-center pl-3" style={{ borderLeft: `5px solid ${RED}` }}><span style={{ ...H, color: RED, fontSize: 48 }}>{e.v}</span><div><div className="font-bold text-sm">{e.t}</div><div className="text-[12.5px]">{e.d}</div></div></div>)}</div>
       </Seccion>
 
@@ -574,14 +574,30 @@ export default function UCProyectoDeportivo2027() {
           <div className="md:col-span-2"><Sub>Después de cada partido, 3 preguntas</Sub>{AR.preguntas.map((q, i) => <div key={q.q} className="flex gap-3 mb-3"><span style={{ ...H, color: B2, fontSize: 32, lineHeight: .9 }}>{i + 1}</span><div><div className="font-bold text-sm">{q.q}</div><div className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>{q.d}</div></div></div>)}</div>
           <div className="md:col-span-3"><Sub>Del dato a la decisión</Sub><Tabla head={["Lo que muestran los datos", "Lo que hacemos"]} rows={AR.decisiones.map((d) => [d.e, <b style={{ color: B1 }}>{d.d}</b>])} /></div>
         </div>
-        <div className="grid md:grid-cols-5 gap-8 mt-2">
-          <div className="md:col-span-2">
+        <div className="grid md:grid-cols-2 gap-8 mt-2">
+          <div>
             <Sub>Objetivos semanales por jugador</Sub>
             <div className="rounded-xl bg-white p-4">{AR.objetivos.map((k) => <div key={k.k} className="flex justify-between gap-3 py-2 border-b" style={{ borderColor: "#E1E9F2" }}><div><div className="text-sm font-semibold">{k.k}</div><div className="text-[11px]" style={{ color: "#64748B" }}>{k.s}</div></div><b className="text-right text-sm" style={{ color: B1 }}>{k.o}</b></div>)}</div>
-            <div className="rounded-xl bg-white p-4 mt-3" style={{ borderLeft: `6px solid ${RED}` }}><div style={{ ...H, color: RED, fontSize: 18 }}>Prevención de lesiones</div><Lista className="mt-2" items={AR.prevencion} /></div>
           </div>
-          <div className="md:col-span-3"><Sub>Indicadores de rendimiento</Sub><Tabla head={["Área", "Indicador", "Partimos de", "Objetivo"]} rows={c13.indicadores.filter((i) => i.k !== "ACWR").map((i) => [<Pill tono={i.area === "Juego" ? undefined : "l"}>{i.area}</Pill>, <b>{i.k}</b>, i.base, i.obj])} /></div>
+          <div>
+            <Sub>Prevención de lesiones</Sub>
+            <div className="rounded-xl bg-white p-4" style={{ borderLeft: `6px solid ${RED}` }}><Lista items={AR.prevencion} /></div>
+          </div>
         </div>
+        <Sub>Indicadores de rendimiento</Sub>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{c13.indicadores.map((i) => (
+          <div key={i.k} className="rounded-xl bg-white p-4 flex flex-col" style={{ borderTop: `4px solid ${i.area === "Juego" ? B1 : i.area === "Físico" ? RED : i.area === "Salud" ? "#16A34A" : B2}` }}>
+            <div className="flex items-center justify-between gap-2"><Pill tono={i.area === "Juego" ? undefined : "l"}>{i.area}</Pill></div>
+            <div className="font-bold text-[15px] mt-2 leading-snug">{i.k}</div>
+            <div className="text-[12px] mt-1" style={{ color: "#64748B" }}>{i.m}</div>
+            <div className="grid grid-cols-2 gap-2 mt-3 pt-2 border-t" style={{ borderColor: "#E1E9F2" }}>
+              <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>PARTIMOS DE</div><div className="text-[13px] font-semibold leading-snug">{i.base}</div></div>
+              <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>OBJETIVO 2027</div><div className="text-[13px] font-bold leading-snug" style={{ color: B1 }}>{i.obj}</div></div>
+            </div>
+            <div className="text-[12px] mt-2 leading-snug"><b>Qué decidimos:</b> {i.dec}</div>
+          </div>
+        ))}</div>
+        {c13.indicadores_nota && <p className="text-xs mt-3" style={{ color: "rgba(20,33,61,.65)" }}>{c13.indicadores_nota}</p>}
       </Seccion>
 
       {/* 14 */}

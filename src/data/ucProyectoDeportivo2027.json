@@ -2737,7 +2737,7 @@
    },
    {
     "t": "Dobles turnos",
-    "d": "6 en las dos primeras semanas (lunes, martes y jueves): fuerza o resistencia a la mañana, modelo de juego a la tarde."
+    "d": "6 en las dos primeras semanas (lunes, martes y jueves). Los dos turnos son del modelo de juego: cada tarea tiene su objetivo táctico y su carga. A la mañana, el turno de más carga (duelos, reducidos y contraste que termina en una acción de juego); a la tarde, el modelo en espacios grandes. El gimnasio y la carrera completan lo que la tarea no dio: no son un turno aparte."
    },
    {
     "t": "Concentración",
@@ -3044,19 +3044,19 @@
   "concl": "Una identidad se sostiene con personas que la creen: un grupo que sabe qué se le pide, por qué y cómo lo vamos a ayudar.",
   "evidencias": [
    {
-    "v": "13",
-    "t": "videos de cumplimiento de consignas en Águilas",
-    "d": "Cada partido se devuelve al plantel con clips de lo que salió y lo que no."
+    "v": "48 h",
+    "t": "Devolución individual después de cada partido",
+    "d": "Clips y charla con cada jugador, registrado en OpenBase."
    },
    {
-    "v": "312",
-    "t": "videos compartidos con el plantel en OpenBase",
-    "d": "Cada jugador los ve en su teléfono y sabemos quién los vio."
+    "v": "100 %",
+    "t": "de los videos, vistos",
+    "d": "La plataforma marca quién vio cada video; con el que no lo vio, se habla."
    },
    {
-    "v": "33",
-    "t": "jugadores con acceso a la app",
-    "d": "Su plan del día, su carga, sus videos y los comunicados del cuerpo técnico."
+    "v": "Diario",
+    "t": "El jugador sabe qué se le pide y por qué",
+    "d": "Plan, carga y objetivos del día en su teléfono."
    }
   ]
  },
@@ -3125,58 +3125,122 @@
    {
     "area": "Juego",
     "k": "Recuperaciones en campo rival",
-    "base": "15% (últ. 10)",
-    "dir": "↑",
-    "obj": "Recuperar más arriba"
+    "m": "% del total de recuperaciones, por partido (Wyscout).",
+    "base": "15 %",
+    "obj": "25 %",
+    "dec": "Si no sube, se revisan los gatillos y la altura de la presión."
    },
    {
     "area": "Juego",
-    "k": "Conversión de xG",
-    "base": "13 G / 19,2 xG",
-    "dir": "↑",
-    "obj": "Acercar goles a xG"
+    "k": "Intensidad de la presión (PPDA)",
+    "m": "Pases que el rival completa por cada acción defensiva nuestra en su campo.",
+    "base": "10,9 con 4-1-4-1",
+    "obj": "≤ 9",
+    "dec": "Mide si la presión alta es sostenida."
    },
    {
     "area": "Juego",
-    "k": "Posesión",
-    "base": "42–57% según sistema",
-    "dir": "↑",
-    "obj": "Protagonismo estable"
+    "k": "Pérdidas en campo propio",
+    "m": "% del total de pérdidas (Wyscout).",
+    "base": "26,2 %",
+    "obj": "< 20 %",
+    "dec": "Calidad del inicio de juego."
    },
    {
     "area": "Juego",
-    "k": "PPDA",
-    "base": "8,7–14,9 según sistema",
-    "dir": "↓",
-    "obj": "Presión más intensa y estable"
+    "k": "xG generado por partido",
+    "m": "Goles esperados a favor, promedio por partido.",
+    "base": "1,92",
+    "obj": "≥ 2,0 sostenido",
+    "dec": "Volumen de ocasiones que produce el modelo."
+   },
+   {
+    "area": "Juego",
+    "k": "Goles por cada 1 de xG",
+    "m": "Goles convertidos dividido xG generado.",
+    "base": "0,68 (13 / 19,2)",
+    "obj": "≥ 0,9",
+    "dec": "Calidad de la definición."
+   },
+   {
+    "area": "Juego",
+    "k": "Tiros desde fuera del área",
+    "m": "% del total de tiros.",
+    "base": "45 % (67 de 149, 2 goles)",
+    "obj": "< 35 %",
+    "dec": "Mejores decisiones en el último tercio."
+   },
+   {
+    "area": "Juego",
+    "k": "Gol repartido",
+    "m": "% de goles de jugadores que no son Zampedri ni Giani.",
+    "base": "36 %",
+    "obj": "≥ 50 %",
+    "dec": "Que el gol no dependa de dos jugadores."
    },
    {
     "area": "Físico",
-    "k": "Distancia a alta intensidad y sprints",
-    "base": "Perfil individual (pretemporada)",
-    "dir": "=",
-    "obj": "Dentro del rango del jugador"
+    "k": "Carrera a alta velocidad semanal",
+    "m": "Metros a más de 19,8 km/h (GPS) en la semana, contra los de su propio partido.",
+    "base": "Perfil individual en pretemporada",
+    "obj": "0,8 a 1,5 veces su partido (hasta 2 en pretemporada)",
+    "dec": "Se completa o se recorta jugador por jugador."
    },
    {
     "area": "Físico",
-    "k": "ACWR",
+    "k": "Exposición a sprint",
+    "m": "% del plantel que supera el 90 % de su velocidad máxima en la semana, con al menos un sprint de 30 m.",
+    "base": "Se mide desde la semana 1",
+    "obj": "100 %",
+    "dec": "Al que no llega se lo completa antes del MD-2."
+   },
+   {
+    "area": "Físico",
+    "k": "Semáforo post-partido",
+    "m": "Cada jugador contra sus 5 partidos anteriores; alerta con un desvío de ±1,5.",
     "base": "—",
-    "dir": "=",
-    "obj": "0,8–1,3 (zona de referencia)"
+    "obj": "Toda alerta roja resuelta en 24 h",
+    "dec": "Primero se habla con el jugador; después se ajusta su carga."
+   },
+   {
+    "area": "Físico",
+    "k": "Resistencia intermitente",
+    "m": "Test 30-15 al inicio y al cierre de la pretemporada.",
+    "base": "Evaluación del 3 de enero",
+    "obj": "Mejora individual",
+    "dec": "Calibra todos los trabajos intermitentes."
    },
    {
     "area": "Salud",
-    "k": "Disponibilidad del plantel",
-    "base": "8 operados en 2026 (Redgol)",
-    "dir": "↑",
-    "obj": "Más jugadores disponibles"
+    "k": "Disponibilidad",
+    "m": "% del plantel apto para cada partido.",
+    "base": "Línea de base en la pretemporada",
+    "obj": "≥ 90 %",
+    "dec": "Indicador central del área de rendimiento."
+   },
+   {
+    "area": "Salud",
+    "k": "Lesiones musculares sin contacto",
+    "m": "Cada 1.000 horas de exposición (entrenamiento y partido).",
+    "base": "Registro desde el día 1",
+    "obj": "Menos que en 2026",
+    "dec": "Revisión de carga y del trabajo preventivo."
+   },
+   {
+    "area": "Salud",
+    "k": "Vuelta a la cancha",
+    "m": "Alta con GPS y diferencia entre piernas de 10 % o menos.",
+    "base": "—",
+    "obj": "0 recaídas",
+    "dec": "Nadie vuelve sin cumplir el criterio."
    },
    {
     "area": "Cantera",
-    "k": "Minutos juveniles (corte 2007)",
-    "base": "103' en 2026 (nac. 2007+)",
-    "dir": "↑",
-    "obj": "Superar el escenario de 1.890' con margen"
+    "k": "Minutos de juveniles nacidos desde 2007",
+    "m": "Minutos oficiales en Primera.",
+    "base": "103′ en 2026",
+    "obj": "1.900′ y dos juveniles con más de 900′",
+    "dec": "Plan de minutos por juvenil."
    }
   ],
   "concl": "Los datos cuidan que cada jugador pueda sostener nuestra forma de jugar, intensa y protagonista, partido tras partido.",
@@ -3548,7 +3612,8 @@
      "s": "no negociable · una de las dos, nórdico"
     }
    ]
-  }
+  },
+  "indicadores_nota": "Informe mensual a la dirigencia. Cada indicador tiene un responsable dentro del cuerpo técnico. Datos de juego: Wyscout, últimos 10 partidos oficiales de 2026."
  },
  "c14": {
   "titulo": "Plan de intervención y objetivos",
