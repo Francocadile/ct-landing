@@ -1667,7 +1667,7 @@
     },
     {
      "c": "Supercopa",
-     "d": "Semifinal vs Colo-Colo el 19 de enero"
+     "d": "Semifinal: rival, fecha y sede a confirmar por la ANFP"
     }
    ],
    "reglas": [
@@ -2244,9 +2244,9 @@
     "d": "Minutos para todo el plantel y progresión hacia el once. Un tercero en veremos el 15."
    },
    {
-    "f": "19 ene",
+    "f": "~19-20 ene",
     "t": "Supercopa · semifinal",
-    "d": "vs Colo-Colo, en Coquimbo."
+    "d": "Rival, fecha y sede a confirmar por la ANFP."
    },
    {
     "f": "24 ene",
@@ -2372,21 +2372,21 @@
     "d": "Dom 17",
     "o": "Velocidad",
     "md": "MD-2",
-    "ses": "Activación específica → Velocidad 1: drills de aceleración y desaceleración 20-30 m específico → Táctico orientado al rival vs Colo-Colo (11 vs 11) → Partido de ABP",
+    "ses": "Activación específica → Velocidad 1: drills de aceleración y desaceleración 20-30 m específico → Táctico orientado al rival (11 vs 11) → Partido de ABP",
     "conc": true
    },
    {
     "d": "Lun 18",
     "o": "Activación",
     "md": "MD-1",
-    "ses": "Activación neuromuscular → Ritmo fútbol → Rondo 5 vs 2 → Sesión pre-partido vs Colo-Colo → Reinicios e inicios de arco",
-    "nota": "Viaje a Coquimbo"
+    "ses": "Activación neuromuscular → Ritmo fútbol → Rondo 5 vs 2 → Sesión pre-partido → Reinicios e inicios de arco",
+    "nota": "Viaje a la sede"
    },
    {
     "d": "Mar 19",
     "o": "Oficial",
     "md": "MD",
-    "ses": "Supercopa · semifinal vs Colo-Colo"
+    "ses": "Supercopa · semifinal (rival, fecha y sede a confirmar)"
    },
    {
     "d": "Mié 20",
@@ -2465,7 +2465,7 @@
     "ses": "Liga 2027 · fecha 1 (tentativa)"
    }
   ],
-  "nota_dias": "Cada día se lee en el orden en que se hace: la carga física está dentro de cada tarea. Las tareas técnico-tácticas salen de nuestras sesiones en Águilas Doradas; los contenidos físicos, de nuestra planificación de cargas en OpenBase.",
+  "nota_dias": "Cada día se lee en el orden en que se hace: la carga física está dentro de cada tarea. Las tareas técnico-tácticas salen de nuestras sesiones en Águilas Doradas; los contenidos físicos, de nuestra planificación de cargas en OpenBase. Planificación sobre la fecha más probable de la semifinal: el microciclo final se ajusta cuando la ANFP confirme el calendario.",
   "claves": [
    {
     "t": "Vacaciones",
@@ -2477,7 +2477,7 @@
    },
    {
     "t": "Concentración",
-    "d": "Toda la segunda semana, del lunes 11 al domingo 17, en San Carlos de Apoquindo: descanso, comidas y recuperación bajo control. El lunes 18 viajamos a Coquimbo para la semifinal."
+    "d": "Toda la segunda semana, del lunes 11 al domingo 17, en San Carlos de Apoquindo: descanso, comidas y recuperación bajo control. El lunes 18 viajamos a la sede de la semifinal."
    },
    {
     "t": "Sin día libre hasta la Supercopa",
