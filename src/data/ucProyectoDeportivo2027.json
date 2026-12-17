@@ -3639,11 +3639,11 @@
   "recursos": {
    "t": "Lo que necesita el proyecto",
    "items": [
-    "GPS para todo el plantel en entrenamientos y partidos",
-    "Nutricionista y control de composición corporal",
-    "Gimnasio y residencia de San Carlos de Apoquindo para la concentración",
-    "Acceso coordinado a las formativas y a sus cargas",
-    "OpenBase para el cuerpo técnico, el cuerpo médico y los jugadores"
+    "Materiales de entrenamiento pedidos por el cuerpo técnico, disponibles desde el primer día",
+    "Campos de juego marcados según las tareas de cada sesión",
+    "Staff institucional de todas las áreas a disposición del cuerpo técnico",
+    "Acceso al predio y un canal para sugerir mejoras",
+    "Supervisión de las formativas y el equipo de reserva a disposición para las tareas"
    ]
   }
  },
