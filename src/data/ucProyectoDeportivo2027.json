@@ -3301,7 +3301,244 @@
     }
    ]
   },
-  "indicadores_nota": "Informe mensual a la dirigencia. Cada indicador tiene un responsable dentro del cuerpo técnico. Datos de juego: Wyscout, últimos 10 partidos oficiales de 2026."
+  "indicadores_nota": "Datos de juego: Wyscout, últimos 10 partidos oficiales de 2026. Los datos de carga y salud se toman desde la pretemporada en OpenBase.",
+  "tablero": {
+   "supervisa": "Flavio Robatto supervisa el tablero completo y lo presenta a la dirigencia en el informe mensual.",
+   "franjas": [
+    {
+     "t": "Juego",
+     "fuente": "Wyscout · cada partido",
+     "color": "#1E4E8C",
+     "items": [
+      {
+       "k": "Recuperaciones en campo rival",
+       "calc": "Recuperaciones en campo rival ÷ recuperaciones totales",
+       "freq": "Cada partido",
+       "resp": "Diego Fernández",
+       "base": "15 %",
+       "obj": "25 %",
+       "acc": "Si no sube en el informe mensual, se revisan los gatillos y la altura del bloque de presión.",
+       "b": 15,
+       "o": 25,
+       "dir": "up"
+      },
+      {
+       "k": "Intensidad de la presión (PPDA)",
+       "calc": "Pases del rival en su campo ÷ acciones defensivas nuestras en esa zona. Cuanto más bajo, más presión.",
+       "freq": "Cada partido",
+       "resp": "Diego Fernández",
+       "base": "10,9 con 4-1-4-1",
+       "obj": "≤ 9",
+       "acc": "Si no baja, se ajustan distancias y relevos de la primera línea de presión.",
+       "b": 10.9,
+       "o": 9,
+       "dir": "down"
+      },
+      {
+       "k": "Pérdidas en campo propio",
+       "calc": "Pérdidas en campo propio ÷ pérdidas totales",
+       "freq": "Cada partido",
+       "resp": "Sandro Domínguez",
+       "base": "26,2 %",
+       "obj": "< 20 %",
+       "acc": "Si no baja, se revisan estructura y apoyos del inicio de juego.",
+       "b": 26.2,
+       "o": 20,
+       "dir": "down"
+      },
+      {
+       "k": "Goles esperados por partido (xG)",
+       "calc": "Suma del valor de gol de cada remate nuestro, promedio por partido",
+       "freq": "Cada partido",
+       "resp": "Gabriel González",
+       "base": "1,92",
+       "obj": "≥ 2,0 sostenido",
+       "acc": "Si cae, se revisan la llegada al área y la ocupación de carriles.",
+       "b": 1.92,
+       "o": 2.0,
+       "dir": "up"
+      },
+      {
+       "k": "Goles por cada 1 de xG",
+       "calc": "Goles convertidos ÷ xG generado",
+       "freq": "Mensual",
+       "resp": "Gabriel González",
+       "base": "0,68 (13 / 19,2)",
+       "obj": "≥ 0,9",
+       "acc": "Trabajo específico de definición por puesto.",
+       "b": 0.68,
+       "o": 0.9,
+       "dir": "up"
+      },
+      {
+       "k": "Tiros desde fuera del área",
+       "calc": "Tiros de afuera ÷ tiros totales",
+       "freq": "Cada partido",
+       "resp": "Sandro Domínguez",
+       "base": "45 % (67 de 149, 2 goles)",
+       "obj": "< 35 %",
+       "acc": "Consignas de último tercio: atacar el área antes de rematar de afuera.",
+       "b": 45,
+       "o": 35,
+       "dir": "down"
+      },
+      {
+       "k": "Gol repartido",
+       "calc": "Goles de jugadores que no son Zampedri ni Giani ÷ goles totales",
+       "freq": "Mensual",
+       "resp": "Sandro Domínguez",
+       "base": "36 %",
+       "obj": "≥ 50 %",
+       "acc": "Llegada de interiores y extremos al área en las tareas de finalización.",
+       "b": 36,
+       "o": 50,
+       "dir": "up"
+      }
+     ]
+    },
+    {
+     "t": "Carga",
+     "fuente": "GPS, app del jugador y encoder · OpenBase",
+     "color": "#C8102E",
+     "items": [
+      {
+       "k": "Carrera a alta velocidad",
+       "calc": "Metros a más de 19,8 km/h en la semana ÷ metros de su propio partido",
+       "freq": "Cada sesión · total semanal",
+       "resp": "Franco Cadile",
+       "base": "Perfil individual en pretemporada",
+       "obj": "0,8 a 1,5 veces su partido (hasta 2 en pretemporada)",
+       "acc": "Si falta, compensación con tempo en línea recta; si sobra, se recorta el volumen del día siguiente."
+      },
+      {
+       "k": "Exposición a sprint",
+       "calc": "Acciones por encima del 90 % de su velocidad máxima, con al menos una de 30 m",
+       "freq": "Semanal",
+       "resp": "Franco Cadile",
+       "base": "",
+       "obj": "100 % del plantel, cada semana",
+       "acc": "Al que no llega se lo completa antes del MD-2."
+      },
+      {
+       "k": "Aceleraciones y desaceleraciones",
+       "calc": "Acciones por encima de ±3 m/s²",
+       "freq": "Cada sesión",
+       "resp": "Franco Cadile",
+       "base": "",
+       "obj": "Dentro de su rango de partido",
+       "acc": "Se regulan con el espacio y el número de jugadores en los reducidos."
+      },
+      {
+       "k": "Carga interna",
+       "calc": "Esfuerzo percibido (0-10) × minutos de sesión, más el cuestionario diario: sueño, dolor, fatiga y ánimo",
+       "freq": "Cada sesión · cada día",
+       "resp": "Franco Cadile",
+       "base": "",
+       "obj": "Sin saltos bruscos de una semana a otra",
+       "acc": "Si la carga interna sube y la externa no, primero se habla con el jugador."
+      },
+      {
+       "k": "Semáforo post-partido",
+       "calc": "Cada jugador contra sus 5 partidos anteriores (de 60′ o más), por puesto; alerta con un desvío de ±1,5",
+       "freq": "Después de cada partido",
+       "resp": "Franco Cadile",
+       "base": "",
+       "obj": "Toda alerta roja resuelta en 24 h",
+       "acc": "Primero se habla con el jugador; después se ajusta su carga."
+      },
+      {
+       "k": "Salto vertical (CMJ)",
+       "calc": "Altura de salto contra su línea de base",
+       "freq": "Semanal",
+       "resp": "Franco Cadile",
+       "base": "",
+       "obj": "Estable contra su línea de base",
+       "acc": "Si cae, ese día se baja el volumen de alta intensidad."
+      },
+      {
+       "k": "Fuerza con encoder",
+       "calc": "Velocidad media de la barra; la serie se corta al perder entre 10 y 15 % de velocidad",
+       "freq": "Cada día de fuerza",
+       "resp": "Franco Cadile",
+       "base": "",
+       "obj": "Más velocidad con la misma carga",
+       "acc": "Si la velocidad no aparece, se baja la carga: nunca se fuerza la serie."
+      },
+      {
+       "k": "Resistencia intermitente (30-15)",
+       "calc": "Velocidad final del test, que calibra cada trabajo intermitente",
+       "freq": "Inicio y cierre de la pretemporada",
+       "resp": "Franco Cadile",
+       "base": "Evaluación del 4 de enero",
+       "obj": "Mejora individual",
+       "acc": "Recalcula la velocidad de cada jugador para los intermitentes."
+      },
+      {
+       "k": "Preventivo de isquiotibiales",
+       "calc": "Sesiones por semana, una de ellas con nórdico",
+       "freq": "Semanal",
+       "resp": "Franco Cadile",
+       "base": "",
+       "obj": "2 por semana, sin excepción",
+       "acc": "No negociable: se hace aunque la semana venga cargada."
+      }
+     ]
+    },
+    {
+     "t": "Salud",
+     "fuente": "Cuerpo médico y área de rendimiento · OpenBase",
+     "color": "#15803D",
+     "items": [
+      {
+       "k": "Disponibilidad",
+       "calc": "Jugadores aptos ÷ plantel, en cada partido",
+       "freq": "Cada partido",
+       "resp": "Franco Cadile y cuerpo médico del club",
+       "base": "Línea de base en la pretemporada",
+       "obj": "≥ 90 %",
+       "acc": "Si baja, revisión conjunta de carga y lesiones."
+      },
+      {
+       "k": "Lesiones musculares sin contacto",
+       "calc": "Lesiones ÷ horas de exposición × 1.000",
+       "freq": "Mensual",
+       "resp": "Cuerpo médico del club",
+       "base": "Registro desde el día 1",
+       "obj": "Menos que en 2026",
+       "acc": "Cada lesión se revisa contra la carga de las 4 semanas previas."
+      },
+      {
+       "k": "Vuelta a la cancha",
+       "calc": "Dolor de 0 a 2 sobre 10 sin aumento a las 24 h, diferencia entre piernas de 10 % o menos y alta con GPS",
+       "freq": "Cada caso",
+       "resp": "Cuerpo médico del club y Franco Cadile",
+       "base": "",
+       "obj": "0 recaídas",
+       "acc": "Nadie vuelve sin cumplir los tres criterios."
+      }
+     ]
+    },
+    {
+     "t": "Cantera",
+     "fuente": "Minutos oficiales en Primera",
+     "color": "#B98900",
+     "items": [
+      {
+       "k": "Minutos de juveniles nacidos desde 2007",
+       "calc": "Minutos oficiales en Primera de jugadores nacidos desde 2007",
+       "freq": "Mensual",
+       "resp": "Flavio Robatto",
+       "base": "103′ en 2026",
+       "obj": "1.900′ y dos juveniles con más de 900′",
+       "acc": "Plan de minutos por juvenil, revisado cada mes.",
+       "b": 103,
+       "o": 1900,
+       "dir": "up"
+      }
+     ]
+    }
+   ]
+  }
  },
  "c14": {
   "titulo": "Plan de intervención y objetivos",

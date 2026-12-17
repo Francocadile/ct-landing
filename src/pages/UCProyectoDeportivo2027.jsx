@@ -285,6 +285,53 @@ function DiaPre({ d }) {
   );
 }
 
+function Barra({ x, color }) {
+  if (x.b == null) return null;
+  const max = Math.max(x.b, x.o) * 1.25;
+  const pb = (x.b / max) * 100, po = (x.o / max) * 100;
+  return (
+    <div className="mt-2">
+      <div className="relative h-2.5 rounded-full" style={{ background: "#E8EEF5" }}>
+        <div className="absolute left-0 top-0 h-2.5 rounded-full" style={{ width: `${pb}%`, background: "#94A3B8" }} />
+        <div className="absolute -top-1 h-4.5 w-1 rounded" style={{ left: `calc(${po}% - 2px)`, height: 18, background: color }} />
+      </div>
+      <div className="flex justify-between text-[10px] font-bold mt-1" style={{ color: "#64748B" }}><span>Hoy: {x.base}</span><span style={{ color }}>{x.dir === "down" ? "↓" : "↑"} Objetivo: {x.obj}</span></div>
+    </div>
+  );
+}
+function Tablero({ t }) {
+  return (
+    <div>
+      <div className="rounded-xl px-4 py-3 text-white text-sm font-semibold" style={{ background: NAVY }}>{t.supervisa}</div>
+      {t.franjas.map((f) => (
+        <div key={f.t} className="mt-6">
+          <div className="flex items-baseline justify-between gap-3 border-b-2 pb-1" style={{ borderColor: f.color }}>
+            <span style={{ ...H, color: f.color, fontSize: 24 }}>{f.t}</span>
+            <span className="text-[11px] font-bold uppercase tracking-wide" style={{ color: "#64748B" }}>{f.fuente}</span>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">{f.items.map((x) => (
+            <div key={x.k} className="rounded-xl bg-white p-4 flex flex-col" style={{ borderLeft: `5px solid ${f.color}` }}>
+              <div className="font-bold text-[15px] leading-snug">{x.k}</div>
+              <div className="text-[12px] mt-1 leading-snug" style={{ color: "#475569" }}><b>Cálculo:</b> {x.calc}</div>
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style={{ background: "#F1F5F9", color: "#334155" }}>{x.freq}</span>
+                <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full text-white" style={{ background: f.color }}>{x.resp}</span>
+              </div>
+              {x.b != null ? <Barra x={x} color={f.color} /> : (
+                <div className="grid grid-cols-2 gap-2 mt-2.5 pt-2 border-t" style={{ borderColor: "#E1E9F2" }}>
+                  <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>PARTIMOS DE</div><div className="text-[12.5px] font-semibold leading-snug">{x.base || "—"}</div></div>
+                  <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>OBJETIVO</div><div className="text-[12.5px] font-bold leading-snug" style={{ color: f.color }}>{x.obj}</div></div>
+                </div>
+              )}
+              <div className="text-[12px] mt-2.5 leading-snug rounded-lg px-2.5 py-2" style={{ background: "#F8FAFC" }}><b>Si no se cumple:</b> {x.acc}</div>
+            </div>
+          ))}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function UCProyectoDeportivo2027() {
   useFonts();
   useReveal();
@@ -565,36 +612,12 @@ export default function UCProyectoDeportivo2027() {
         <AreaRendimiento a={AR} />
         <div className="grid md:grid-cols-3 gap-4 mt-8"><Shot f="ob-lab.jpg" t="laboratorio de rendimiento" /><Shot f="ob-videos.jpg" t="videos con registro de quién los vio" /><Shot f="ob-rivales.jpg" t="rivales para el trabajo jugador por jugador" /></div>
         <div className="mt-12"><RendimientoVivo /></div>
-        <Sub>El semáforo de cada jugador</Sub>
-        <div className="grid md:grid-cols-3 gap-3">{AR.semaforo.map((x) => <div key={x.t} className="rounded-xl p-5 text-white" style={{ background: x.c }}><div style={{ ...H, fontSize: 22 }}>{x.t}</div><div className="font-semibold">{x.r}</div><p className="text-sm mt-1 text-white/90">{x.a}</p></div>)}</div>
-        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{AR.semaforo_nota}</p>
         <div className="grid md:grid-cols-5 gap-8 mt-2">
           <div className="md:col-span-2"><Sub>Después de cada partido, 3 preguntas</Sub>{AR.preguntas.map((q, i) => <div key={q.q} className="flex gap-3 mb-3"><span style={{ ...H, color: B2, fontSize: 32, lineHeight: .9 }}>{i + 1}</span><div><div className="font-bold text-sm">{q.q}</div><div className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>{q.d}</div></div></div>)}</div>
           <div className="md:col-span-3"><Sub>Del dato a la decisión</Sub><Tabla head={["Lo que muestran los datos", "Lo que hacemos"]} rows={AR.decisiones.map((d) => [d.e, <b style={{ color: B1 }}>{d.d}</b>])} /></div>
         </div>
-        <div className="grid md:grid-cols-2 gap-8 mt-2">
-          <div>
-            <Sub>Objetivos semanales por jugador</Sub>
-            <div className="rounded-xl bg-white p-4">{AR.objetivos.map((k) => <div key={k.k} className="flex justify-between gap-3 py-2 border-b" style={{ borderColor: "#E1E9F2" }}><div><div className="text-sm font-semibold">{k.k}</div><div className="text-[11px]" style={{ color: "#64748B" }}>{k.s}</div></div><b className="text-right text-sm" style={{ color: B1 }}>{k.o}</b></div>)}</div>
-          </div>
-          <div>
-            <Sub>Prevención de lesiones</Sub>
-            <div className="rounded-xl bg-white p-4" style={{ borderLeft: `6px solid ${RED}` }}><Lista items={AR.prevencion} /></div>
-          </div>
-        </div>
-        <Sub>Indicadores de rendimiento</Sub>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{c13.indicadores.map((i) => (
-          <div key={i.k} className="rounded-xl bg-white p-4 flex flex-col" style={{ borderTop: `4px solid ${i.area === "Juego" ? B1 : i.area === "Físico" ? RED : i.area === "Salud" ? "#16A34A" : B2}` }}>
-            <div className="flex items-center justify-between gap-2"><Pill tono={i.area === "Juego" ? undefined : "l"}>{i.area}</Pill></div>
-            <div className="font-bold text-[15px] mt-2 leading-snug">{i.k}</div>
-            <div className="text-[12px] mt-1" style={{ color: "#64748B" }}>{i.m}</div>
-            <div className="grid grid-cols-2 gap-2 mt-3 pt-2 border-t" style={{ borderColor: "#E1E9F2" }}>
-              <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>PARTIMOS DE</div><div className="text-[13px] font-semibold leading-snug">{i.base}</div></div>
-              <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>OBJETIVO 2027</div><div className="text-[13px] font-bold leading-snug" style={{ color: B1 }}>{i.obj}</div></div>
-            </div>
-            <div className="text-[12px] mt-2 leading-snug"><b>Qué decidimos:</b> {i.dec}</div>
-          </div>
-        ))}</div>
+        <Sub>Tablero de indicadores</Sub>
+        <Tablero t={c13.tablero} />
         {c13.indicadores_nota && <p className="text-xs mt-3" style={{ color: "rgba(20,33,61,.65)" }}>{c13.indicadores_nota}</p>}
       </Seccion>
 
