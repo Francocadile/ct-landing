@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/universidad-catolica-proyecto-2027", "destination": "/og/universidad-catolica-proyecto-2027.html" },
+    { "source": "/uc-proyecto-deportivo-2027", "destination": "/og/uc-proyecto-deportivo-2027.html" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }

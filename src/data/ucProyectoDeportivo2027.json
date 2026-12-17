@@ -1,0 +1,2463 @@
+{
+ "meta": {
+  "titulo": "Proyecto Deportivo 2027",
+  "club": "Club Deportivo Universidad Católica",
+  "lema": "Una identidad cruzada reconocible: protagonismo, juego de posición y cantera.",
+  "bajada": "Propuesta del Cuerpo Técnico Flavio Robatto para el primer equipo de la UC.",
+  "fecha": "Diciembre 2026",
+  "web": "flaviorobatto.com/uc-proyecto-deportivo-2027"
+ },
+ "nosotros": {
+  "titulo": "Quiénes somos y qué traemos",
+  "intro": "Somos un cuerpo técnico que trabaja junto desde hace años, con un modelo de juego definido, una metodología de entrenamiento propia y una plataforma de rendimiento desarrollada por nosotros. Venimos a poner todo eso al servicio de la UC.",
+  "kpis": [
+   {
+    "v": "257",
+    "l": "partidos dirigidos",
+    "s": "Flavio Robatto"
+   },
+   {
+    "v": "67%",
+    "l": "efectividad",
+    "s": "carrera como DT principal"
+   },
+   {
+    "v": "5",
+    "l": "países",
+    "s": "Bolivia, Colombia, Ecuador, Argentina, Venezuela"
+   },
+   {
+    "v": "P99",
+    "l": "mérito deportivo",
+    "s": "frente a 368 entrenadores comparables (SportData)"
+   }
+  ],
+  "staff": [
+   {
+    "n": "Flavio Robatto",
+    "r": "Director Técnico"
+   },
+   {
+    "n": "Diego Fernández",
+    "r": "Asistente Técnico"
+   },
+   {
+    "n": "Sandro Domínguez",
+    "r": "Asistente Técnico"
+   },
+   {
+    "n": "Franco Cadile",
+    "r": "Preparador Físico · Área de Rendimiento"
+   },
+   {
+    "n": "Gabriel González",
+    "r": "Analista de Rendimiento"
+   }
+  ],
+  "bolivar": [
+   {
+    "t": "2024",
+    "pj": 49,
+    "g": 31,
+    "e": 10,
+    "p": 8,
+    "gf": 111,
+    "gc": 51,
+    "ef": "70%",
+    "nota": "Campeón Clausura y campeón absoluto · 8vos de Libertadores como líder del Grupo E"
+   },
+   {
+    "t": "2025",
+    "pj": 39,
+    "g": 24,
+    "e": 3,
+    "p": 12,
+    "gf": 95,
+    "gc": 47,
+    "ef": "64%",
+    "nota": "Campeón Torneo de Verano · 2,4 goles por partido"
+   }
+  ],
+  "logros": [
+   "Bolívar 2024: campeón del Clausura y campeón absoluto del fútbol boliviano.",
+   "Libertadores 2024: líderes del Grupo E (Flamengo, Millonarios, Palestino), equipo más goleador (13) y de mayor posesión del grupo.",
+   "Sofascore LATAM 2024: Bolívar, equipo de mayor valoración futbolística del año.",
+   "Nacional Potosí 2022: primera clasificación a Libertadores de su historia.",
+   "Cúcuta 2017: mejor equipo de la tabla general y el más goleador de la Primera B."
+  ],
+  "sportdata": [
+   {
+    "l": "PPDA (pases que deja dar el rival por acción defensiva)",
+    "nos": "25,7",
+    "med": "30,2",
+    "lect": "Presiona más que la mediana"
+   },
+   {
+    "l": "Field tilt (dominio territorial en último tercio)",
+    "nos": "59,9%",
+    "med": "51,3%",
+    "lect": "Domina más el campo"
+   },
+   {
+    "l": "Altura media de la línea defensiva",
+    "nos": "40,3% del campo",
+    "med": "—",
+    "lect": "Percentil 83"
+   }
+  ],
+  "sportdata_fuente": "SportData (sobre datos de SofaScore), hilo del 16/12/2026: 202 entrenadores, mínimo 8 partidos, 16/01–13/12/2026; modelo de mérito sobre 368 entrenadores de su categoría.",
+  "concl": "No llegamos con una idea en papel: Águilas Doradas 2026-II, con una nómina modesta, fue 5º de Sudamérica en intensidad sin balón y 2º de Colombia en posesión, xG y PPDA.",
+  "aguilas": {
+   "t": "Águilas Doradas 2026-II · nuestro último proceso",
+   "video": "MwzDwSzAa3E",
+   "cies": {
+    "t": "5º de Sudamérica en intensidad sin balón",
+    "s": "% de la distancia sin balón recorrida a más de 20 km/h · CIES Football Observatory · mejor equipo de Colombia",
+    "rank": [
+     {
+      "c": "Universidad de Chile",
+      "v": 12.09
+     },
+     {
+      "c": "River Plate",
+      "v": 11.45
+     },
+     {
+      "c": "Colo-Colo",
+      "v": 11.37
+     },
+     {
+      "c": "Cruzeiro",
+      "v": 11.2
+     },
+     {
+      "c": "Águilas Doradas",
+      "v": 11.12,
+      "nos": true
+     }
+    ]
+   },
+   "liga": [
+    {
+     "l": "Posesión",
+     "r": "2º",
+     "v": "58%"
+    },
+    {
+     "l": "xG a favor",
+     "r": "2º",
+     "v": "1,86"
+    },
+    {
+     "l": "PPDA",
+     "r": "2º",
+     "v": "9,95"
+    },
+    {
+     "l": "Entradas al área",
+     "r": "2º",
+     "v": "39,9"
+    },
+    {
+     "l": "Toques en el área",
+     "r": "3º",
+     "v": "20,4"
+    },
+    {
+     "l": "Recuperaciones altas",
+     "r": "4º",
+     "v": "13,1"
+    }
+   ],
+   "liga_fuente": "Ranking en la Liga BetPlay 2026-II (20 equipos, fecha 19).",
+   "nota": "Con una nómina modesta, un estilo definido: protagonista con la pelota e intenso sin ella."
+  }
+ },
+ "c1": {
+  "titulo": "Diagnóstico deportivo de la UC",
+  "sub": "Solo datos objetivos de la temporada 2026 y del mercado a la fecha.",
+  "kpis": [
+   {
+    "v": "3º",
+    "l": "Liga de Primera 2026",
+    "s": "55 pts · 17G 4E 9P · 61-41"
+   },
+   {
+    "v": "46",
+    "l": "partidos oficiales",
+    "s": "26G 7E 13P · 85-59"
+   },
+   {
+    "v": "30",
+    "l": "goles de Zampedri en Liga",
+    "s": "49% de los goles del equipo · con Giani, 64%"
+   },
+   {
+    "v": "8",
+    "l": "vallas invictas",
+    "s": "Liga 2026 (4 de local, 4 de visita)"
+   }
+  ],
+  "competencias": [
+   {
+    "c": "Liga de Primera",
+    "r": "3º · 55 pts · 61-41 (local 36-18, visita 25-23)"
+   },
+   {
+    "c": "Por ruedas",
+    "r": "Fechas 1-15: 26 pts · fechas 16-30: 29 pts · siempre anotó de local"
+   },
+   {
+    "c": "CONMEBOL Libertadores",
+    "r": "1º de grupo · 8 PJ 4G 2E 2P · octavos ante Estudiantes (0-3 global)"
+   },
+   {
+    "c": "Copa Chile",
+    "r": "8 PJ 5G 1E 2P · eliminado por penales (La Calera)"
+   },
+   {
+    "c": "Supercopa 2026",
+    "r": "Subcampeón (penales ante Coquimbo)"
+   },
+   {
+    "c": "Clasificación 2027",
+    "r": "Copa Sudamericana (Chile 4) · Supercopa 2027"
+   }
+  ],
+  "wyscout": {
+   "fuente": "Informe de equipo (Wyscout), últimos 10 partidos oficiales: 24 sep – 15 dic 2026, Liga de Primera y Copa Chile.",
+   "goles_xg": {
+    "goles": 13,
+    "xg": 19.2
+   },
+   "tiros": {
+    "total": 149,
+    "al_arco": 55,
+    "pct": "36,9%"
+   },
+   "origen": [
+    {
+     "l": "Dentro del área",
+     "tiros": 79,
+     "goles": 8,
+     "xg": 14.39
+    },
+    {
+     "l": "Fuera del área",
+     "tiros": 67,
+     "goles": 2,
+     "xg": null
+    },
+    {
+     "l": "Tras centro",
+     "tiros": 12,
+     "goles": 1,
+     "xg": null
+    }
+   ],
+   "recuperaciones": {
+    "rival": 15.0,
+    "medio": 38.2,
+    "propio": 46.8
+   },
+   "perdidas": {
+    "rival": 38.8,
+    "medio": 35.0,
+    "propio": 26.2
+   },
+   "sistemas": [
+    {
+     "s": "4-1-4-1",
+     "uso": 35,
+     "res": "9-2",
+     "xg": "8,12 – 2,88",
+     "pos": "51%",
+     "ppda": "10,93"
+    },
+    {
+     "s": "4-3-3",
+     "uso": 30,
+     "res": "2-4",
+     "xg": "4,54 – 2,89",
+     "pos": "57%",
+     "ppda": "8,73"
+    },
+    {
+     "s": "4-4-2",
+     "uso": 13,
+     "res": "1-2",
+     "xg": "1,73 – 1,68",
+     "pos": "42%",
+     "ppda": "14,85"
+    }
+   ]
+  },
+  "lecturas": [
+   "En los últimos 10 partidos generó 19,2 de xG y convirtió 13 goles.",
+   "Dependencia goleadora: Zampedri hizo 30 de 61 goles de Liga; con Giani, 39. Los 10 penales fueron suyos y 17 goles llegaron de cabeza.",
+   "El 46,8% de las recuperaciones fue en campo propio y solo el 15% en campo rival (últ. 10).",
+   "Tres estructuras distintas en 10 partidos.",
+   "Las 11 bajas se llevan el 35,4% de los pases completados de Liga; 6 son defensores."
+  ],
+  "concl": "La UC tiene volumen ofensivo, jerarquía y estructura. Lo que proponemos es una identidad estable que convierta ese volumen en dominio y recupere la pelota más cerca del arco rival.",
+  "infra": "Complejo Raimundo Tupper (San Carlos de Apoquindo): 4 canchas, la n.º 1 Alberto Buccicardi para Primera; Fortín Cruzado con 3 sintéticas; gimnasio de alto rendimiento desde nov-2025; Casa Cruzada para unos 30 juveniles. Claro Arena: sintético FieldTurf con sello FIFA Quality Pro hasta ago-2027."
+ },
+ "c2": {
+  "titulo": "Lo que viene a transformar nuestro modelo",
+  "sub": "Cada dato de partida tiene una respuesta concreta en nuestra forma de jugar y de trabajar.",
+  "filas": [
+   {
+    "dato": "13 goles con 19,2 de xG (últ. 10)",
+    "resp": "Llegar con más jugadores y mejor perfilados a la zona de remate: 12 recursos entrenados contra defensas cerradas y ataques con 5 hombres en el último tramo.",
+    "eje": "Finalización"
+   },
+   {
+    "dato": "Zampedri y Giani: 64% de los goles",
+    "resp": "Más jugadores en zona de remate y ocasiones repartidas: interiores que llegan, extremos que finalizan y un repertorio propio de balón parado.",
+    "eje": "Gol repartido"
+   },
+   {
+    "dato": "Solo 15% de recuperaciones en campo rival",
+    "resp": "Presión alta mano a mano u orientada según la salida rival y presión tras pérdida de 5 segundos: el más cercano salta a máxima velocidad.",
+    "eje": "Presión"
+   },
+   {
+    "dato": "Tres sistemas en 10 partidos",
+    "resp": "Una estructura base estable (4-3-3 que ataca en 3-2-2-3 / 2-3-2-3 y defiende en 4-1-4-1) con variantes entrenadas, no improvisadas.",
+    "eje": "Identidad"
+   },
+   {
+    "dato": "38,8% de pérdidas en campo rival",
+    "resp": "Atacamos preparados para defender: laterales cerrados junto al 5 como base para neutralizar contraataques.",
+    "eje": "Equilibrio"
+   },
+   {
+    "dato": "11 bajas: 35,4% de los pases y 6 defensores",
+    "resp": "Reconstruir primero la salida (arquero, central zurdo, mediocentro) y evaluar a todo el plantel en la primera semana.",
+    "eje": "Plantel"
+   },
+   {
+    "dato": "Corte 2007: solo 103' de Liga en 2026",
+    "resp": "Ruta de integración con seguimiento en OpenBase y coordinación con la Sub-20, que además jugará la Libertadores Sub-20.",
+    "eje": "Cantera"
+   },
+   {
+    "dato": "Calendario: Supercopa en enero y Sudamericana en marzo",
+    "resp": "Pretemporada corta planificada por bloques y control de carga diario jugador por jugador.",
+    "eje": "Planificación"
+   }
+  ],
+  "concl": "No venimos a retocar lo que hay: venimos a darle a la UC una forma de jugar propia, reconocible y sostenida en el tiempo."
+ },
+ "c3": {
+  "titulo": "Identidad futbolística propuesta",
+  "idea_madre": "Ser protagonistas de los partidos a través de la posesión del balón, de local y de visitante. Que la UC sea reconocida por su juego atrevido, por su buen trato a la pelota y por una idea de juego nutrida de conceptos.",
+  "cita": "El juego de posición no se trata solamente de mover la pelota. Se trata de mover rivales.",
+  "pilares": [
+   {
+    "t": "Ocupar bien los espacios",
+    "d": "Cada carril con dueño: Giani y Montes abiertos, Zampedri fijando a los centrales, Palavecino y Martínez entre líneas."
+   },
+   {
+    "t": "Juntarnos a través del pase",
+    "d": "La pelota viaja hacia donde ya estamos ubicados. Valencia como eje: siempre de frente, siempre disponible."
+   },
+   {
+    "t": "Generar superioridades",
+    "d": "Desde Bernedo: arquero + dos centrales contra la primera presión, y 4 contra 2 en el centro."
+   },
+   {
+    "t": "Atraer para liberar",
+    "d": "Servín conduce para fijar a un punta; el pase va al que quedó libre a su espalda."
+   },
+   {
+    "t": "Ser anchos para ser profundos",
+    "d": "Abrir la cancha para que los carriles interiores queden libres para la ruptura de los interiores."
+   }
+  ],
+  "frases": [
+   "La posesión es el medio para llegar al arco, no el objetivo.",
+   "Cuando atacamos ya estamos ordenados para defender, y al revés.",
+   "Jugar bien es el camino más corto a ganar.",
+   "Una identidad que los jugadores defiendan también en los partidos difíciles."
+  ],
+  "uc": "La UC tiene historia de buen pie y de cantera. Nuestra propuesta se apoya en esa tradición: un equipo que quiere la pelota, que juega en campo rival y en el que el canterano se reconoce.",
+  "concl": "Una identidad no es un sistema: es un conjunto de comportamientos que el hincha reconoce aunque cambien los nombres."
+ },
+ "c4": {
+  "titulo": "Modelo de juego aplicado a la UC",
+  "fases": [
+   {
+    "f": "Inicio de juego",
+    "est": "Arquero + 2 centrales + 5 (4-1) o 5 y 8 (4-2) · variante: 5 entre centrales y laterales por dentro",
+    "claves": [
+     "Participan los 11",
+     "Siempre con superioridad numérica",
+     "Arquero como jugador más (4 vs 2)",
+     "Variantes según la presión rival"
+    ],
+    "video": "PjaEKllybV0",
+    "img": null
+   },
+   {
+    "f": "Ataque posicional",
+    "est": "3-2-2-3 o 2-3-2-3 · 4 vs 2 en el centro · 5 hombres en el último tramo",
+    "claves": [
+     "Fijar la línea defensiva con extremos y 9",
+     "Interiores entre líneas",
+     "Laterales cerrados como base de equilibrio",
+     "Cambios de orientación para atacar el lado débil"
+    ],
+    "video": "FY31idiM-XI",
+    "img": null
+   },
+   {
+    "f": "Ataque a defensas cerradas",
+    "est": "12 recursos entrenados",
+    "claves": [
+     "Triángulo ofensivo por banda",
+     "Ruptura al pasillo interno",
+     "Pelota cruzada al vértice opuesto",
+     "Centros hacia delante y pases pinchados"
+    ],
+    "video": "s3A1Qw-fXiE",
+    "img": null
+   },
+   {
+    "f": "Presión alta",
+    "est": "4-4-2 / 4-3-3 · mano a mano u orientada",
+    "claves": [
+     "Forzar el pelotazo o el error",
+     "Orientar hacia el central menos aplicado",
+     "Defender en superioridad atrás (4 vs 3)"
+    ],
+    "video": "pBcQQX9rBYM",
+    "img": null
+   },
+   {
+    "f": "Organización defensiva",
+    "est": "4-1-4-1 · líneas cortas (~30 m)",
+    "claves": [
+     "Tapar el pase frontal",
+     "Salta el más cercano junto al 9",
+     "Línea defensiva alta"
+    ],
+    "video": "uzWC-Truzo0",
+    "img": null
+   },
+   {
+    "f": "Transiciones",
+    "est": "Regla de los 5 segundos",
+    "claves": [
+     "Tras pérdida: los cercanos a máxima velocidad, el resto se vuelca 5 m",
+     "Tras recuperación: primer pase hacia adelante si hay ventaja"
+    ],
+    "video": "m1oi_KGw5Gk",
+    "img": null
+   },
+   {
+    "f": "Balón parado",
+    "est": "Repertorio a favor y en contra entrenado cada semana",
+    "claves": [
+     "Bolívar 2024-25: 68 goles de ABP",
+     "Jugadas de córner y tiro libre propias"
+    ],
+    "video": "YVBeU2DCRgw",
+    "img": null
+   }
+  ],
+  "recursos": [
+   "Movilidad del triángulo ofensivo",
+   "Desdoble externo (2 vs 1)",
+   "Lado opuesto (1 vs 1)",
+   "Ruptura sobre pasillo interno",
+   "Pelota cruzada al vértice opuesto",
+   "Paredes entre líneas",
+   "Centros hacia delante",
+   "Centros antes del área",
+   "Pases filtrados a la espalda",
+   "Pases pinchados a la espalda",
+   "Recepciones entre líneas",
+   "Remates de media distancia"
+  ],
+  "concl": "Cada fase tiene estructura, comportamientos y video. El jugador sabe qué hacer y por qué.",
+  "sub": "Dibujado con el plantel actual de la UC. En la web, la pizarra anima el paso de una fase a otra.",
+  "pizarra": {
+   "jug": [
+    "Bernedo",
+    "LD",
+    "Ampuero",
+    "Servín",
+    "Pavez",
+    "Valencia",
+    "Martínez",
+    "Palavecino",
+    "Montes",
+    "Zampedri",
+    "Giani"
+   ],
+   "num": [
+    "1",
+    "4",
+    "2",
+    "6",
+    "3",
+    "5",
+    "8",
+    "10",
+    "7",
+    "9",
+    "11"
+   ],
+   "fases": [
+    {
+     "id": "salida",
+     "t": "Salida 4-1",
+     "d": "Bernedo y los centrales abiertos en el área, Valencia en la medialuna y los laterales bajos y abiertos: 6 contra 4 para iniciar con ventaja.",
+     "pos": [
+      [
+       5,
+       32
+      ],
+      [
+       18,
+       60
+      ],
+      [
+       10,
+       47
+      ],
+      [
+       10,
+       17
+      ],
+      [
+       18,
+       4
+      ],
+      [
+       17,
+       32
+      ],
+      [
+       40,
+       42
+      ],
+      [
+       40,
+       22
+      ],
+      [
+       57,
+       58
+      ],
+      [
+       62,
+       32
+      ],
+      [
+       57,
+       6
+      ]
+     ],
+     "riv": [
+      [
+       22,
+       20
+      ],
+      [
+       22,
+       44
+      ],
+      [
+       29,
+       32
+      ],
+      [
+       33,
+       8
+      ],
+      [
+       33,
+       56
+      ]
+     ],
+     "zona": [
+      0,
+      3,
+      4,
+      5,
+      1,
+      2
+     ],
+     "zt": "6 vs 4",
+     "pases": [
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     "balon": 0
+    },
+    {
+     "id": "salida2",
+     "t": "Salida con línea de 4",
+     "d": "Valencia baja junto a Bernedo y los centrales se abren: los laterales se meten por dentro y aparecen libres a espaldas de la primera presión.",
+     "pos": [
+      [
+       6,
+       27
+      ],
+      [
+       30,
+       44
+      ],
+      [
+       12,
+       52
+      ],
+      [
+       12,
+       12
+      ],
+      [
+       30,
+       20
+      ],
+      [
+       8,
+       38
+      ],
+      [
+       44,
+       48
+      ],
+      [
+       44,
+       16
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       64,
+       32
+      ],
+      [
+       60,
+       4
+      ]
+     ],
+     "riv": [
+      [
+       20,
+       22
+      ],
+      [
+       20,
+       42
+      ],
+      [
+       30,
+       32
+      ],
+      [
+       38,
+       12
+      ],
+      [
+       38,
+       52
+      ]
+     ],
+     "zona": [
+      4,
+      1,
+      6,
+      7
+     ],
+     "zt": "4 vs 2 en el medio",
+     "pases": [
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "balon": 3
+    },
+    {
+     "id": "a3223",
+     "t": "Ataque en 3-2-2-3",
+     "d": "Servín, Ampuero y el lateral derecho forman la línea de 3; Pavez se cierra junto a Valencia. Cuadrado en el centro y cinco arriba.",
+     "pos": [
+      [
+       22,
+       32
+      ],
+      [
+       44,
+       54
+      ],
+      [
+       40,
+       33
+      ],
+      [
+       42,
+       12
+      ],
+      [
+       54,
+       24
+      ],
+      [
+       54,
+       41
+      ],
+      [
+       70,
+       42
+      ],
+      [
+       70,
+       22
+      ],
+      [
+       86,
+       58
+      ],
+      [
+       90,
+       32
+      ],
+      [
+       86,
+       6
+      ]
+     ],
+     "riv": [
+      [
+       58,
+       22
+      ],
+      [
+       58,
+       42
+      ],
+      [
+       66,
+       14
+      ],
+      [
+       66,
+       32
+      ],
+      [
+       66,
+       50
+      ],
+      [
+       78,
+       10
+      ],
+      [
+       78,
+       26
+      ],
+      [
+       78,
+       38
+      ],
+      [
+       78,
+       54
+      ]
+     ],
+     "zona": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "zt": "4 vs 2",
+     "pases": [
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       9
+      ]
+     ],
+     "balon": 5
+    },
+    {
+     "id": "a2323",
+     "t": "Ataque en 2-3-2-3",
+     "d": "Centrales abiertos y los dos laterales por dentro junto a Valencia: base de 5 para atacar y para cortar el contraataque.",
+     "pos": [
+      [
+       24,
+       32
+      ],
+      [
+       56,
+       44
+      ],
+      [
+       44,
+       44
+      ],
+      [
+       44,
+       20
+      ],
+      [
+       56,
+       20
+      ],
+      [
+       54,
+       32
+      ],
+      [
+       72,
+       42
+      ],
+      [
+       72,
+       22
+      ],
+      [
+       88,
+       58
+      ],
+      [
+       90,
+       32
+      ],
+      [
+       88,
+       6
+      ]
+     ],
+     "riv": [
+      [
+       62,
+       24
+      ],
+      [
+       62,
+       40
+      ],
+      [
+       68,
+       12
+      ],
+      [
+       68,
+       32
+      ],
+      [
+       68,
+       52
+      ],
+      [
+       80,
+       10
+      ],
+      [
+       80,
+       26
+      ],
+      [
+       80,
+       38
+      ],
+      [
+       80,
+       54
+      ]
+     ],
+     "zona": [
+      3,
+      4,
+      5,
+      1,
+      2
+     ],
+     "zt": "Base de equilibrio",
+     "pases": [
+      [
+       5,
+       4
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       10,
+       7
+      ]
+     ],
+     "balon": 4
+    },
+    {
+     "id": "presion",
+     "t": "Presión alta",
+     "d": "Mano a mano sobre la salida rival: Zampedri y Martínez a los centrales, los extremos sobre los laterales, Palavecino al 5. Atrás, 4 contra 3.",
+     "pos": [
+      [
+       40,
+       32
+      ],
+      [
+       72,
+       52
+      ],
+      [
+       60,
+       40
+      ],
+      [
+       60,
+       24
+      ],
+      [
+       72,
+       12
+      ],
+      [
+       72,
+       34
+      ],
+      [
+       88,
+       42
+      ],
+      [
+       80,
+       30
+      ],
+      [
+       84,
+       56
+      ],
+      [
+       90,
+       24
+      ],
+      [
+       84,
+       8
+      ]
+     ],
+     "riv": [
+      [
+       98,
+       32
+      ],
+      [
+       93,
+       20
+      ],
+      [
+       93,
+       44
+      ],
+      [
+       88,
+       4
+      ],
+      [
+       88,
+       60
+      ],
+      [
+       84,
+       32
+      ],
+      [
+       74,
+       42
+      ],
+      [
+       74,
+       22
+      ],
+      [
+       64,
+       10
+      ],
+      [
+       64,
+       32
+      ],
+      [
+       64,
+       54
+      ]
+     ],
+     "zona": [],
+     "zt": "Mano a mano",
+     "pases": [],
+     "balon": null,
+     "saltos": [
+      [
+       9,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       10,
+       3
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       7,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "b4141",
+     "t": "Bloque 4-1-4-1",
+     "d": "Líneas juntas (unos 30 m), tapar el pase hacia adelante y que salte el más cercano junto a Zampedri.",
+     "pos": [
+      [
+       4,
+       32
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       18,
+       40
+      ],
+      [
+       18,
+       24
+      ],
+      [
+       20,
+       8
+      ],
+      [
+       28,
+       32
+      ],
+      [
+       38,
+       40
+      ],
+      [
+       38,
+       24
+      ],
+      [
+       38,
+       56
+      ],
+      [
+       50,
+       32
+      ],
+      [
+       38,
+       8
+      ]
+     ],
+     "riv": [
+      [
+       62,
+       32
+      ],
+      [
+       54,
+       14
+      ],
+      [
+       54,
+       50
+      ],
+      [
+       46,
+       24
+      ],
+      [
+       46,
+       40
+      ],
+      [
+       40,
+       4
+      ],
+      [
+       40,
+       60
+      ],
+      [
+       30,
+       18
+      ],
+      [
+       30,
+       46
+      ],
+      [
+       24,
+       32
+      ]
+     ],
+     "zona": [
+      10,
+      7,
+      6,
+      8
+     ],
+     "zt": "Bloque corto",
+     "pases": [],
+     "balon": null
+    },
+    {
+     "id": "perdida",
+     "t": "Pérdida: 5 segundos",
+     "d": "Perdemos en campo rival: los tres más cercanos van a máxima velocidad por la pelota y el resto se acerca 5 metros para cerrar los pases.",
+     "pos": [
+      [
+       26,
+       32
+      ],
+      [
+       52,
+       48
+      ],
+      [
+       46,
+       36
+      ],
+      [
+       46,
+       20
+      ],
+      [
+       54,
+       18
+      ],
+      [
+       60,
+       32
+      ],
+      [
+       76,
+       40
+      ],
+      [
+       72,
+       26
+      ],
+      [
+       80,
+       46
+      ],
+      [
+       80,
+       34
+      ],
+      [
+       84,
+       10
+      ]
+     ],
+     "riv": [
+      [
+       78,
+       42
+      ],
+      [
+       70,
+       48
+      ],
+      [
+       70,
+       34
+      ],
+      [
+       86,
+       24
+      ],
+      [
+       90,
+       40
+      ]
+     ],
+     "zona": [
+      6,
+      8,
+      9
+     ],
+     "zt": "Presión tras pérdida",
+     "pases": [],
+     "balon": "riv0"
+    }
+   ]
+  }
+ },
+ "c5": {
+  "titulo": "Evaluación individual del plantel",
+  "sub": "Cómo evaluamos a cada jugador: datos de competencia, evaluación física y lectura dentro del modelo.",
+  "protocolo": [
+   {
+    "t": "Antropometría",
+    "d": "Peso, talla y pliegues. Seguimiento de peso diario en OpenBase."
+   },
+   {
+    "t": "Salto CMJ",
+    "d": "Potencia y control de fatiga neuromuscular (alfombra de contacto)."
+   },
+   {
+    "t": "IFT 30-15",
+    "d": "Capacidad intermitente específica y prescripción individual de carreras."
+   },
+   {
+    "t": "FMS",
+    "d": "Patrones de movimiento y riesgo de lesión."
+   },
+   {
+    "t": "Perfil de velocidad (MSS)",
+    "d": "Velocidad máxima por GPS como referencia individual."
+   },
+   {
+    "t": "Fuerza-velocidad",
+    "d": "Velocidad de ejecución con encoder en el gimnasio."
+   },
+   {
+    "t": "Lectura en el modelo",
+    "d": "Video de 2026 y de los primeros entrenamientos: comportamiento en cada fase."
+   }
+  ],
+  "datos": [
+   {
+    "j": "Fernando Zampedri",
+    "p": "DEL",
+    "d": "30 goles en Liga 2026",
+    "f": "Liga"
+   },
+   {
+    "j": "Justo Giani",
+    "p": "MP/DEL",
+    "d": "9 G y 6 A en Liga",
+    "f": "Liga"
+   },
+   {
+    "j": "Matías Palavecino",
+    "p": "INT",
+    "d": "6 A y 2 G en Liga",
+    "f": "Liga"
+   },
+   {
+    "j": "Clemente Montes",
+    "p": "EXT",
+    "d": "5 G y 4 A · 11 regates (últ. 10)",
+    "f": "Liga / Wyscout"
+   },
+   {
+    "j": "Jimmy Martínez",
+    "p": "INT",
+    "d": "9 pases clave · xA 1,18 (últ. 10)",
+    "f": "Wyscout"
+   },
+   {
+    "j": "Jhojan Valencia",
+    "p": "MC",
+    "d": "10,7 recuperaciones cada 90' (últ. 10)",
+    "f": "Wyscout"
+   },
+   {
+    "j": "Cristián Cuevas",
+    "p": "LI/LD",
+    "d": "7 asistencias en Liga (máximo del equipo)",
+    "f": "Liga"
+   },
+   {
+    "j": "Juan F. Rossel",
+    "p": "DEL",
+    "d": "6 tiros, 4 al arco en 223' (últ. 10)",
+    "f": "Wyscout"
+   },
+   {
+    "j": "Branco Ampuero",
+    "p": "DC",
+    "d": "212 partidos en el club",
+    "f": "En Cancha"
+   },
+   {
+    "j": "Vicente Bernedo",
+    "p": "POR",
+    "d": "76 partidos en el club",
+    "f": "Wikipedia"
+   }
+  ],
+  "concl": "Ningún jugador se juzga por la temporada pasada: en la primera semana todos tienen su perfil completo en OpenBase y su rol definido dentro del modelo."
+ },
+ "c6": {
+  "titulo": "Conformación del plantel 2027",
+  "sub": "Situación a la fecha (17-dic-2026), según fuentes oficiales y de prensa.",
+  "salidas": [
+   "Gary Medel",
+   "Eugenio Mena",
+   "Diego Valencia",
+   "Tomás Asta-Buruaga",
+   "Agustín Farías",
+   "Fernando Zuqui",
+   "Bernardo Cerezo",
+   "Martín Gómez",
+   "Juan Ignacio Díaz",
+   "Agustín García Basso",
+   "Alfred Canales"
+  ],
+  "llegadas": [
+   {
+    "j": "Thiago Servín",
+    "d": "DC · 23 años · libre de Guaraní (principio de acuerdo oficial)"
+   },
+   {
+    "j": "Luis Pavez",
+    "d": "LI · 31 años · libre de O'Higgins (acuerdo informado)"
+   }
+  ],
+  "sin_definir": [
+   "Darío Melo (POR)",
+   "Cristián Cuevas (LI/LD)",
+   "Daniel González (DC)"
+  ],
+  "posibles_salidas": [
+   "Matías Palavecino (préstamo)",
+   "Clemente Montes (venta)",
+   "Juan F. Rossel (venta)"
+  ],
+  "renovaciones": [
+   "Justo Giani (hasta 2029)",
+   "Jimmy Martínez (extendido a 2027)"
+  ],
+  "estructura": [
+   {
+    "pos": "Arquero",
+    "n": "Bernedo · M. Contreras · Valdés Ríos",
+    "falta": "Arquero con juego de pie (renovar Melo o incorporar)"
+   },
+   {
+    "pos": "Central",
+    "n": "Ampuero · Servín · L'Huillier · I. Pérez",
+    "falta": "Central zurdo para la salida de 3"
+   },
+   {
+    "pos": "Lateral derecho",
+    "n": "Arancibia (operado 12-nov)",
+    "falta": "Lateral derecho titular"
+   },
+   {
+    "pos": "Lateral izquierdo",
+    "n": "Pavez · (Cuevas)",
+    "falta": "Cubierto si Cuevas sigue"
+   },
+   {
+    "pos": "Mediocentro",
+    "n": "J. Valencia · Mathías Contreras",
+    "falta": "Mediocentro organizador"
+   },
+   {
+    "pos": "Interiores",
+    "n": "J. Martínez · Palavecino · Giani",
+    "falta": "Interior llegador"
+   },
+   {
+    "pos": "Extremos",
+    "n": "Montes · Corral",
+    "falta": "Extremo de 1 vs 1 (perfil cambiado)"
+   },
+   {
+    "pos": "Centrodelantero",
+    "n": "Zampedri · Rossel",
+    "falta": "Delantero de recambio según Rossel"
+   }
+  ],
+  "concl": "Con 12 salidas, el mercado debe cubrir funciones del modelo, no nombres: un arquero con pie, un central zurdo, un lateral derecho, un mediocentro organizador y desequilibrio por fuera."
+ },
+ "c7": {
+  "titulo": "Perfiles de refuerzos prioritarios",
+  "sub": "Definidos por función dentro de nuestro modelo. Mercados que prioriza la gerencia: Argentina, Paraguay, Uruguay y jugadores en Europa con doble nacionalidad.",
+  "perfiles": [
+   {
+    "p": "Arquero",
+    "prio": "Alta",
+    "func": "Primer constructor: juega en línea de 4 con los centrales y atrae la primera presión.",
+    "req": [
+     "Pase largo y corto con ambos perfiles",
+     "Lectura del espacio a la espalda de la línea alta",
+     "Experiencia (el club busca un arquero experimentado)"
+    ]
+   },
+   {
+    "p": "Central zurdo",
+    "prio": "Alta",
+    "func": "Lado izquierdo de la salida de 3 y conducción para fijar al punta rival.",
+    "req": [
+     "Conducción y pase entre líneas",
+     "Velocidad para defender con línea alta",
+     "Juego aéreo en ABP"
+    ]
+   },
+   {
+    "p": "Lateral derecho",
+    "prio": "Alta",
+    "func": "Lateral que se cierra junto al 5 (2-3-2-3) o da amplitud según el extremo.",
+    "req": [
+     "Juego interior y perfil para recibir de espaldas",
+     "Repetición de esfuerzos de alta intensidad",
+     "Disponible mientras se recupera Arancibia"
+    ]
+   },
+   {
+    "p": "Mediocentro organizador",
+    "prio": "Alta",
+    "func": "Ordena la salida, se inserta entre centrales y da equilibrio tras pérdida.",
+    "req": [
+     "Perfil corporal para girar",
+     "Pase vertical que rompe líneas",
+     "Primera presión tras pérdida"
+    ]
+   },
+   {
+    "p": "Extremo de desequilibrio",
+    "prio": "Media",
+    "func": "Fija al lateral rival en el lado débil y gana el 1 vs 1.",
+    "req": [
+     "Regate y cambio de ritmo",
+     "Finalización desde el perfil cambiado",
+     "Presión alta sobre el lateral rival"
+    ]
+   },
+   {
+    "p": "Interior llegador",
+    "prio": "Media",
+    "func": "Recibe entre líneas y ataca el pasillo interno con ruptura.",
+    "req": [
+     "Desmarque de ruptura",
+     "Llegada al área y remate",
+     "Recorrido defensivo en 4-1-4-1"
+    ]
+   }
+  ],
+  "concl": "El área de análisis y OpenBase (módulo de scouting) cruzan cada candidato con el perfil: datos, video y entrevista antes de recomendar."
+ },
+ "c8": {
+  "titulo": "Estructuras tácticas y posibles alineaciones",
+  "sub": "Con el plantel confirmado a la fecha. Los espacios en celeste son funciones a cubrir en el mercado.",
+  "xi_base": {
+   "nombre": "Base 4-3-3",
+   "jug": [
+    "Bernedo",
+    "Refuerzo LD",
+    "Ampuero",
+    "Servín",
+    "Pavez",
+    "J. Valencia",
+    "J. Martínez",
+    "Palavecino",
+    "Montes",
+    "Zampedri",
+    "Giani"
+   ]
+  },
+  "estructuras": [
+   {
+    "s": "3-2-2-3",
+    "uso": "Ataque posicional",
+    "d": "Línea de 3 contra 2 puntas, un lateral cerrado junto al 5: cuadrado en el medio (4 vs 2)."
+   },
+   {
+    "s": "2-3-2-3",
+    "uso": "Ataque posicional",
+    "d": "Centrales abiertos, laterales por dentro junto al 5: 5 hombres en el último tramo y base para el contraataque."
+   },
+   {
+    "s": "4-1-4-1",
+    "uso": "Sin pelota",
+    "d": "Líneas cortas, tapar el pase frontal, salta el más cercano junto al 9."
+   },
+   {
+    "s": "4-4-2 / 4-3-3",
+    "uso": "Presión alta",
+    "d": "Mano a mano u orientada según la salida del rival."
+   }
+  ],
+  "concl": "Un mismo once se transforma en cuatro estructuras según la fase: es el equipo el que cambia de forma, no los nombres."
+ },
+ "c9": {
+  "titulo": "Metodología de entrenamiento",
+  "def": "La Metodología Integrada Estructural (MIE) es un sistema operativo que combina los principios tácticos y los métodos físicos para construir el modelo de juego. Cada tarea diaria lleva contenido del modelo y lo combina con todo lo que condiciona el rendimiento colectivo e individual.",
+  "componentes": [
+   {
+    "n": "1",
+    "t": "Modelo de juego",
+    "d": "Eje de todas las decisiones."
+   },
+   {
+    "n": "2",
+    "t": "Entrenamiento integrado",
+    "d": "El juego es el medio y el fin."
+   },
+   {
+    "n": "3",
+    "t": "Planificación y carga",
+    "d": "Microciclo estructural, control de fatiga aguda y crónica, contexto (rival, calendario, viajes, clima)."
+   },
+   {
+    "n": "4",
+    "t": "Área física integrada",
+    "d": "Integración, especificidad, prevención, optimización y transferencia."
+   },
+   {
+    "n": "5",
+    "t": "Evaluación y control",
+    "d": "Medimos para comprender, prevenir y decidir."
+   },
+   {
+    "n": "6",
+    "t": "Toma de decisiones",
+    "d": "Datos objetivos y subjetivos, interpretados por el cuerpo técnico."
+   },
+   {
+    "n": "7",
+    "t": "Lógica del sistema",
+    "d": "Estímulos → datos → interpretar → decidir."
+   },
+   {
+    "n": "8",
+    "t": "Objetivo final",
+    "d": "Rendimiento sostenible dentro del modelo de juego."
+   }
+  ],
+  "semana": [
+   {
+    "d": "DOM",
+    "md": "MD",
+    "t": "Partido",
+    "c": "partido"
+   },
+   {
+    "d": "LUN",
+    "md": "MD+1",
+    "t": "Libre / regenerativo titulares",
+    "c": "rec"
+   },
+   {
+    "d": "MAR",
+    "md": "MD+2",
+    "t": "Recuperación activa · compensatorio suplentes",
+    "c": "rec"
+   },
+   {
+    "d": "MIÉ",
+    "md": "MD-4",
+    "t": "Fuerza (tensión) · subprincipios · dinámica intensiva",
+    "c": "alta"
+   },
+   {
+    "d": "JUE",
+    "md": "MD-3",
+    "t": "Resistencia (duración) · grandes principios · 11 vs 11",
+    "c": "alta"
+   },
+   {
+    "d": "VIE",
+    "md": "MD-2",
+    "t": "Velocidad · plan de partido según rival",
+    "c": "media"
+   },
+   {
+    "d": "SÁB",
+    "md": "MD-1",
+    "t": "Activación · ABP · neuromuscular",
+    "c": "baja"
+   }
+  ],
+  "dia": [
+   "Llegada y coordinación del staff",
+   "Activación individual en OpenBase (wellness, sueño, peso)",
+   "Pre-sesión de fuerza en gimnasio",
+   "Sesión en campo: 4-5 tareas integradas del modelo, con GPS",
+   "Fuerza individual obligatoria y compensatorios",
+   "Nutrición y recuperación",
+   "Análisis de la sesión con datos físicos y resumen en video al jugador"
+  ],
+  "tareas": [
+   {
+    "t": "Progresiones en tres zonas",
+    "v": "O_WrloToyWc"
+   },
+   {
+    "t": "8 vs 8 + comodines",
+    "v": "xPv41epzLFY"
+   },
+   {
+    "t": "Superioridad y finalización",
+    "v": "k_HGcEj8dgk"
+   },
+   {
+    "t": "Ataques vs defensas 5 vs 3",
+    "v": "Erv5FQXFfSM"
+   },
+   {
+    "t": "Progresión estructural 11 vs 11",
+    "v": "MQFYvmzpVOs"
+   },
+   {
+    "t": "Pressing + tenencia en 4 zonas",
+    "v": "4CTMSKYRt1E"
+   }
+  ],
+  "videos_metodo": [
+   {
+    "t": "Metodología Integrada Estructural",
+    "v": "0bT2Wv8_Rdo"
+   },
+   {
+    "t": "Microciclo: juego de posición",
+    "v": "zQszCfbgvns"
+   },
+   {
+    "t": "Microciclo: salidas",
+    "v": "BQQ1VYTgH-g"
+   },
+   {
+    "t": "Microciclo: ataques posicionales",
+    "v": "LX8TJ2gHBDE"
+   }
+  ],
+  "concl": "Cada día tiene un objetivo del modelo, una carga planificada y un registro. Nada se improvisa.",
+  "ciclo": {
+   "t": "Cómo preparamos, jugamos y revisamos cada partido",
+   "sub": "El mismo ciclo, partido tras partido, documentado en video en Águilas Doradas 2026-II.",
+   "pasos": [
+    {
+     "k": "analisis",
+     "t": "Antes: análisis del rival",
+     "d": "Cómo inicia, cómo presiona, dónde es débil. Se comparte con el plantel en video.",
+     "n": 18
+    },
+    {
+     "k": "plan",
+     "t": "Cómo lo vamos a jugar: plan de partido",
+     "d": "Estructuras, presión y balón parado pensados para ese rival, entrenados de martes a sábado.",
+     "n": 17
+    },
+    {
+     "k": "consignas",
+     "t": "Qué se hizo en cancha: cumplimiento de consignas",
+     "d": "Revisamos en video cuánto de lo planificado apareció en el partido.",
+     "n": 13
+    },
+    {
+     "k": "feedback",
+     "t": "Después: devolución individual",
+     "d": "Informe y clips de cada jugador, y conversación con el cuerpo técnico.",
+     "n": null
+    }
+   ],
+   "rivales": [
+    {
+     "r": "DIM",
+     "analisis": "edFXH68Dq5Q",
+     "plan": "-iBxxQXTuI8",
+     "consignas": null
+    },
+    {
+     "r": "Once Caldas",
+     "analisis": "FHrfojhRJ-s",
+     "plan": "GHHK3nECfYU",
+     "consignas": "DOxITDl9gLQ"
+    },
+    {
+     "r": "Fortaleza CEIF",
+     "analisis": "DaSCudvQZ84",
+     "plan": "DM8_X-jYjak",
+     "consignas": null
+    },
+    {
+     "r": "Cúcuta Deportivo",
+     "analisis": "QsnDvd7pYVg",
+     "plan": "roLeDqvhbBU",
+     "consignas": null
+    },
+    {
+     "r": "Deportes Tolima",
+     "analisis": "wmCJWJ6S_YQ",
+     "plan": "Xdxy4cat5FM",
+     "consignas": "pufAP3HM5tA"
+    },
+    {
+     "r": "Atlético Bucaramanga",
+     "analisis": "6u6-WTxC-Zw",
+     "plan": "6yAPEZDtXbU",
+     "consignas": "vUxuZzVfd6g"
+    },
+    {
+     "r": "Alianza FC",
+     "analisis": "PG2UxCsGELk",
+     "plan": null,
+     "consignas": "jguRm_GOpxU"
+    },
+    {
+     "r": "Jaguares de Córdoba",
+     "analisis": "xl2MlYJq2cY",
+     "plan": "s6cSrMMDnuc",
+     "consignas": "0zEd18wk5NQ"
+    },
+    {
+     "r": "Deportivo Cali",
+     "analisis": "ow97FDF6iDA",
+     "plan": "Xq4MvEEZWSQ",
+     "consignas": null
+    },
+    {
+     "r": "América de Cali",
+     "analisis": "oxYYyNjfun4",
+     "plan": "BmsocYgrCsk",
+     "consignas": null
+    },
+    {
+     "r": "Deportivo Pereira",
+     "analisis": "F9htrf66Hmo",
+     "plan": "8MHqKH9bIRY",
+     "consignas": "05Vxkni5Bvg"
+    },
+    {
+     "r": "Atlético Nacional",
+     "analisis": "bk2IX4iMbQY",
+     "plan": "d-KxsJSB5uk",
+     "consignas": "SsiU2p44Z_k"
+    },
+    {
+     "r": "Internacional de Bogotá",
+     "analisis": "XOmmaoevVV0",
+     "plan": "pv5G3JaHg08",
+     "consignas": null
+    },
+    {
+     "r": "Boyacá Chicó",
+     "analisis": "yCSFpoxEk0I",
+     "plan": "Uce57QDygZE",
+     "consignas": "_xroPWUsmPY"
+    },
+    {
+     "r": "Millonarios",
+     "analisis": "VDhZtYWBkCQ",
+     "plan": "941AHgSQNN4",
+     "consignas": "sKROGn6MgVg"
+    },
+    {
+     "r": "Llaneros",
+     "analisis": "Ar2RM487zNw",
+     "plan": "pWQjH7Xl5OU",
+     "consignas": "-jcZulSsTwo"
+    },
+    {
+     "r": "Deportivo Pasto",
+     "analisis": "BzjATYPcq0s",
+     "plan": null,
+     "consignas": "NilyGgTey9U"
+    },
+    {
+     "r": "Independiente Santa Fe",
+     "analisis": "GTsWgOmOT-o",
+     "plan": "dSywyGtsU0o",
+     "consignas": "8s6cIRWP2-A"
+    },
+    {
+     "r": "Junior",
+     "analisis": null,
+     "plan": "sdvI-thqkTY",
+     "consignas": "VWmiCz72g3k"
+    }
+   ],
+   "uc": "En la UC aplicamos el mismo ciclo a cada rival de Liga, Copa Chile, Supercopa y Sudamericana, con OpenBase como archivo del análisis, el plan y las devoluciones."
+  }
+ },
+ "c10": {
+  "titulo": "Planificación de la pretemporada",
+  "sub": "Calendario conocido a la fecha: la UC compite oficialmente a los ~10 días de volver.",
+  "hitos": [
+   {
+    "f": "Hasta ~8 ene",
+    "t": "Plan individual de vacaciones",
+    "d": "Rutinas en la app de OpenBase para llegar con base aeróbica y de fuerza."
+   },
+   {
+    "f": "~8-9 ene",
+    "t": "Inicio de pretemporada",
+    "d": "Informado por la prensa (ADN): después de al menos 15 días hábiles de vacaciones."
+   },
+   {
+    "f": "19 ene",
+    "t": "Supercopa · semifinal",
+    "d": "vs Colo-Colo, en Coquimbo."
+   },
+   {
+    "f": "24 ene",
+    "t": "Supercopa · final",
+    "d": "Si se clasifica."
+   },
+   {
+    "f": "~31 ene",
+    "t": "Inicio de Liga 2027",
+    "d": "Fecha tentativa."
+   },
+   {
+    "f": "2-4 y 9-11 mar",
+    "t": "Copa Sudamericana · 1ª fase",
+    "d": "vs Deportes La Serena (vuelta en La Serena)."
+   }
+  ],
+  "bloques": [
+   {
+    "b": "Bloque 0",
+    "f": "Vacaciones",
+    "obj": "Llegar sin perder base",
+    "cont": "Plan individual (aeróbico, fuerza, movilidad) con registro en la app."
+   },
+   {
+    "b": "Bloque 1",
+    "f": "Días 1-10",
+    "obj": "Evaluar, cargar e instalar el modelo",
+    "cont": "Días 1-2: evaluación completa. Después: carga progresiva, inicio de juego y presión alta, primeros amistosos."
+   },
+   {
+    "b": "Bloque 2",
+    "f": "19-31 ene",
+    "obj": "Competir temprano sin perder la progresión",
+    "cont": "Microciclo de competición para la Supercopa; el resto del plantel sigue cargando."
+   },
+   {
+    "b": "Bloque 3",
+    "f": "Febrero",
+    "obj": "Consolidar la identidad en Liga",
+    "cont": "Semana tipo completa; ataque posicional y defensas cerradas."
+   },
+   {
+    "b": "Bloque 4",
+    "f": "Marzo",
+    "obj": "Doble competencia",
+    "cont": "Rotaciones planificadas con OpenBase para Liga y Sudamericana."
+   }
+  ],
+  "concl": "Con una pretemporada corta, lo que marca la diferencia es llegar evaluados y planificar cada jugador por separado desde el primer día.",
+  "dias": [
+   {
+    "d": "Vie 8",
+    "t": "Evaluación 1: antropometría, FMS, CMJ · reconocimiento del predio",
+    "c": 2,
+    "k": "eval"
+   },
+   {
+    "d": "Sáb 9",
+    "t": "Evaluación 2: IFT 30-15 y velocidad máxima con GPS",
+    "c": 3,
+    "k": "eval"
+   },
+   {
+    "d": "Dom 10",
+    "t": "Libre",
+    "c": 0,
+    "k": "off"
+   },
+   {
+    "d": "Lun 11",
+    "t": "Fuerza · salida 4-1 y salida con línea de 4",
+    "c": 3,
+    "k": "carga"
+   },
+   {
+    "d": "Mar 12",
+    "t": "Resistencia específica · presión alta mano a mano",
+    "c": 4,
+    "k": "carga"
+   },
+   {
+    "d": "Mié 13",
+    "t": "Velocidad · ataque en 3-2-2-3",
+    "c": 3,
+    "k": "carga"
+   },
+   {
+    "d": "Jue 14",
+    "t": "Recuperación activa · video del modelo",
+    "c": 1,
+    "k": "rec"
+   },
+   {
+    "d": "Vie 15",
+    "t": "Fuerza · bloque 4-1-4-1 y pérdida de 5 segundos",
+    "c": 4,
+    "k": "carga"
+   },
+   {
+    "d": "Sáb 16",
+    "t": "Amistoso (dos tiempos de 60')",
+    "c": 5,
+    "k": "partido"
+   },
+   {
+    "d": "Dom 17",
+    "t": "Libre",
+    "c": 0,
+    "k": "off"
+   },
+   {
+    "d": "Lun 18",
+    "t": "MD-1 · activación, balón parado y plan de partido",
+    "c": 2,
+    "k": "act"
+   },
+   {
+    "d": "Mar 19",
+    "t": "Supercopa · semifinal vs Colo-Colo (Coquimbo)",
+    "c": 5,
+    "k": "oficial"
+   },
+   {
+    "d": "Mié 20",
+    "t": "MD+1 · regenerativo titulares / carga suplentes",
+    "c": 1,
+    "k": "rec"
+   },
+   {
+    "d": "Jue 21",
+    "t": "MD+2 · recuperación y video",
+    "c": 2,
+    "k": "rec"
+   },
+   {
+    "d": "Vie 22",
+    "t": "MD-2 · velocidad y plan de partido",
+    "c": 3,
+    "k": "act"
+   },
+   {
+    "d": "Sáb 23",
+    "t": "MD-1 · activación y ABP",
+    "c": 2,
+    "k": "act"
+   },
+   {
+    "d": "Dom 24",
+    "t": "Final de Supercopa (si clasifica) o amistoso",
+    "c": 5,
+    "k": "oficial"
+   },
+   {
+    "d": "Lun 25",
+    "t": "MD+1 · regenerativo",
+    "c": 1,
+    "k": "rec"
+   },
+   {
+    "d": "Mar 26",
+    "t": "MD+2 · recuperación activa",
+    "c": 2,
+    "k": "rec"
+   },
+   {
+    "d": "Mié 27",
+    "t": "MD-4 · fuerza (tensión) · subprincipios",
+    "c": 4,
+    "k": "carga"
+   },
+   {
+    "d": "Jue 28",
+    "t": "MD-3 · resistencia · 11 vs 11",
+    "c": 4,
+    "k": "carga"
+   },
+   {
+    "d": "Vie 29",
+    "t": "MD-2 · velocidad · plan de partido",
+    "c": 3,
+    "k": "act"
+   },
+   {
+    "d": "Sáb 30",
+    "t": "MD-1 · activación y ABP",
+    "c": 2,
+    "k": "act"
+   },
+   {
+    "d": "Dom 31",
+    "t": "Liga 2027 · fecha 1 (tentativa)",
+    "c": 5,
+    "k": "oficial"
+   }
+  ],
+  "nota_dias": "Propuesta sujeta a las fechas oficiales y a la fecha de inicio que defina el club."
+ },
+ "c11": {
+  "titulo": "Desarrollo e integración de juveniles",
+  "sub": "La primera opción tiene que ser el canterano (Francisco Pérez Lázaro).",
+  "regla": {
+   "min": "1.890'",
+   "d": "Escenario de trabajo: objetivo 2026 (70% de 30 partidos), con hasta 120' por partido. Las bases 2026 anticipan para 2027 un chileno nacido desde 2007 en cada planilla. Incumplir resta 3, 6 o 9 puntos más 500 UF."
+  },
+  "datos_2026": [
+   {
+    "l": "Minutos Sub-21 computables 2026",
+    "v": "2.529' (5º de 16)"
+   },
+   {
+    "l": "Nacidos desde 2007",
+    "v": "103'"
+   },
+   {
+    "l": "Arancibia, Corral, Rossel y L'Huillier",
+    "v": "93,6% de los minutos (fuera del corte 2007)"
+   }
+  ],
+  "elegibles": [
+   "Matías Bordón (2007, vuelve de préstamo)",
+   "Nicolás Girón (2007, extremo · goles en ambas finales Sub-20 · verificar nacionalidad)",
+   "Mathías Contreras (2008, debutó en 2026)",
+   "Francisco Daza (2008, 73' en Liga)",
+   "José Ignacio Salas (2008)",
+   "Amaro Pérez (2009 · dos goles en la final del Clausura Sub-20)"
+  ],
+  "ruta": [
+   {
+    "t": "Detectar",
+    "d": "Perfil físico y de juego de cada juvenil en OpenBase, comparado con el del primer equipo."
+   },
+   {
+    "t": "Integrar",
+    "d": "Entrenan con el primer equipo en días de carga del microciclo, con tareas del mismo modelo."
+   },
+   {
+    "t": "Exponer",
+    "d": "Minutos planificados por partido según contexto y rival, no al final de la temporada."
+   },
+   {
+    "t": "Acompañar",
+    "d": "Informe individual y video después de cada partido; reunión con el cuerpo técnico."
+   }
+  ],
+  "openbase": "Una sola base para Primera y la Proyección: cargas, evaluaciones, wellness y video de cada juvenil con el mismo diccionario de métricas. Así se decide con datos cuándo está listo y se evita sumar cargas de dos planteles en la misma semana.",
+  "concl": "Cumplir la regla es el piso: el objetivo es que al menos dos juveniles terminen la temporada como opción real del primer equipo.",
+  "sim": {
+   "partidos": 30,
+   "tope": 120,
+   "jug": [
+    {
+     "n": "Matías Bordón",
+     "a": 2007
+    },
+    {
+     "n": "Nicolás Girón",
+     "a": 2007
+    },
+    {
+     "n": "Mathías Contreras",
+     "a": 2008
+    },
+    {
+     "n": "Francisco Daza",
+     "a": 2008
+    },
+    {
+     "n": "José Ignacio Salas",
+     "a": 2008
+    },
+    {
+     "n": "Amaro Pérez",
+     "a": 2009
+    }
+   ]
+  },
+  "contexto": [
+   "Sub-20 doble campeona 2026 (Apertura y Clausura): 6 de 6 en eliminatorias.",
+   "Clasificada a la Libertadores Sub-20 2027: hay que coordinar prioridades y cargas por jugador.",
+   "En 2026, 6 de sus 36 partidos coincidieron el mismo día con la Liga y 9 fueron al día siguiente.",
+   "Primeros contratos 2026: Del Río, Lizama y Riveros."
+  ]
+ },
+ "c12": {
+  "titulo": "Gestión humana y cultura competitiva",
+  "frases": [
+   "Primero un gran grupo; después, un gran equipo.",
+   "Los partidos los gana el grupo."
+  ],
+  "principios": [
+   {
+    "t": "Un liderazgo claro",
+    "d": "Objetivos explícitos para el grupo y para cada jugador, revisados cada semana."
+   },
+   {
+    "t": "Conversación de frente",
+    "d": "Cada jugador sabe dónde está, qué le pedimos y por qué. Sin intermediarios."
+   },
+   {
+    "t": "Mejorar un poco todos los días",
+    "d": "Cada entrenamiento y cada partido se mira con el jugador, en video y con datos."
+   },
+   {
+    "t": "Exigencia con cercanía",
+    "d": "Lo que pide la gerencia de la UC: alto estándar y acompañamiento humano."
+   }
+  ],
+  "herramientas": [
+   {
+    "t": "Resumen diario",
+    "d": "Video del entrenamiento del día en el teléfono de cada jugador.",
+    "v": "zfYT0NZn7U4",
+    "img": null
+   },
+   {
+    "t": "Objetivos de la semana",
+    "d": "Qué buscábamos, qué salió y qué hay que mejorar.",
+    "v": "JimH9te95Ls",
+    "img": null
+   },
+   {
+    "t": "Informe pospartido",
+    "d": "Sus acciones del partido y una charla privada con el cuerpo técnico.",
+    "v": null,
+    "img": null
+   },
+   {
+    "t": "Plan de partido",
+    "d": "Qué hace cada uno ante el rival de turno, con video del rival.",
+    "v": "FmmW6_ZYaSg",
+    "img": null
+   }
+  ],
+  "concl": "La cultura competitiva se construye todos los días: el jugador sabe en qué está bien, en qué tiene que mejorar y cómo lo vamos a ayudar."
+ },
+ "c13": {
+  "titulo": "Área de rendimiento e indicadores",
+  "sub": "Medimos para comprender, prevenir y tomar decisiones.",
+  "openbase_intro": "OpenBase es la plataforma desarrollada dentro del cuerpo técnico. Une la planificación, la carga, el video y los informes en un solo lugar, para decidir con datos y a tiempo. Tiene vistas para el cuerpo técnico, el cuerpo médico, el jugador y la dirigencia.",
+  "openbase_modulos": [
+   {
+    "t": "Planificación",
+    "d": "Plan semanal, sesiones, tareas, biblioteca de ejercicios, programas y rutinas de fuerza."
+   },
+   {
+    "t": "Carga externa (GPS)",
+    "d": "Importación de Catapult y otros, carga por sesión y por tarea, perfil del jugador, picos, velocidad máxima (MSS)."
+   },
+   {
+    "t": "Carga interna",
+    "d": "Wellness diario y RPE (Borg) desde el teléfono del jugador."
+   },
+   {
+    "t": "Control y alertas",
+    "d": "ACWR (EWMA), monotonía, readiness (estado clínico + carga), cuadrante carga externa/interna, techo de sesión, demanda pico y alertas push al cuerpo técnico."
+   },
+   {
+    "t": "IA aplicada",
+    "d": "Lectura del plan de carga semanal y prescripción por jugador a partir de las alertas ya calculadas: la IA traduce la señal en una acción, no reemplaza el criterio."
+   },
+   {
+    "t": "Evaluaciones",
+    "d": "CMJ, IFT 30-15, FMS, antropometría y peso; historial por jugador."
+   },
+   {
+    "t": "Área médica",
+    "d": "Lesiones, protocolos y rampa de retorno (RTP) contra la carga previa a la lesión, fisioterapia y microciclo médico."
+   },
+   {
+    "t": "Video y rival",
+    "d": "Videos para compartir con control de quién los vio, análisis del próximo rival, informes."
+   },
+   {
+    "t": "Jugador",
+    "d": "App con agenda, wellness, RPE, rutinas, evaluaciones, informe individual y videos."
+   },
+   {
+    "t": "Dirigencia",
+    "d": "Informes y videos para la gerencia deportiva."
+   },
+   {
+    "t": "Scouting",
+    "d": "Seguimiento de jugadores y secretaría técnica."
+   }
+  ],
+  "herramientas": [],
+  "whoop": {
+   "t": "WHOOP: las otras 22 horas",
+   "d": "El GPS mide lo que pasa en la cancha; WHOOP mide recuperación (VFC y FC en reposo), sueño y carga del día fuera del predio. Lo usan clubes como PSG y Al Nassr.",
+   "uso": [
+    "Cada mañana: recuperación y sueño junto al wellness y el RPE",
+    "Ajuste de carga individual: MD+1, mal descanso, viajes",
+    "Hábitos de sueño y recuperación con cada jugador",
+    "Integración prevista con OpenBase vía la API oficial de WHOOP (a desarrollar)"
+   ]
+  },
+  "indicadores": [
+   {
+    "area": "Juego",
+    "k": "Recuperaciones en campo rival",
+    "base": "15% (últ. 10)",
+    "dir": "↑",
+    "obj": "Recuperar más arriba"
+   },
+   {
+    "area": "Juego",
+    "k": "Conversión de xG",
+    "base": "13 G / 19,2 xG",
+    "dir": "↑",
+    "obj": "Acercar goles a xG"
+   },
+   {
+    "area": "Juego",
+    "k": "Posesión",
+    "base": "42–57% según sistema",
+    "dir": "↑",
+    "obj": "Protagonismo estable"
+   },
+   {
+    "area": "Juego",
+    "k": "PPDA",
+    "base": "8,7–14,9 según sistema",
+    "dir": "↓",
+    "obj": "Presión más intensa y estable"
+   },
+   {
+    "area": "Físico",
+    "k": "Distancia a alta intensidad y sprints",
+    "base": "Perfil individual (pretemporada)",
+    "dir": "=",
+    "obj": "Dentro del rango del jugador"
+   },
+   {
+    "area": "Físico",
+    "k": "ACWR",
+    "base": "—",
+    "dir": "=",
+    "obj": "0,8–1,3 (zona de referencia)"
+   },
+   {
+    "area": "Salud",
+    "k": "Disponibilidad del plantel",
+    "base": "8 operados en 2026 (Redgol)",
+    "dir": "↑",
+    "obj": "Más jugadores disponibles"
+   },
+   {
+    "area": "Cantera",
+    "k": "Minutos juveniles (corte 2007)",
+    "base": "103' en 2026 (nac. 2007+)",
+    "dir": "↑",
+    "obj": "Superar el escenario de 1.890' con margen"
+   }
+  ],
+  "concl": "Cada indicador tiene una línea de base, un responsable y un informe. La gerencia ve el proceso, no solo el resultado.",
+  "propuesta_club": {
+   "t": "Lo que hoy no está a la vista y OpenBase resuelve",
+   "items": [
+    "El informe de la secretaría técnica no pudo verificar qué GPS usa el club, su diccionario de métricas ni un microciclo estándar.",
+    "Propuesta: un único diccionario de carga y evaluación para Primera y formativas, en OpenBase.",
+    "Conexión con el área de inteligencia de datos del club (Francisco Toledo) y con la secretaría técnica (Javier Furwasser).",
+    "Una ficha por jugador con responsable, situación, exposición competitiva y próximos compromisos, con acceso restringido a lo médico."
+   ]
+  }
+ },
+ "c14": {
+  "titulo": "Plan de intervención y objetivos",
+  "fases": [
+   {
+    "f": "Antes de empezar",
+    "t": "Diciembre – enero",
+    "a": [
+     "Reunión con gerencia y área formativa",
+     "Cerrar perfiles del mercado",
+     "Planes individuales de vacaciones",
+     "OpenBase con plantel y juveniles cargados"
+    ]
+   },
+   {
+    "f": "Primeros 30 días",
+    "t": "Instalar",
+    "a": [
+     "Evaluación completa del plantel",
+     "Inicio de juego, presión alta y 4-1-4-1 instalados",
+     "Supercopa con microciclo de competición",
+     "Primeros juveniles integrados al microciclo"
+    ]
+   },
+   {
+    "f": "Días 30 a 90",
+    "t": "Consolidar",
+    "a": [
+     "Ataque posicional y defensas cerradas",
+     "Sudamericana: 1ª fase",
+     "Primer informe de indicadores a la gerencia",
+     "Ajuste del plantel con datos"
+    ]
+   },
+   {
+    "f": "Temporada",
+    "t": "Sostener",
+    "a": [
+     "Competir en Liga, Copa Chile, Supercopa y Sudamericana",
+     "Minutos Sub-20 por encima de la regla",
+     "Informe mensual de indicadores",
+     "Identidad reconocible en cada partido"
+    ]
+   }
+  ],
+  "objetivos": [
+   {
+    "t": "Deportivo",
+    "d": "Competir por todos los torneos que juega la UC en 2027."
+   },
+   {
+    "t": "Identidad",
+    "d": "Un equipo reconocible: protagonista, que juega en campo rival."
+   },
+   {
+    "t": "Cantera",
+    "d": "Juveniles como opción real del primer equipo, no por obligación."
+   },
+   {
+    "t": "Proceso",
+    "d": "Dejar en el club procesos, datos y una forma de trabajar que perdure."
+   }
+  ],
+  "cierre": "Venimos a reconstruir una identidad cruzada reconocible. Tenemos el modelo, la metodología, la plataforma y el equipo de trabajo para hacerlo junto al club.",
+  "concl": "No dependemos de un resultado: dejamos procesos y una forma de trabajar que perdura."
+ },
+ "videos": [
+  {
+   "g": "Metodología",
+   "t": "Metodología Integrada Estructural",
+   "v": "0bT2Wv8_Rdo"
+  },
+  {
+   "g": "Metodología",
+   "t": "Desarrollo conceptual de nuestra idea",
+   "v": "ttGk4H6FL20"
+  },
+  {
+   "g": "Metodología",
+   "t": "Pretemporada",
+   "v": "qcB9qLSU9QI"
+  },
+  {
+   "g": "Modelo",
+   "t": "Salida base 4-1",
+   "v": "PjaEKllybV0"
+  },
+  {
+   "g": "Modelo",
+   "t": "Arquero en la construcción",
+   "v": "84AwTdXAWaw"
+  },
+  {
+   "g": "Modelo",
+   "t": "Ataque posicional 3-2-2-3",
+   "v": "FY31idiM-XI"
+  },
+  {
+   "g": "Modelo",
+   "t": "Ataque posicional 2-3-2-3",
+   "v": "N7Vddqqbn7I"
+  },
+  {
+   "g": "Modelo",
+   "t": "Triángulo ofensivo",
+   "v": "s3A1Qw-fXiE"
+  },
+  {
+   "g": "Modelo",
+   "t": "Presión alta mano a mano",
+   "v": "pBcQQX9rBYM"
+  },
+  {
+   "g": "Modelo",
+   "t": "Recorrido defensivo 4-1-4-1",
+   "v": "uzWC-Truzo0"
+  },
+  {
+   "g": "Modelo",
+   "t": "Mejores posesiones 2024",
+   "v": "nwhgLNTwe_k"
+  },
+  {
+   "g": "Modelo",
+   "t": "Mejores goles 2024",
+   "v": "Hf2iBx9zVDU"
+  },
+  {
+   "g": "Entrenamiento",
+   "t": "Plan de partido",
+   "v": "FmmW6_ZYaSg"
+  },
+  {
+   "g": "Entrenamiento",
+   "t": "Resumen de sesión",
+   "v": "zfYT0NZn7U4"
+  },
+  {
+   "g": "Entrenamiento",
+   "t": "Objetivos cumplidos de la semana",
+   "v": "JimH9te95Ls"
+  },
+  {
+   "g": "Entrenamiento",
+   "t": "Análisis del rival",
+   "v": "JaynkNRW1TU"
+  }
+ ],
+ "fuentes": [
+  "Club Bolívar: Dossier futbolístico 2024 (Cuerpo Técnico Flavio Robatto) y flaviorobatto.com (trayectoria, temporadas 2024-2025).",
+  "SportData (@SportData87, sobre SofaScore), hilo del 16/12/2026.",
+  "Liga de Primera 2026, Libertadores, Copa Chile y Supercopa: Wikipedia (temporada 2026 de la UC) y prensa chilena.",
+  "Informe de equipo Wyscout, últimos 10 partidos oficiales (24 sep – 15 dic 2026, Liga y Copa Chile).",
+  "Salidas oficiales (15-dic-2026): Cruzados vía Emol, ESPN y Canal 9. Servín: @Cruzados (16-dic). Pavez: ADN / Redgol.",
+  "Giani y J. Martínez: La Tercera. Melo, Palavecino, Montes, Rossel: La Hora de King Kong (17-dic) y En Cancha (15-dic).",
+  "Calendario: ADN (pretemporada), BioBio / Wikipedia (Supercopa 2027), CONMEBOL (sorteo Sudamericana, 17-dic).",
+  "Regla Sub-20 2027 y tabla oficial de minutos Sub-21 2026: ANFP / club.",
+  "Ideario de Francisco Pérez Lázaro: cruzados.cl.",
+  "WHOOP: comunicados oficiales (PSG, 2-abr-2026; Al Nassr, 17-feb-2026) y developer.whoop.com.",
+  "Informe para la Secretaría Técnica Deportiva UC (17-dic-2026) y su anexo de datos: 30 fechas de Liga, minutos Sub-21, plantel y 74 referencias."
+ ]
+}

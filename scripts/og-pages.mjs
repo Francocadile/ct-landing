@@ -14,6 +14,13 @@ const PAGINAS = [
     descripcion: "Propuesta de trabajo: juego de posición, Metodología Integrada Estructural, cantera como primera opción y plan de los primeros 90 días.",
     imagen: "/img/og/og-universidad-catolica.jpg",
   },
+  {
+    ruta: "/uc-proyecto-deportivo-2027",
+    archivo: "uc-proyecto-deportivo-2027.html",
+    titulo: "Proyecto Deportivo Universidad Católica 2027 · Cuerpo Técnico Flavio Robatto",
+    descripcion: "Una identidad cruzada reconocible: protagonismo, juego de posición y cantera. Modelo de juego con el plantel de la UC, metodología, OpenBase y plan de pretemporada.",
+    imagen: "/img/og/og-uc-proyecto-deportivo-2027.jpg",
+  },
 ];
 
 const base = readFileSync("dist/index.html", "utf8");

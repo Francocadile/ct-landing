@@ -16,6 +16,7 @@ import AmericaCaliProyecto from "./pages/AmericaCaliProyecto.jsx";
 import JuniorProyecto from "./pages/JuniorProyecto.jsx";
 import AguilasDoradasProyecto from "./pages/AguilasDoradasProyecto.jsx";
 import UniversidadCatolicaProyecto from "./pages/UniversidadCatolicaProyecto.jsx";
+import UCProyectoDeportivo2027 from "./pages/UCProyectoDeportivo2027.jsx";
 import ManualModelo from "./pages/ManualModelo.jsx";
 import Protagonistas from "./pages/ElArteDeSerProtagonistas.jsx";
 import ModeloPage from "./pages/ModeloPage.jsx";
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/junior-proyecto-2026" element={<JuniorProyecto />} />
         <Route path="/aguilas-doradas-proyecto-2026" element={<AguilasDoradasProyecto />} />
         <Route path="/universidad-catolica-proyecto-2027" element={<UniversidadCatolicaProyecto />} />
+        <Route path="/uc-proyecto-deportivo-2027" element={<UCProyectoDeportivo2027 />} />
         <Route path="/modelo" element={<ModeloPage />} />
         <Route path="/cv" element={<CVPage />} />
         <Route path="/ejercicios" element={<EjerciciosPage />} />
