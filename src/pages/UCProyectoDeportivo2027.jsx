@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import C from "../data/ucProyectoDeportivo2027.json";
 import svgRueda from "../components/uc2027/identidad_rueda.svg?raw";
-import svgMie from "../components/uc2027/mie_ciclo.svg?raw";
 import svgHub from "../components/uc2027/openbase_hub.svg?raw";
 import svgRuta from "../components/uc2027/hoja_ruta.svg?raw";
 import RendimientoVivo from "../components/uc2027/RendimientoVivo.jsx";
@@ -545,10 +544,22 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 09 */}
       <Seccion id="c9" titulo={c9.titulo} sub="Metodología Integrada Estructural: el juego es el medio y el fin del entrenamiento. Cada día tiene una orientación y todas las tareas son del modelo." concl={c9.ciclo.uc} gris>
-        <div className="grid md:grid-cols-2 gap-10 items-center">
-          <Svg src={svgMie} className="max-w-md mx-auto w-full" />
-          <div className="grid grid-cols-2 gap-3">{c9.tareas.slice(0, 2).map((t) => <Video key={t.v} id={t.v} titulo={t.t} />)}</div>
+        <div className="grid lg:grid-cols-[minmax(220px,1fr)_3fr] gap-3 items-stretch">
+          <div className="rounded-xl p-5 text-white flex flex-col justify-center" style={{ background: NAVY }}>
+            <div className="text-[11px] font-extrabold tracking-[.18em]" style={{ color: "#93C5FD" }}>LA RAÍZ</div>
+            <div style={{ ...H, fontSize: 30, lineHeight: 1 }} className="mt-1">Modelo de juego</div>
+            <p className="text-[13px] mt-2 leading-snug" style={{ color: "rgba(255,255,255,.85)" }}>Metodología Integrada Estructural: sistema operativo que combina principios tácticos y métodos físicos para construir el modelo de juego. El juego es el medio y el fin.</p>
+          </div>
+          <div className="grid sm:grid-cols-5 gap-2">{[["Estimular", "Aplicamos estímulos a través del juego y las tareas."], ["Medir", "Recolectamos datos objetivos y subjetivos del jugador."], ["Analizar", "Interpretamos la información según el modelo, el contexto y el objetivo."], ["Ajustar", "Tomamos decisiones y modificamos lo que sea necesario."], ["Mejorar", "Buscamos la mejor versión del jugador y del equipo, de forma sostenible."]].map(([t, d], i) => (
+            <div key={t} className="relative rounded-xl bg-white p-4" style={{ borderTop: `5px solid ${[B2, B1, B1, NAVY, RED][i]}` }}>
+              <div style={{ ...H, color: B2, fontSize: 28, lineHeight: 1 }}>{i + 1}</div>
+              <div style={{ ...H, color: NAVY, fontSize: 20 }} className="mt-1">{t}</div>
+              <p className="text-[12.5px] mt-1 leading-snug">{d}</p>
+              {i < 4 && <span className="hidden sm:block absolute -right-2 top-1/2 -translate-y-1/2 z-10 font-extrabold" style={{ color: B2, fontSize: 18 }}>›</span>}
+            </div>
+          ))}</div>
         </div>
+        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>Un ciclo continuo: lo que mejora vuelve al modelo y empieza otra vez.</p>
         <Sub>La orientación de cada día</Sub>
         <p className="text-sm max-w-3xl" style={{ color: "rgba(20,33,61,.75)" }}>{c9.orientaciones.intro}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
