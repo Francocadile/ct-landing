@@ -18,16 +18,16 @@ const B1 = "#20609F", B2 = "#368DD7", B3 = "#A3D2FF", RED = "#E2101B", NAVY = "#
 const H = { fontFamily: "'Barlow Condensed', sans-serif", textTransform: "uppercase", fontWeight: 700 };
 
 const CAPS = [
-  ["nosotros", "", "Cuerpo técnico"], ["c1", "01", "Diagnóstico"], ["c2", "02", "Conservar y cambiar"], ["c3", "03", "Identidad"],
+  ["ct", "", "Cuerpo técnico"], ["c1", "01", "Diagnóstico"], ["c2", "02", "Conservar y cambiar"], ["c3", "03", "Identidad"],
   ["c4", "04", "Modelo de juego"], ["c5", "05", "Evaluación"], ["c6", "06", "Plantel 2027"], ["c7", "07", "Refuerzos"],
-  ["c8", "08", "Estructuras"], ["c9", "09", "Metodología"], ["c10", "10", "Pretemporada"], ["c11", "11", "Juveniles"],
-  ["c12", "12", "Cultura"], ["c13", "13", "Rendimiento"], ["c14", "14", "Plan y objetivos"], ["videos", "▶", "Videos"],
+  ["c8", "08", "Alineaciones"], ["c9", "09", "Metodología"], ["c10", "10", "Pretemporada"], ["c11", "11", "Juveniles"],
+  ["c12", "12", "Cultura"], ["c13", "13", "Rendimiento"], ["c14", "14", "Objetivos"],
 ];
 const CAPF = {
   c1: [1, "Diagnóstico deportivo de Universidad Católica"], c2: [2, "Qué conservaríamos y qué cambiaríamos"], c3: [3, "Identidad futbolística propuesta"],
   c4: [4, "Modelo de juego aplicado a Católica"], c5: [5, "Evaluación individual del plantel"], c6: [6, "Conformación del plantel 2027"],
   c7: [7, "Perfiles de refuerzos prioritarios"], c8: [8, "Estructuras tácticas y posibles alineaciones"], c9: [9, "Metodología de entrenamiento"],
-  partido: [9, null, "Ciclo de partido"], c10: [10, "Planificación de la pretemporada"], c11: [11, "Desarrollo e integración de juveniles"],
+c10: [10, "Planificación de la pretemporada"], c11: [11, "Desarrollo e integración de juveniles"],
   c12: [12, "Gestión humana y cultura competitiva"], c13: [13, "Indicadores de rendimiento"], c14: [14, "Plan de intervención y objetivos"],
 };
 
@@ -243,555 +243,345 @@ function useReveal() {
   }, []);
 }
 
+/* ---------- bloques que replican el PDF ---------- */
+const Sub = ({ children }) => <h3 className="mt-10 mb-3" style={{ ...H, color: NAVY, fontSize: 18, letterSpacing: ".06em" }}>{children}</h3>;
+const Card = ({ children, className = "", style = {} }) => <div className={`rounded-xl bg-white p-4 ${className}`} style={{ border: "1px solid #D6E2EF", ...style }}>{children}</div>;
+const Shot = ({ f, t, className = "" }) => (
+  <figure className={className}><img src={`${IMG}/${f}`} alt={`OpenBase · ${t}`} className="w-full rounded-xl border shadow-md" style={{ borderColor: "#D6E2EF" }} loading="lazy" />
+    <figcaption className="text-xs mt-1.5 font-semibold" style={{ color: B1 }}>OpenBase · {t}</figcaption></figure>
+);
+const Tabla = ({ head, rows }) => (
+  <div className="overflow-x-auto rounded-xl bg-white" style={{ border: "1px solid #D6E2EF" }}>
+    <table className="w-full text-sm">
+      <thead><tr>{head.map((h) => <th key={h} className="text-left px-3 py-2 border-b-2" style={{ ...H, color: B1, fontSize: 13, letterSpacing: ".08em", borderColor: B1 }}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i} className="border-b" style={{ borderColor: "#E1E9F2" }}>{r.map((c, k) => <td key={k} className="px-3 py-2 align-top">{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+);
+const EC = { Sigue: ["#DCFCE7", "#15803D"], Llega: ["#DBEAFE", B1], "Sin definir": ["#FEF3C7", "#B45309"] };
+const ORI = [["Estructura", "Juego en espacios amplios, 11 vs 11: el modelo en su forma real."], ["Fuerza", "Duelos y espacios reducidos, más gimnasio por grupos: fuerza aplicada al juego."], ["Velocidad", "Acciones cortas e intensas, sprints y balón parado."], ["Activación", "Víspera del partido: poco volumen, mucha precisión y plan de partido."], ["Recuperación", "Los que jugaron regeneran; los que no jugaron compensan la carga."]];
+
+function DiaPre({ d }) {
+  if (d.o === "Libre") return <div className="rounded-lg p-2.5 text-center" style={{ background: "#F1F5F9" }}><div style={{ ...H, fontSize: 14 }}>{d.d}</div><div style={{ ...H, color: "#94A3B8" }} className="mt-2">Libre</div></div>;
+  const bg = d.o === "Oficial" ? "#FEF2F2" : d.o === "Amistoso" ? "#F5F3FF" : "#fff";
+  return (
+    <div className="rounded-lg p-2.5" style={{ background: bg, border: "1px solid #D6E2EF", borderTop: d.conc ? "5px solid #F5B700" : "1px solid #D6E2EF" }}>
+      <div className="flex items-center gap-1.5 flex-wrap"><span style={{ ...H, fontSize: 14 }}>{d.d}</span>{d.turnos === 2 && <span className="text-[9px] font-extrabold px-1 rounded" style={{ background: "#E2E8F0" }}>2 TURNOS</span>}</div>
+      <div className="mt-1"><Tag o={d.o} /></div>
+      <div className="text-[11.5px] leading-snug mt-1">{d.t !== d.o ? d.t : ""}</div>
+      {d.pm && <div className="text-[11px] mt-1" style={{ color: "#475569" }}><b>Tarde:</b> {d.pm}</div>}
+    </div>
+  );
+}
+
 export default function UCProyectoDeportivo2027() {
-  useReveal();
   useFonts();
+  useReveal();
   useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
-  const [fase, setFase] = useState(0);
   const [tercio, setTercio] = useState("recuperaciones");
-  const [grupoVid, setGrupoVid] = useState("Todos");
-  const [modulo, setModulo] = useState(0);
   const { meta: M, nosotros: NS, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14 } = C;
-  const wy = c1.wyscout;
-  const f = c4.fases[fase];
+  const wy = c1.wyscout, AG = NS.aguilas, AR = c13.area;
+  const ej = c9.ciclo.rivales.find((r) => r.r === "Atlético Nacional");
 
   return (
     <div style={{ fontFamily: "'Montserrat', sans-serif", color: NAVY, background: "#fff" }}>
-      {/* HERO */}
+      {/* PORTADA */}
       <header className="relative min-h-[92vh] flex items-end overflow-hidden">
         <img src={`${IMG}/claro_arena_aerea.jpg`} alt="Claro Arena" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(20,47,92,.96) 0%, rgba(32,96,159,.85) 50%, rgba(32,96,159,.2) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(20,47,92,.97) 0%, rgba(32,96,159,.88) 55%, rgba(32,96,159,.25) 100%)" }} />
         <div className="absolute left-0 right-0 bottom-0 h-2" style={{ background: RED }} />
+        <img src="/img/flavio/flavio-hero-pizarra.webp" alt="Flavio Robatto" className="hidden lg:block absolute right-[6%] bottom-2 h-[86%] object-contain" />
         <div className="relative max-w-6xl mx-auto px-5 pb-20 pt-28 w-full text-white">
-          <img src={ESCUDO} alt="Universidad Católica" className="h-24 md:h-32" />
+          <img src={ESCUDO} alt="Universidad Católica" className="h-28 md:h-40" />
           <div className="mt-8" style={{ ...H, color: B3, letterSpacing: ".24em", fontWeight: 600 }}>{M.club}</div>
           <h1 style={{ ...H, fontSize: "clamp(54px,9vw,112px)", lineHeight: .86 }} className="mt-2">Proyecto<br />Deportivo 2027</h1>
           <p className="mt-6 max-w-2xl" style={{ ...H, textTransform: "none", fontWeight: 600, fontSize: "clamp(20px,2.4vw,28px)", lineHeight: 1.15 }}>{M.lema}</p>
-          <p className="mt-6 text-white/85 max-w-xl text-[15px]">{M.bajada}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#nosotros" className="px-5 py-3 rounded-full font-semibold text-sm" style={{ background: "#fff", color: B1 }}>Recorrer el proyecto</a>
-            <a href="#videos" className="px-5 py-3 rounded-full font-semibold text-sm border border-white/60 text-white">Ver cómo trabajamos</a>
-          </div>
+          <div className="mt-8" style={{ ...H, fontSize: 20, letterSpacing: ".06em" }}>Cuerpo Técnico Flavio Robatto</div>
         </div>
-        <img src="/img/flavio/flavio-hero-pizarra.webp" alt="Flavio Robatto" className="hidden lg:block absolute right-[6%] bottom-2 h-[82%] object-contain" />
         <span className="absolute right-4 bottom-4 text-[10px] text-white/70">Foto: Beto Comunicaciones, CC BY-SA 4.0</span>
       </header>
 
-      {/* NAV DE CAPÍTULOS */}
+      {/* NAV */}
       <nav className="sticky top-16 z-30 bg-white/95 backdrop-blur border-b" style={{ borderColor: "#D6E2EF" }}>
         <div className="max-w-6xl mx-auto px-3 flex items-center gap-1 overflow-x-auto py-2">
           <img src={ESCUDO} alt="" className="h-7 mr-2 shrink-0" />
           {CAPS.map(([id, n, t]) => (
-            <a key={id} href={`#${id}`} className="shrink-0 px-2.5 py-1 rounded-full text-[12px] hover:bg-[#EEF4FA] whitespace-nowrap" style={{ color: B1 }}>
-              <span style={{ ...H, color: B2, marginRight: 4 }}>{n}</span>{t}
-            </a>
+            <a key={id} href={`#${id}`} className="shrink-0 px-2.5 py-1 rounded-full text-[12px] hover:bg-[#EEF4FA] whitespace-nowrap" style={{ color: B1 }}><span style={{ ...H, color: B2, marginRight: 4 }}>{n}</span>{t}</a>
           ))}
         </div>
       </nav>
 
-      {/* 00 NOSOTROS */}
-      <Seccion id="nosotros" num="00 · Nosotros" titulo={NS.titulo} sub={NS.intro} concl={NS.concl}>
-        <Kpis items={NS.kpis} />
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-8">
-          {NS.staff.map((s) => (
-            <div key={s.n} className="text-center">
-              <img src={`${IMG}/staff-${{ "Flavio Robatto": "flavio-robatto", "Diego Fernández": "diego-fernandez", "Sandro Domínguez": "sandro-domingez", "Franco Cadile": "franco-cadile", "Gabriel González": "gabriel-gonzalez" }[s.n]}.jpg`} alt={s.n} className="w-full aspect-square object-cover object-top rounded-xl" style={{ background: LIGHT }} />
-              <div className="mt-2" style={{ ...H, fontSize: 18 }}>{s.n}</div>
-              <div className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>{s.r}</div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-12 rounded-2xl overflow-hidden" style={{ background: NAVY }}>
-          <div className="grid lg:grid-cols-2">
-            <div className="p-6 md:p-8 text-white">
-              <div style={{ ...H, color: B3, letterSpacing: ".16em", fontSize: 13, fontWeight: 600 }}>{NS.aguilas.t}</div>
-              <div className="flex items-baseline gap-3 mt-3"><span style={{ ...H, fontSize: 72, lineHeight: .85 }}>5º</span><span style={{ ...H, fontSize: 24, lineHeight: 1 }}>{NS.aguilas.cies.t}</span></div>
-              <p className="text-xs text-white/60 mt-2">{NS.aguilas.cies.s}</p>
-              <div className="mt-5 space-y-2">
-                {NS.aguilas.cies.rank.map((r) => (
-                  <div key={r.c} className="flex items-center gap-3">
-                    <span className="w-40 text-[13px]" style={{ fontWeight: r.nos ? 700 : 400, color: r.nos ? B3 : "#fff" }}>{r.c}</span>
-                    <div className="flex-1 h-2.5 rounded-full bg-white/10"><div className="h-full rounded-full" style={{ width: `${((r.v - 9) / 3.3) * 100}%`, background: r.nos ? B3 : "rgba(255,255,255,.35)" }} /></div>
-                    <span className="w-14 text-right text-sm" style={{ ...H }}>{String(r.v).replace(".", ",")}%</span>
-                  </div>
-                ))}
-              </div>
-              <div className="grid grid-cols-3 gap-2 mt-6">
-                {NS.aguilas.liga.map((k) => (
-                  <div key={k.l} className="rounded-lg p-3" style={{ background: "rgba(255,255,255,.07)" }}>
-                    <div style={{ ...H, color: B3, fontSize: 26, lineHeight: 1 }}>{k.r}</div><div className="text-[12px] font-semibold">{k.l}</div><div className="text-[11px] text-white/60">{k.v}</div>
-                  </div>
-                ))}
-              </div>
-              <p className="text-[11px] text-white/55 mt-3">{NS.aguilas.liga_fuente} {NS.aguilas.nota}</p>
-            </div>
-            <div className="p-4 md:p-6 flex items-center"><div className="w-full"><Video id={NS.aguilas.video} titulo="Águilas Doradas 2026-II" /></div></div>
-          </div>
-        </div>
-        <div className="grid md:grid-cols-2 gap-8 mt-12">
+      {/* ÍNDICE */}
+      <section className="py-14 md:py-20">
+        <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-10">
           <div>
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Club Bolívar 2024–2025</h3>
-            <div className="grid grid-cols-2 gap-3 mt-3">
-              {NS.bolivar.map((b) => (
-                <div key={b.t} className="rounded-xl p-4" style={{ background: LIGHT }}>
-                  <div className="flex items-baseline justify-between"><span style={{ ...H, color: B1, fontSize: 30 }}>{b.t}</span><span style={{ ...H, color: RED, fontSize: 26 }}>{b.ef}</span></div>
-                  <div className="text-sm mt-1">{b.pj} PJ · {b.g}G {b.e}E {b.p}P · {b.gf}-{b.gc}</div>
-                  <div className="text-xs mt-2" style={{ color: "rgba(20,33,61,.7)" }}>{b.nota}</div>
-                </div>
-              ))}
+            <img src={ESCUDO} alt="" className="h-36" />
+            <h2 className="mt-6" style={{ ...H, color: B1, fontSize: 52, lineHeight: .9 }}>Índice</h2>
+            <div className="mt-5 pl-4" style={{ borderLeft: `6px solid ${RED}` }}>
+              <div style={{ ...H, color: RED, letterSpacing: ".14em", fontSize: 14 }}>Nuestra identidad</div>
+              <div style={{ ...H, fontSize: 26, lineHeight: 1.05 }}>{C.identidad.idea}</div>
             </div>
-            <Lista className="mt-5" items={NS.logros} />
+            <p className="text-sm mt-3" style={{ color: "rgba(20,33,61,.7)" }}>Cada capítulo muestra cómo la construimos.</p>
           </div>
-          <div>
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Cómo juegan nuestros equipos</h3>
-            <div className="mt-3 space-y-3">
-              {NS.sportdata.map((r) => (
-                <div key={r.l} className="rounded-xl p-4 border" style={{ borderColor: "#D6E2EF" }}>
-                  <div className="text-[13px]">{r.l}</div>
-                  <div className="flex items-baseline gap-3 mt-1"><span style={{ ...H, color: B1, fontSize: 30 }}>{r.nos}</span><span className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>mediana {r.med} · {r.lect}</span></div>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs mt-3" style={{ color: "rgba(20,33,61,.6)" }}>{NS.sportdata_fuente}</p>
-            
-          </div>
-        </div>
-      </Seccion>
-
-      {/* CAMPEONES */}
-      <section className="relative overflow-hidden" style={{ background: NAVY }}>
-        <div className="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
-          <img src={`${IMG}/campeones.jpg`} alt="Cuerpo técnico campeón con Bolívar" className="w-full rounded-2xl shadow-2xl" />
-          <div className="text-white">
-            <div style={{ ...H, color: B3, letterSpacing: ".2em", fontWeight: 600, fontSize: 14 }}>Lo que hicimos</div>
-            <h2 style={{ ...H, fontSize: "clamp(38px,5vw,62px)", lineHeight: .92 }} className="mt-2">Ya sabemos lo que es levantar una copa juntos</h2>
-            <p className="mt-5 text-white/85 text-[16px] leading-relaxed">Bolívar 2024: campeón del Clausura y campeón absoluto del fútbol boliviano, con 111 goles en 49 partidos. Campeones del Torneo de Verano 2025.</p>
-            <div className="mt-8 pl-5" style={{ borderLeft: `6px solid ${RED}` }}>
-              <div style={{ ...H, color: B3, letterSpacing: ".2em", fontWeight: 600, fontSize: 14 }}>Lo que venimos a buscar</div>
-              <p className="mt-1" style={{ ...H, textTransform: "none", fontSize: 26, fontWeight: 600, lineHeight: 1.15 }}>Con el mismo grupo de trabajo, una UC reconocible que compita por todo lo que juega.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* 01 DIAGNÓSTICO */}
-      <Seccion id="c1" num="01 · Diagnóstico" titulo={c1.titulo} sub={c1.sub} concl={c1.concl} gris>
-        <Kpis items={c1.kpis} />
-        <h3 className="mt-10 mb-3" style={{ ...H, color: B1, fontSize: 24 }}>La temporada 2026 de la UC, en datos reales</h3>
-        <DatosUC inicial="liga" tabs={["liga", "plantel"]} />
-        <div className="grid md:grid-cols-2 gap-8 mt-10">
-          <div>
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Temporada 2026</h3>
-            <div className="mt-3 divide-y" style={{ borderColor: "#D6E2EF" }}>
-              {c1.competencias.map((r) => (
-                <div key={r.c} className="py-2.5 flex gap-4"><span className="w-44 shrink-0" style={{ ...H, fontSize: 16 }}>{r.c}</span><span className="text-sm">{r.r}</span></div>
-              ))}
-            </div>
-            <h3 className="mt-8" style={{ ...H, color: B1, fontSize: 22 }}>Goles vs. goles esperados</h3>
-            <div className="mt-3"><Barra label="xG generado" v={19.2} max={20} txt="19,2" col={B2} /><Barra label="Goles" v={13} max={20} txt="13" /></div>
-            <h3 className="mt-6" style={{ ...H, color: B1, fontSize: 22 }}>Tiros por origen (149)</h3>
-            <div className="mt-3">{wy.origen.map((o) => <Barra key={o.l} label={o.l} v={o.tiros} max={80} txt={`${o.tiros} · ${o.goles}G`} />)}</div>
-          </div>
-          <div>
-            <div className="flex gap-2">
-              {["recuperaciones", "perdidas"].map((k) => (
-                <button key={k} onClick={() => setTercio(k)} className="px-4 py-1.5 rounded-full text-sm font-semibold" style={{ background: tercio === k ? (k === "perdidas" ? RED : B1) : "#fff", color: tercio === k ? "#fff" : NAVY }}>
-                  {k === "perdidas" ? "Dónde pierde" : "Dónde recupera"}
-                </button>
-              ))}
-            </div>
-            <div className="mt-4 rounded-xl overflow-hidden flex flex-col" style={{ height: 300, background: "#2F8A4E" }}>
-              {[["rival", "Campo rival"], ["medio", "Zona media"], ["propio", "Campo propio"]].map(([k, t]) => {
-                const v = wy[tercio][k], col = tercio === "perdidas" ? "226,16,27" : "54,141,215";
-                return (
-                  <div key={k} className="flex-1 flex items-center justify-between px-6 border-b border-white/30" style={{ background: `rgba(${col},${0.15 + v / 60})` }}>
-                    <span className="text-white text-sm font-semibold">{t}</span><span className="text-white" style={{ ...H, fontSize: 34 }}>{String(v).replace(".", ",")}%</span>
-                  </div>
-                );
-              })}
-            </div>
-            <h3 className="mt-8" style={{ ...H, color: B1, fontSize: 22 }}>Estructuras utilizadas</h3>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead><tr style={{ ...H, color: B1, fontSize: 13, letterSpacing: ".08em" }}>{["Sistema", "Uso", "Res.", "xG", "Pos.", "PPDA"].map((t) => <th key={t} className="text-left py-1.5 border-b-2" style={{ borderColor: B1 }}>{t}</th>)}</tr></thead>
-                <tbody>{wy.sistemas.map((s) => <tr key={s.s} className="border-b" style={{ borderColor: "#D6E2EF" }}><td className="py-2" style={{ ...H, color: B1, fontSize: 18 }}>{s.s}</td><td>{s.uso}%</td><td>{s.res}</td><td>{s.xg}</td><td>{s.pos}</td><td>{s.ppda}</td></tr>)}</tbody>
-              </table>
-            </div>
-            <Lista className="mt-6" items={c1.lecturas} />
-          </div>
-        </div>
-        <figure className="mt-10">
-          <img src={`${IMG}/complejo_canchas.jpg`} alt="Complejo San Carlos de Apoquindo" className="w-full h-72 object-cover rounded-xl" />
-          <figcaption className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>Canchas del complejo San Carlos de Apoquindo. Foto: Edimartin12, CC BY 4.0. {c1.infra}</figcaption>
-        </figure>
-      </Seccion>
-
-      {/* 02 */}
-      <Seccion id="c2" num="02 · Transformación" titulo={c2.titulo} sub={c2.sub} concl={c2.concl}>
-        <div className="grid md:grid-cols-2 gap-6">
-          {[["Conservaríamos", c2.conservar, "#15803D", "#E8F5EC"], ["Cambiaríamos", c2.cambiar, RED, "#FDECEC"]].map(([t, items, col, bg]) => (
-            <div key={t}>
-              <div className="rounded-lg px-4 py-2.5" style={{ background: bg, ...H, color: col, fontSize: 22 }}>{t}</div>
-              <div className="divide-y" style={{ borderColor: "#E1E9F2" }}>{items.map((x) => <div key={x.t} className="py-3"><div style={{ ...H, color: col, fontSize: 18 }}>{x.t}</div><div className="text-sm">{x.d}</div></div>)}</div>
-            </div>
-          ))}
-        </div>
-      </Seccion>
-      {/* 03 */}
-      <Seccion id="c3" num="03 · Identidad" titulo={c3.titulo} concl={c3.concl} gris>
-        <div className="rounded-2xl p-6 md:p-8 mb-10 text-white" style={{ background: NAVY }}>
-          <div style={{ ...H, color: RED, letterSpacing: ".2em", fontSize: 14 }}>{C.identidad.titulo}</div>
-          <div style={{ ...H, fontSize: "clamp(28px,4vw,44px)", lineHeight: 1 }} className="mt-1">{C.identidad.idea}</div>
-          <div style={{ ...H, color: B3, fontSize: 16, letterSpacing: ".12em" }} className="mt-6">Cómo la logramos</div>
-          <div className="grid grid-cols-2 md:grid-cols-7 gap-2 mt-2">
-            {C.identidad.como.map((x) => (
-              <a key={x.c} href={`#c${x.c.slice(0, 2).replace(/^0/, "")}`} className="rounded-lg p-3 transition hover:-translate-y-0.5" style={{ background: "rgba(255,255,255,.08)" }}>
-                <div style={{ ...H, color: B3, fontSize: 14 }}>Cap. {x.c}</div><div className="text-[13px] font-semibold leading-tight mt-0.5">{x.t}</div>
+          <div className="md:col-span-2 grid sm:grid-cols-2 gap-x-8">
+            {Object.entries(CAPF).filter(([, v]) => v[1]).map(([id, [n, t]]) => (
+              <a key={id} href={`#${id}`} className="flex gap-3 items-baseline py-2.5 border-b hover:bg-[#F8FAFC]" style={{ borderColor: "#E1E9F2" }}>
+                <span style={{ ...H, color: B2, fontSize: 24, width: 34 }}>{String(n).padStart(2, "0")}</span><span style={{ ...H, fontSize: 18 }}>{t}</span>
               </a>
             ))}
           </div>
         </div>
-        <div className="grid md:grid-cols-5 gap-8 items-center mb-10">
-          <div className="md:col-span-2"><Svg src={svgRueda} /></div>
-          <div className="md:col-span-3">
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Idea madre</h3>
-            <p className="mt-2 text-[17px] leading-relaxed">{c3.idea_madre}</p>
-            <blockquote className="mt-6 pl-5" style={{ borderLeft: `6px solid ${RED}` }}>
-              <p style={{ ...H, textTransform: "none", color: B1, fontSize: 30, fontWeight: 600, lineHeight: 1.1 }}>“{c3.cita}”</p>
-              <footer className="text-sm mt-2" style={{ color: "rgba(20,33,61,.6)" }}>Flavio Robatto</footer>
-            </blockquote>
+      </section>
+
+      {/* CUERPO TÉCNICO */}
+      <section id="ct" className="scroll-mt-32 py-14 md:py-20" style={{ background: LIGHT }}>
+        <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-8">
+          <div>
+            <img src="/img/flavio/flavio-hero.jpg" alt="Flavio Robatto" className="w-full aspect-[4/5] object-cover rounded-2xl" style={{ objectPosition: "42% center" }} />
+            <div className="mt-3" style={{ ...H, color: B1, fontSize: 28 }}>Flavio Robatto</div><div className="text-sm" style={{ color: "rgba(20,33,61,.6)" }}>Director técnico</div>
           </div>
-          <div className="md:col-span-2 rounded-xl bg-white p-5">
-            <h3 style={{ ...H, color: B1, fontSize: 20 }}>Nuestras convicciones</h3>
-            <Lista className="mt-3" items={c3.frases} />
-            <p className="text-sm mt-4">{c3.uc}</p>
+          <div className="md:col-span-2">
+            <h2 style={{ ...H, color: B1, fontSize: "clamp(34px,5vw,56px)", lineHeight: .95 }}>Cuerpo técnico</h2>
+            <p className="mt-2" style={{ color: "rgba(20,33,61,.72)" }}>Lo que un club necesita saber de nosotros.</p>
+            <div className="grid sm:grid-cols-2 gap-x-6 mt-5">
+              {NS.saber.map((x) => <div key={x.t} className="flex gap-3 py-2.5 border-b" style={{ borderColor: "#D6E2EF" }}><span className="w-28 shrink-0" style={{ ...H, color: B1, fontSize: 15 }}>{x.t}</span><span className="text-sm">{x.d}</span></div>)}
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+              {NS.staff.slice(1).map((s) => (
+                <div key={s.n} className="text-center">
+                  <img src={`${IMG}/staff-${{ "Diego Fernández": "diego-fernandez", "Sandro Domínguez": "sandro-domingez", "Franco Cadile": "franco-cadile", "Gabriel González": "gabriel-gonzalez" }[s.n]}.jpg`} alt={s.n} className="w-full aspect-square object-cover object-top rounded-xl bg-white" />
+                  <div className="mt-2" style={{ ...H, fontSize: 15 }}>{s.n}</div><div className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>{s.r}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-10">
-          {c3.pilares.map((p, i) => (
-            <div key={p.t} className="rounded-xl bg-white p-4">
-              <div style={{ ...H, color: B3, fontSize: 48, lineHeight: .8, fontWeight: 800 }}>{i + 1}</div>
-              <div className="mt-2" style={{ ...H, fontSize: 17 }}>{p.t}</div>
-              <p className="text-[13px] mt-1">{p.d}</p>
+      </section>
+
+      {/* LO QUE HICIMOS */}
+      <section className="py-14 md:py-20 text-white" style={{ background: NAVY }}>
+        <div className="max-w-6xl mx-auto px-5">
+          <div style={{ ...H, color: B3, letterSpacing: ".2em", fontSize: 14 }}>Lo que hicimos</div>
+          <h2 style={{ ...H, fontSize: "clamp(34px,5vw,56px)", lineHeight: .95 }}>Resultados que nos respaldan</h2>
+          <div className="grid md:grid-cols-2 gap-10 mt-8">
+            <div>
+              <div style={{ ...H, color: B3, fontSize: 26 }}>Bolívar · campeones 2024</div>
+              <div className="grid grid-cols-2 gap-5 mt-4">{NS.bolivar_kpis.map((k) => <div key={k.l} className="pt-2" style={{ borderTop: `5px solid ${RED}` }}><div style={{ ...H, fontSize: 54, lineHeight: 1 }}>{k.v}</div><div className="text-sm" style={{ color: B3 }}>{k.l}</div></div>)}</div>
+              <p className="text-sm text-white/75 mt-5">{NS.bolivar_nota}</p>
             </div>
+            <div className="md:pl-8 md:border-l border-white/20">
+              <div style={{ ...H, color: B3, fontSize: 26 }}>Águilas Doradas 2026-II</div>
+              <div style={{ ...H, fontSize: 22 }} className="mt-1 mb-4">{AG.cies.t}</div>
+              {AG.cies.rank.map((r) => (
+                <div key={r.c} className="flex items-center gap-3 mb-2">
+                  <span className="w-40 text-sm" style={{ fontWeight: r.nos ? 800 : 500 }}>{r.c}</span>
+                  <div className="flex-1 h-3 rounded bg-white/10"><div className="h-full rounded" style={{ width: `${((r.v - 9) / 3.3) * 100}%`, background: r.nos ? RED : "rgba(255,255,255,.45)" }} /></div>
+                  <span style={{ ...H, width: 54 }}>{String(r.v).replace(".", ",")}%</span>
+                </div>
+              ))}
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-5">{AG.liga.map((k) => <div key={k.l} className="text-center"><div style={{ ...H, color: B3, fontSize: 28 }}>{k.r}</div><div className="text-[11px]">{k.l}</div></div>)}</div>
+              <p className="text-xs text-white/60 mt-2 text-center">Puesto en la Liga BetPlay 2026-II entre 20 equipos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 01 */}
+      <Seccion id="c1" titulo={c1.titulo} sub="Temporada 2026 en números y cómo jugó el equipo en sus últimos 10 partidos." concl={c1.concl} gris>
+        <Kpis items={c1.kpis} />
+        <div className="grid md:grid-cols-2 gap-8 mt-8">
+          <div>
+            <Sub>Competencias 2026</Sub>
+            <div className="divide-y" style={{ borderColor: "#D6E2EF" }}>{c1.competencias.map((r) => <div key={r.c} className="py-2.5 flex gap-4"><span className="w-44 shrink-0" style={{ ...H, fontSize: 16 }}>{r.c}</span><span className="text-sm">{r.r}</span></div>)}</div>
+          </div>
+          <div>
+            <Sub>Últimos 10 partidos</Sub>
+            <div className="flex gap-6 items-center"><div className="text-center"><div style={{ ...H, color: B2, fontSize: 44 }}>19,2</div><div className="text-xs">xG generado</div><div style={{ ...H, color: B1, fontSize: 44 }}>13</div><div className="text-xs">goles</div></div>
+              <div className="flex-1">
+                <div className="flex gap-2">{["recuperaciones", "perdidas"].map((k) => <button key={k} onClick={() => setTercio(k)} className="px-3 py-1 rounded-full text-xs font-semibold" style={{ background: tercio === k ? (k === "perdidas" ? RED : B1) : "#fff", color: tercio === k ? "#fff" : NAVY }}>{k === "perdidas" ? "Dónde pierde" : "Dónde recupera"}</button>)}</div>
+                <div className="flex rounded-lg overflow-hidden mt-3">{[["propio", "Campo propio", .5], ["medio", "Zona media", .75], ["rival", "Campo rival", 1]].map(([k, t, o]) => <div key={k} className="text-center text-white py-3" style={{ flex: Math.max(wy[tercio][k], 10), background: tercio === "perdidas" ? RED : B1, opacity: o }}><div style={{ ...H, fontSize: 24 }}>{String(wy[tercio][k]).replace(".", ",")}%</div><div className="text-[10px]">{t}</div></div>)}</div>
+              </div>
+            </div>
+            <p className="text-sm mt-3">Tres estructuras distintas en 10 partidos: 4-1-4-1, 4-3-3 y 4-4-2.</p>
+          </div>
+        </div>
+        <Sub>La temporada 2026 de la UC, partido a partido · interactivo</Sub>
+        <DatosUC inicial="liga" tabs={["liga", "plantel"]} />
+      </Seccion>
+
+      {/* 02 */}
+      <Seccion id="c2" titulo={c2.titulo} sub={c2.sub} concl={c2.concl}>
+        <div className="grid md:grid-cols-2 gap-6">
+          {[["Conservaríamos", c2.conservar, "#15803D", "#E8F5EC"], ["Cambiaríamos", c2.cambiar, RED, "#FDECEC"]].map(([t, items, col, bg]) => (
+            <div key={t}><div className="rounded-lg px-4 py-2.5" style={{ background: bg, ...H, color: col, fontSize: 22 }}>{t}</div>
+              <div className="divide-y" style={{ borderColor: "#E1E9F2" }}>{items.map((x) => <div key={x.t} className="py-3"><div style={{ ...H, color: col, fontSize: 18 }}>{x.t}</div><div className="text-sm">{x.d}</div></div>)}</div></div>
           ))}
         </div>
       </Seccion>
 
-      {/* 04 MODELO */}
-      <Seccion id="c4" num="04 · Modelo de juego" titulo={c4.titulo} sub={c4.sub} concl={c4.concl}>
-        <PizarraUC data={c4.pizarra} />
-        <h3 className="mt-12" style={{ ...H, color: B1, fontSize: 22 }}>Cada fase, en video</h3>
-        <div className="flex flex-wrap gap-2 mt-3">
-          {c4.fases.map((x, i) => (
-            <button key={x.f} onClick={() => setFase(i)} className="px-4 py-2 rounded-full text-sm font-semibold border transition" style={{ background: fase === i ? B1 : "#fff", color: fase === i ? "#fff" : B1, borderColor: B1 }}>{x.f}</button>
-          ))}
-        </div>
-        <div className="grid md:grid-cols-2 gap-8 mt-6">
+      {/* 03 */}
+      <Seccion id="c3" titulo={c3.titulo} sub="Ser protagonistas de los partidos a través de la pelota, de local y de visitante." concl={c3.concl} gris>
+        <div className="grid md:grid-cols-2 gap-10 items-start">
+          <Svg src={svgRueda} className="max-w-md mx-auto w-full" />
           <div>
-            <div style={{ ...H, fontSize: 24, color: B1 }}>{f.f}</div>
-            <div className="font-semibold mt-1">{f.est}</div>
-            <Lista className="mt-4" items={f.claves} />
-          </div>
-          <div>{f.video ? <Video key={f.video} id={f.video} titulo={f.vt || f.f} /> : <div className="rounded-xl p-6 h-full flex items-center" style={{ background: LIGHT }}><p className="text-sm">Repertorio propio de balón parado, a favor y en contra, entrenado cada semana en MD-1.</p></div>}</div>
-        </div>
-        <div className="mt-12">
-          <h3 style={{ ...H, color: B1, fontSize: 22 }}>12 recursos para atacar defensas cerradas</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-3">
-            {c4.recursos.map((r, i) => (
-              <div key={r} className="rounded-lg px-3 py-2.5 text-sm flex gap-2" style={{ background: LIGHT }}><span style={{ ...H, color: B2 }}>{String(i + 1).padStart(2, "0")}</span>{r}</div>
-            ))}
+            <Sub>Idea madre</Sub><p>{c3.idea_madre}</p>
+            <blockquote className="mt-6 pl-4" style={{ borderLeft: `6px solid ${RED}` }}><p style={{ ...H, textTransform: "none", color: B1, fontSize: 26, fontWeight: 600, lineHeight: 1.1 }}>“{c3.cita}”</p><div className="text-xs mt-1" style={{ color: "rgba(20,33,61,.6)" }}>Flavio Robatto</div></blockquote>
+            <Sub>Convicciones</Sub><Lista items={c3.frases} />
+            <Sub>Cómo la logramos</Sub>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{C.identidad.como.map((x) => <a key={x.c} href={`#c${x.c.slice(0, 2).replace(/^0/, "")}`} className="rounded-lg p-3 bg-white text-center hover:-translate-y-0.5 transition"><div style={{ ...H, color: B2, fontSize: 14 }}>Cap. {x.c}</div><div className="text-[12.5px] font-bold leading-tight">{x.t}</div></a>)}</div>
           </div>
         </div>
       </Seccion>
+
+      {/* 04 */}
+      <Seccion id="c4" titulo={c4.titulo} sub="Con y sin pelota, con el plantel actual de la UC. Tocá cada fase en la pizarra." concl={c4.concl}>
+        <PizarraUC data={c4.pizarra} />
+        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-8">{[0, 1, 3, 5].map((k) => <Video key={k} id={c4.fases[k].video} titulo={c4.fases[k].vt} />)}</div>
+        <Sub>Finalización: recursos que entrenamos</Sub>
+        <div className="flex flex-wrap gap-2">{c4.recursos.map((r, i) => <span key={r} className="px-3 py-1.5 rounded-lg text-[13px] font-semibold" style={{ background: LIGHT }}><b style={{ color: B2 }}>{String(i + 1).padStart(2, "0")}</b> {r}</span>)}</div>
+        <p className="text-sm mt-3"><b style={{ color: RED }}>64%</b> de los goles de Liga 2026 fueron de dos jugadores: el objetivo es repartir el gol.</p>
+      </Seccion>
+
       {/* 05 */}
-      <Seccion id="c5" num="05 · Plantel" titulo={c5.titulo} sub={c5.sub} concl={c5.concl} gris>
-        <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Cómo lo leemos</h3>
-            <div className="mt-3 space-y-2">
-              {c5.lectura.map((p) => (
-                <div key={p.t} className="rounded-lg bg-white px-4 py-3 border-l-4" style={{ borderColor: B1 }}><div style={{ ...H, color: B1, fontSize: 16 }}>{p.t}</div><div className="text-sm">{p.d}</div></div>
-              ))}
+      <Seccion id="c5" titulo={c5.titulo} sub={c5.sub} concl={c5.concl} gris>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {c5.plantel.map((g) => (
+            <div key={g.l}><div className="rounded-lg px-3 py-1.5 text-white" style={{ ...H, background: B1, fontSize: 18 }}>{g.l}</div>
+              {g.j.map((j) => <div key={j[0]} className="py-2 border-b" style={{ borderColor: "#D6E2EF" }}><div className="flex justify-between gap-2 items-center"><b className="text-[13.5px]">{j[0]}</b><span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded whitespace-nowrap" style={{ background: EC[j[1]][0], color: EC[j[1]][1] }}>{j[1].toUpperCase()}</span></div><div className="text-[12.5px] mt-0.5">{j[2]}</div></div>)}
             </div>
-          </div>
-          <div>
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Datos de competencia 2026</h3>
-            <div className="mt-3 rounded-xl bg-white divide-y" style={{ borderColor: "#D6E2EF" }}>
-              {c5.datos.map((d) => (
-                <div key={d.j} className="px-4 py-2.5 flex items-center gap-3 text-sm"><span className="font-semibold w-40 shrink-0">{d.j}</span><Pill tono="l">{d.p}</Pill><span className="flex-1">{d.d}</span><span className="text-xs" style={{ color: "rgba(20,33,61,.55)" }}>{d.f}</span></div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </Seccion>
 
       {/* 06 */}
-      <Seccion id="c6" num="06 · Plantel 2027" titulo={c6.titulo} sub={c6.sub} concl={c6.concl}>
-        <div className="grid md:grid-cols-5 gap-8">
-          <div className="md:col-span-2 space-y-5">
-            <div><h4 style={{ ...H, color: B1, fontSize: 18 }}>Salidas oficiales ({c6.salidas.length})</h4><div className="flex flex-wrap gap-1.5 mt-2">{c6.salidas.map((s) => <Pill key={s} tono="r">{s}</Pill>)}</div></div>
-            <div><h4 style={{ ...H, color: B1, fontSize: 18 }}>Llegadas</h4>{c6.llegadas.map((l) => <p key={l.j} className="text-sm mt-1"><b>{l.j}</b> · {l.d}</p>)}</div>
-            <div><h4 style={{ ...H, color: B1, fontSize: 18 }}>Sin definir</h4><p className="text-sm">{c6.sin_definir.join(" · ")}</p></div>
-            <div><h4 style={{ ...H, color: B1, fontSize: 18 }}>Posibles salidas</h4><p className="text-sm">{c6.posibles_salidas.join(" · ")}</p></div>
-            <div><h4 style={{ ...H, color: B1, fontSize: 18 }}>Renovaciones</h4><p className="text-sm">{c6.renovaciones.join(" · ")}</p></div>
+      <Seccion id="c6" titulo={c6.titulo} sub="Salidas, llegadas, cómo queda cada puesto y cómo se arma un plantel para cuatro competencias." concl={c6.concl}>
+        <div className="grid md:grid-cols-3 gap-8">
+          <div>
+            <div className="grid grid-cols-2 gap-3"><Card className="text-center" style={{ background: "#FDECEC" }}><div style={{ ...H, color: RED, fontSize: 52 }}>11</div><div className="text-sm">salidas</div></Card><Card className="text-center"><div style={{ ...H, color: B1, fontSize: 52 }}>2</div><div className="text-sm">llegadas</div></Card></div>
+            <div className="flex flex-wrap gap-1 mt-4">{c6.salidas.map((s) => <Pill key={s} tono="r">{s}</Pill>)}</div>
+            <p className="text-sm mt-3"><b>Llegan:</b> Thiago Servín (DC) y Luis Pavez (LI)<br /><b>Sin definir:</b> {c6.sin_definir.join(" · ")}<br /><b>Renovaron:</b> {c6.renovaciones.join(" · ")}</p>
           </div>
-          <div className="md:col-span-3">
-            <h4 style={{ ...H, color: B1, fontSize: 18 }}>Estructura por puesto</h4>
-            <div className="mt-2 divide-y" style={{ borderColor: "#D6E2EF" }}>
-              {c6.estructura.map((e) => (
-                <div key={e.pos} className="py-2.5 grid grid-cols-3 gap-3 text-sm"><span style={{ ...H, fontSize: 16 }}>{e.pos}</span><span>{e.n}</span><span className="font-semibold" style={{ color: B1 }}>{e.falta}</span></div>
-              ))}
-            </div>
-          </div>
+          <div className="md:col-span-2"><Tabla head={["Puesto", "Hoy", "Función a cubrir"]} rows={c6.estructura.map((e) => [<span style={{ ...H, fontSize: 16 }}>{e.pos}</span>, e.n, <b style={{ color: B1 }}>{e.falta}</b>])} /></div>
         </div>
+        <Sub>{c6.competencias.t}</Sub>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">{c6.competencias.items.map((x) => <div key={x.c} className="rounded-lg p-3" style={{ background: LIGHT }}><div style={{ ...H, color: B1, fontSize: 17 }}>{x.c}</div><div className="text-[12.5px]">{x.d}</div></div>)}</div>
+        <Lista className="mt-4" items={c6.competencias.reglas} />
       </Seccion>
 
       {/* 07 */}
-      <Seccion id="c7" num="07 · Mercado" titulo={c7.titulo} sub={c7.sub} concl={c7.concl} gris>
+      <Seccion id="c7" titulo={c7.titulo} sub={c7.sub} concl={c7.concl} gris>
         <div className="grid md:grid-cols-3 gap-4">
           {c7.perfiles.map((p) => (
-            <div key={p.p} className="rounded-xl bg-white p-5">
-              <div className="flex items-center justify-between"><span style={{ ...H, color: B1, fontSize: 22 }}>{p.p}</span><Pill tono={p.prio === "Alta" ? "r" : "l"}>{p.prio}</Pill></div>
-              <p className="text-sm font-semibold mt-2">{p.func}</p>
-              <Lista className="mt-3" items={p.req} />
-            </div>
+            <Card key={p.p}><div className="flex justify-between items-center"><span style={{ ...H, color: B1, fontSize: 21 }}>{p.p}</span><Pill tono={p.prio === "Alta" ? "r" : "l"}>{p.prio}</Pill></div><p className="text-sm font-semibold mt-1">{p.func}</p><Lista className="mt-2" items={p.req} /></Card>
           ))}
         </div>
       </Seccion>
 
       {/* 08 */}
-      <Seccion id="c8" num="08 · Estructuras" titulo={c8.titulo} sub={c8.sub} concl={c8.concl}>
-        <div className="grid md:grid-cols-2 gap-10 items-start">
-          <div><h3 style={{ ...H, color: B1, fontSize: 22 }} className="mb-3">{c8.xi_base.nombre}</h3><CanchaXI nombres={c8.xi_base.jug} /></div>
-          <div className="space-y-3">
-            {c8.estructuras.map((e) => (
-              <div key={e.s} className="rounded-xl border p-4" style={{ borderColor: "#D6E2EF" }}>
-                <div className="flex items-center gap-3"><span style={{ ...H, color: B1, fontSize: 28 }}>{e.s}</span><Pill tono="l">{e.uso}</Pill></div>
-                <p className="text-sm mt-1">{e.d}</p>
-              </div>
-            ))}
-            <a href="#c4" className="inline-block text-sm font-semibold mt-2" style={{ color: B1 }}>Ver las estructuras en la pizarra →</a>
-          </div>
+      <Seccion id="c8" titulo={c8.titulo} sub="Dos alineaciones posibles, con el plantel actual y con los refuerzos prioritarios, y las estructuras que adopta el equipo en cada fase." concl={c8.concl}>
+        <div className="grid md:grid-cols-3 gap-8 items-start">
+          {c8.alineaciones.map((a) => <div key={a.t}><div style={{ ...H, color: B1, fontSize: 20 }} className="mb-2 text-center">{a.t}</div><div className="flex justify-center"><CanchaXI nombres={a.jug} /></div><p className="text-xs text-center mt-1" style={{ color: "rgba(20,33,61,.6)" }}>{a.nota}</p></div>)}
+          <div><Sub>Estructuras por fase</Sub>{c8.estructuras.map((e) => <div key={e.s} className="py-3 border-b flex gap-3 items-center" style={{ borderColor: "#E1E9F2" }}><span style={{ ...H, color: B1, fontSize: 26, width: 92 }}>{e.s}</span><div><Pill tono="l">{e.uso}</Pill><div className="text-[13px] mt-1">{e.d}</div></div></div>)}</div>
         </div>
       </Seccion>
 
       {/* 09 */}
-      <Seccion id="c9" num="09 · Metodología" titulo={c9.titulo} sub={c9.def} concl={c9.concl} gris>
-        <div className="max-w-xl mx-auto mb-10"><Svg src={svgMie} /></div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {c9.componentes.map((c) => (
-            <div key={c.n} className="rounded-xl bg-white p-4"><div style={{ ...H, color: B3, fontSize: 40, lineHeight: .8, fontWeight: 800 }}>{c.n}</div><div className="mt-2" style={{ ...H, color: B1, fontSize: 17 }}>{c.t}</div><p className="text-[13px] mt-1">{c.d}</p></div>
-          ))}
+      <Seccion id="c9" titulo={c9.titulo} sub="Metodología Integrada Estructural: el juego es el medio y el fin del entrenamiento. Cada día tiene una orientación y todas las tareas son del modelo." concl={c9.ciclo.uc} gris>
+        <div className="grid md:grid-cols-2 gap-10 items-start">
+          <Svg src={svgMie} className="max-w-md mx-auto w-full" />
+          <div>
+            <Sub>La orientación de cada día</Sub>
+            {ORI.map(([o, d]) => <div key={o} className="flex gap-3 items-center py-2 border-b" style={{ borderColor: "#D6E2EF" }}><div className="w-28"><Tag o={o} /></div><div className="text-sm">{d}</div></div>)}
+            <div className="grid grid-cols-2 gap-3 mt-5">{c9.tareas.slice(0, 2).map((t) => <Video key={t.v} id={t.v} titulo={t.t} />)}</div>
+          </div>
         </div>
-        <div className="mt-10"><h3 style={{ ...H, color: B1, fontSize: 22 }}>Semana tipo</h3><div className="mt-4"><SemanaUC dias={c9.semana} /></div></div>
-        <div className="grid md:grid-cols-2 gap-8 mt-10">
-          <div className="rounded-xl bg-white p-5"><h3 style={{ ...H, color: B1, fontSize: 22 }}>Protocolo diario en el predio</h3><Lista className="mt-3" items={c9.dia} /></div>
-          <div><Video id="0bT2Wv8_Rdo" titulo="Metodología Integrada Estructural" /><div className="grid grid-cols-2 gap-2 mt-3">{c9.videos_metodo.slice(1).map((v) => <Video key={v.v} id={v.v} titulo={v.t} />)}</div></div>
-        </div>
-        <h3 className="mt-10" style={{ ...H, color: B1, fontSize: 22 }}>Así entrenamos: sesiones de Águilas Doradas</h3>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3">{c9.tareas.map((t) => <Video key={t.v} id={t.v} titulo={t.t} />)}</div>
-      </Seccion>
-
-      {/* CICLO DE PARTIDO */}
-      <section className="py-14 bg-white"><div className="max-w-6xl mx-auto px-5"><SemanaReal sr={c9.semana_real} /></div></section>
-      <Seccion id="partido" num="09 · Metodología" titulo={c9.ciclo.t} sub={c9.ciclo.sub} concl={c9.ciclo.uc}>
+        <div className="mt-14"><SemanaReal sr={c9.semana_real} /></div>
+        <Sub>El partido, preparado y revisado · los 51 videos del semestre</Sub>
         <CicloPartido ciclo={c9.ciclo} Video={Video} />
       </Seccion>
 
       {/* 10 */}
-      <Seccion id="c10" num="10 · Pretemporada" titulo={c10.titulo} sub={c10.sub} concl={c10.concl}>
-        <div className="relative">
-          <div className="hidden md:block absolute left-0 right-0 top-2 h-1 rounded" style={{ background: B3 }} />
-          <div className="grid md:grid-cols-6 gap-4">
-            {c10.hitos.map((h) => {
-              const comp = /Copa|Supercopa|Liga/.test(h.t);
-              return (
-                <div key={h.f} className="relative md:pt-7">
-                  <span className="hidden md:block absolute top-0 left-0 w-5 h-5 rounded-full" style={{ background: comp ? RED : B1 }} />
-                  <div style={{ ...H, color: B1, fontSize: 18 }}>{h.f}</div><div className="text-sm font-semibold">{h.t}</div><div className="text-xs mt-0.5" style={{ color: "rgba(20,33,61,.65)" }}>{h.d}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <h3 className="mt-12" style={{ ...H, color: B1, fontSize: 22 }}>Enero 2027, día por día</h3>
-        <p className="text-xs mt-1" style={{ color: "rgba(20,33,61,.6)" }}>{c10.nota_dias}</p>
-        <div className="mt-4"><CalendarioEnero dias={c10.dias} /></div>
-        <div className="mt-10 grid md:grid-cols-4 gap-3">
-          {c10.bloques.map((b, i) => (
-            <div key={b.b} className="rounded-xl p-4" style={{ background: `rgba(32,96,159,${0.07 + i * 0.05})` }}>
-              <div style={{ ...H, color: B1, fontSize: 20 }}>{b.b}</div><div className="text-sm font-semibold mt-1">{b.obj}</div><p className="text-[13px] mt-1">{b.cont}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 grid md:grid-cols-3 gap-3">
-          {c10.claves.map((x, i) => (
-            <div key={x.t} className="rounded-xl p-5 bg-white border" style={{ borderColor: "#D6E2EF", borderTop: `5px solid ${[B2, NAVY, "#F5B700", "#15803D", B1, "#7C3AED"][i]}` }}>
-              <div style={{ ...H, color: B1, fontSize: 20 }}>{x.t}</div><p className="text-[13px] mt-1">{x.d}</p>
-            </div>
-          ))}
-        </div>
+      <Seccion id="c10" titulo={c10.titulo} sub={c10.sub} concl={c10.concl}>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">{[["3 ene", "vuelta", B1], ["16", "días a la Supercopa", B1], ["6", "dobles turnos", NAVY], ["3", "amistosos", "#7C3AED"], ["5", "días de concentración", "#B98900"]].map(([v, l, c]) => <div key={l} className="rounded-lg text-center py-2" style={{ background: LIGHT }}><span style={{ ...H, color: c, fontSize: 30 }}>{v}</span> <span className="text-sm font-semibold">{l}</span></div>)}</div>
+        {[[0, 7, "Semana 1"], [7, 14, "Semana 2"], [14, 21, "Semana 3"], [21, 29, "Semanas 4 y 5"]].map(([a, b, t]) => (
+          <div key={t} className="mt-4"><div style={{ ...H, color: B2, fontSize: 15 }}>{t}</div>
+            <div className="grid gap-1.5 mt-1" style={{ gridTemplateColumns: `repeat(${b - a}, minmax(120px,1fr))`, overflowX: "auto" }}>{c10.dias.slice(a, b).map((d) => <DiaPre key={d.d} d={d} />)}</div></div>
+        ))}
+        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}><span className="inline-block w-6 h-1.5 align-middle mr-1" style={{ background: "#F5B700" }} />Concentración en San Carlos de Apoquindo. Formato del plan semanal de OpenBase: orientación del día, tarea principal y turno tarde.</p>
         <h3 className="mt-14" style={{ ...H, color: B1, fontSize: 26 }}>{c10.real.t}</h3>
         <p className="text-sm mt-1 mb-4" style={{ color: "rgba(20,33,61,.7)" }}>{c10.real.sub}</p>
         <PretempoReal r={c10.real} />
+        <Sub>Cómo la organizamos en la UC</Sub>
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">{c10.claves.map((x, i) => <Card key={x.t} style={{ borderTop: `5px solid ${[B2, NAVY, "#F5B700", "#15803D", B1, "#7C3AED"][i]}` }}><div style={{ ...H, color: B1, fontSize: 19 }}>{x.t}</div><p className="text-[13px] mt-1">{x.d}</p></Card>)}</div>
       </Seccion>
 
       {/* 11 */}
-      <Seccion id="c11" num="11 · Cantera" titulo={c11.titulo} sub={c11.sub} concl={c11.concl} gris>
-        <div className="grid md:grid-cols-5 gap-8">
-          <div className="md:col-span-2">
-            <div className="rounded-b-lg bg-white px-5 py-4" style={{ borderTop: `5px solid ${RED}` }}><div style={{ ...H, color: RED, fontSize: 52, lineHeight: 1 }}>{c11.regla.min}</div><div className="text-sm font-semibold">Escenario de minutos juveniles 2027</div><div className="text-xs">{c11.regla.d}</div></div>
-            <div className="mt-5"><Barra label="Sub-21 2026" v={2529} max={2529} txt="2.529'" col={B2} /><Barra label="Nac. 2007+ (2026)" v={103} max={2529} txt="103'" /><Barra label="Escenario 2027" v={1890} max={2529} txt="1.890'" col={RED} /></div>
-            <h4 className="mt-5" style={{ ...H, color: B1, fontSize: 18 }}>Contexto</h4><Lista className="mt-2" items={c11.contexto} />
-            <h4 className="mt-5" style={{ ...H, color: B1, fontSize: 18 }}>Elegibles hoy (nacidos desde 2007)</h4><Lista className="mt-2" items={c11.elegibles} />
-          </div>
-          <div className="md:col-span-3">
-            <div className="grid grid-cols-2 gap-3">
-              {c11.ruta.map((r, i) => (
-                <div key={r.t} className="rounded-xl bg-white p-4"><div style={{ ...H, color: B3, fontSize: 40, lineHeight: .8, fontWeight: 800 }}>{i + 1}</div><div className="mt-1" style={{ ...H, color: B1, fontSize: 20 }}>{r.t}</div><p className="text-sm mt-1">{r.d}</p></div>
-              ))}
-            </div>
-            <div className="mt-4"><SimuladorSub20 sim={c11.sim} /></div>
-            <div className="rounded-xl p-5 mt-4 text-white" style={{ background: B1 }}><div style={{ ...H, color: B3, fontSize: 18 }}>OpenBase en formativas</div><p className="text-sm mt-1">{c11.openbase}</p></div>
-          </div>
+      <Seccion id="c11" titulo={c11.titulo} sub={c11.sub} concl={c11.concl} gris>
+        <div style={{ ...H, color: RED, fontSize: 24 }}>{c11.diag.t}</div>
+        <div className="grid md:grid-cols-3 gap-3 mt-3">{c11.diag.kpis.map((k, i) => <div key={k.v} className="rounded-xl p-5 text-white" style={{ background: [RED, NAVY, B1][i] }}><div style={{ ...H, fontSize: 54, lineHeight: 1 }}>{k.v}</div><div className="text-sm font-semibold mt-1">{k.l}</div></div>)}</div>
+        <div className="grid md:grid-cols-2 gap-8 mt-2">
+          <div><Sub>Formativas 2026</Sub><Tabla head={["Serie", "Campaña", "Efect.", "Logro"]} rows={c11.formativas.map((f) => [<span style={{ ...H, fontSize: 16 }}>{f.s}</span>, f.r, <b style={{ color: B1 }}>{f.e}</b>, f.x])} /></div>
+          <div><Sub>Nacidos desde 2007: uno por uno</Sub>{c11.plan.map((x) => <div key={x.j} className="flex gap-3 py-2 border-b" style={{ borderColor: "#D6E2EF" }}><b className="w-44 shrink-0 text-sm">{x.j} <span className="font-normal" style={{ color: "#64748B" }}>{x.a}</span></b><span className="text-sm">{x.rol}</span></div>)}</div>
         </div>
-        <h3 className="mt-12 mb-3" style={{ ...H, color: B1, fontSize: 24 }}>Los juveniles de la UC, partido a partido</h3>
+        <Sub>{c11.minutos.t} · total {c11.minutos.total}</Sub>
+        <div className="flex gap-1.5">{c11.minutos.fases.map((f, i) => <div key={f.f} className="rounded-lg p-3" style={{ flex: f.tot, background: [B3, B2, B1][i], color: i ? "#fff" : NAVY }}><div style={{ ...H, fontSize: 17 }}>{f.f}</div><div className="text-sm font-bold">{f.m} · {f.tot}'</div><div className="text-xs">{f.d}</div></div>)}</div>
+        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{c11.minutos.nota}</p>
+        <Sub>Los juveniles de la UC, partido a partido · interactivo</Sub>
         <DatosUC inicial="sub21" tabs={["sub21", "form"]} />
       </Seccion>
+
       {/* 12 */}
-      <Seccion id="c12" num="12 · Cultura" titulo={c12.titulo} concl={c12.concl}>
-        <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            {c12.frases.map((t, i) => <p key={t} className={i ? "mt-3" : ""} style={{ ...H, textTransform: "none", color: i ? B2 : B1, fontSize: i ? 22 : 30, fontWeight: 600, lineHeight: 1.1 }}>“{t}”</p>)}
-            <div className="mt-6 space-y-3">{c12.principios.map((p) => <div key={p.t}><div style={{ ...H, color: B1, fontSize: 18 }}>{p.t}</div><p className="text-sm">{p.d}</p></div>)}</div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {c12.herramientas.map((h) => (
-              <div key={h.t}>
-                {h.v ? <Video id={h.v} titulo={h.t} /> : <div className="w-full rounded-xl flex items-center justify-center text-white p-4 text-center" style={{ aspectRatio: "16/9", background: `linear-gradient(135deg, ${B1}, ${NAVY})`, ...H, fontSize: 20 }}>{h.t}</div>}
-                <div className="mt-2" style={{ ...H, fontSize: 16 }}>{h.t}</div><p className="text-[13px]">{h.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <Seccion id="c12" titulo={c12.titulo} sub="Liderazgo, comunicación y exigencia: cómo construimos un grupo que compite." concl={c12.concl}>
+        <p style={{ ...H, textTransform: "none", color: B1, fontSize: 30, fontWeight: 600 }}>“{c12.frases[0]}”</p>
+        <div className="grid md:grid-cols-4 gap-3 mt-5">{c12.principios.map((p) => <div key={p.t} className="rounded-xl p-4" style={{ background: LIGHT }}><div style={{ ...H, color: B1, fontSize: 18 }}>{p.t}</div><p className="text-[13px] mt-1">{p.d}</p></div>)}</div>
+        <Sub>Comunicación con el jugador</Sub>
+        <div className="grid md:grid-cols-4 gap-3">{c12.herramientas.map((h) => <div key={h.t} className="rounded-xl p-4 text-white" style={{ background: NAVY }}><div style={{ ...H, color: B3, fontSize: 18 }}>{h.t}</div><p className="text-[13px] mt-1">{h.d}</p></div>)}</div>
+        <Sub>Lo que ya hacemos</Sub>
+        <div className="grid md:grid-cols-3 gap-4">{c12.evidencias.map((e) => <div key={e.t} className="flex gap-3 items-center pl-3" style={{ borderLeft: `5px solid ${RED}` }}><span style={{ ...H, color: RED, fontSize: 48 }}>{e.v}</span><div><div className="font-bold text-sm">{e.t}</div><div className="text-[12.5px]">{e.d}</div></div></div>)}</div>
       </Seccion>
 
       {/* 13 */}
-      <Seccion id="c13" num="13" titulo={c13.titulo} sub={c13.area.intro} concl={c13.concl} gris>
-        <AreaRendimiento a={c13.area} />
-        <div className="mt-10"><RendimientoVivo /></div>
-        <h3 className="mt-14" style={{ ...H, color: B1, fontSize: 26 }}>OpenBase: la plataforma del área</h3>
-        <p className="text-sm mt-1 max-w-3xl" style={{ color: "rgba(20,33,61,.72)" }}>{c13.openbase_intro}</p>
-        <div className="mt-5" />
-        <div className="grid md:grid-cols-5 gap-6">
-          <div className="md:col-span-2 space-y-1.5">
-            {c13.openbase_modulos.map((m, i) => (
-              <button key={m.t} onClick={() => setModulo(i)} className="w-full text-left px-4 py-2.5 rounded-lg transition" style={{ background: modulo === i ? B1 : "#fff", color: modulo === i ? "#fff" : NAVY }}>
-                <span style={{ ...H, fontSize: 17 }}>{m.t}</span>
-              </button>
-            ))}
-          </div>
-          <div className="md:col-span-3">
-            <div className="rounded-xl bg-white p-6 min-h-[120px]"><div style={{ ...H, color: B1, fontSize: 26 }}>{c13.openbase_modulos[modulo].t}</div><p className="mt-2">{c13.openbase_modulos[modulo].d}</p></div>
-
-          </div>
+      <Seccion id="c13" titulo={c13.titulo} sub={AR.intro} concl={c13.concl} gris>
+        <AreaRendimiento a={AR} />
+        <div className="grid md:grid-cols-3 gap-4 mt-8"><Shot f="ob-lab.jpg" t="laboratorio de rendimiento" /><Shot f="ob-videos.jpg" t="videos con registro de quién los vio" /><Shot f="ob-rivales.jpg" t="rivales para el trabajo jugador por jugador" /></div>
+        <div className="mt-12"><RendimientoVivo /></div>
+        <Sub>El semáforo de cada jugador</Sub>
+        <div className="grid md:grid-cols-3 gap-3">{AR.semaforo.map((x) => <div key={x.t} className="rounded-xl p-5 text-white" style={{ background: x.c }}><div style={{ ...H, fontSize: 22 }}>{x.t}</div><div className="font-semibold">{x.r}</div><p className="text-sm mt-1 text-white/90">{x.a}</p></div>)}</div>
+        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{AR.semaforo_nota}</p>
+        <div className="grid md:grid-cols-5 gap-8 mt-2">
+          <div className="md:col-span-2"><Sub>Después de cada partido, 3 preguntas</Sub>{AR.preguntas.map((q, i) => <div key={q.q} className="flex gap-3 mb-3"><span style={{ ...H, color: B2, fontSize: 32, lineHeight: .9 }}>{i + 1}</span><div><div className="font-bold text-sm">{q.q}</div><div className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>{q.d}</div></div></div>)}</div>
+          <div className="md:col-span-3"><Sub>Del dato a la decisión</Sub><Tabla head={["Lo que muestran los datos", "Lo que hacemos"]} rows={AR.decisiones.map((d) => [d.e, <b style={{ color: B1 }}>{d.d}</b>])} /></div>
         </div>
-        <div className="mt-8 grid md:grid-cols-3 gap-4">
-          {[["ob-lab.jpg", "Laboratorio de rendimiento", "md:col-span-2 md:row-span-2"], ["ob-videos.jpg", "Videos para el plantel, con registro de quién los vio", ""], ["ob-rivales.jpg", "Rivales para el trabajo jugador por jugador", ""]].map(([f, t, c]) => (
-            <figure key={f} className={c}>
-              <img src={`${IMG}/${f}`} alt={`OpenBase · ${t}`} className="w-full rounded-xl border shadow-md" style={{ borderColor: "#D6E2EF" }} loading="lazy" />
-              <figcaption className="text-xs mt-1.5 font-semibold" style={{ color: B1 }}>OpenBase · {t}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className="mt-10">
-          <h3 style={{ ...H, color: B1, fontSize: 26 }}>{c13.departamento.t}</h3>
-          <p className="text-sm" style={{ color: "rgba(20,33,61,.7)" }}>{c13.departamento.sub}</p>
-          <div className="grid md:grid-cols-3 gap-3 mt-4">
-            {c13.departamento.bloques.map((b, i) => (
-              <div key={b.t} className="rounded-b-xl bg-white p-5" style={{ borderTop: `5px solid ${[B1, RED, NAVY][i]}` }}>
-                <div style={{ ...H, color: [B1, RED, NAVY][i], fontSize: 20 }}>{b.t}</div><Lista className="mt-2" items={b.items} />
-              </div>
-            ))}
+        <div className="grid md:grid-cols-5 gap-8 mt-2">
+          <div className="md:col-span-2">
+            <Sub>Objetivos semanales por jugador</Sub>
+            <div className="rounded-xl bg-white p-4">{AR.objetivos.map((k) => <div key={k.k} className="flex justify-between gap-3 py-2 border-b" style={{ borderColor: "#E1E9F2" }}><div><div className="text-sm font-semibold">{k.k}</div><div className="text-[11px]" style={{ color: "#64748B" }}>{k.s}</div></div><b className="text-right text-sm" style={{ color: B1 }}>{k.o}</b></div>)}</div>
+            <div className="rounded-xl bg-white p-4 mt-3" style={{ borderLeft: `6px solid ${RED}` }}><div style={{ ...H, color: RED, fontSize: 18 }}>Prevención de lesiones</div><Lista className="mt-2" items={AR.prevencion} /></div>
           </div>
-        </div>
-        <div className="mt-4 grid md:grid-cols-5">
-          <div className="md:col-span-5 rounded-xl p-6 text-white" style={{ background: NAVY }}>
-            <div style={{ ...H, color: B3, fontSize: 24 }}>{c13.whoop.t}</div>
-            <p className="text-sm mt-2 text-white/85">{c13.whoop.d}</p>
-            <ul className="mt-3 space-y-1.5">{c13.whoop.uso.map((u) => <li key={u} className="text-sm flex gap-2"><span style={{ color: B3 }}>●</span>{u}</li>)}</ul>
-            <div className="mt-5 text-[12px] text-white/75 border-t border-white/20 pt-3">WHOOP (noche) + wellness y RPE (app) + GPS (sesión) + evaluaciones → OpenBase calcula readiness y alertas → el cuerpo técnico decide la carga de cada jugador.</div>
-          </div>
-        </div>
-        <div className="mt-10"><Svg src={svgHub} /></div>
-        <div className="mt-12">
-          <h3 style={{ ...H, color: B1, fontSize: 26 }}>Cómo decidimos con los datos</h3>
-          <div className="grid md:grid-cols-3 gap-3 mt-5">
-            {c13.area.semaforo.map((x) => (
-              <div key={x.t} className="rounded-xl p-5 text-white" style={{ background: x.c }}>
-                <div style={{ ...H, fontSize: 22 }}>{x.t}</div><div className="font-semibold">{x.r}</div><p className="text-sm mt-1 text-white/90">{x.a}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{c13.area.semaforo_nota}</p>
-          <div className="grid md:grid-cols-5 gap-6 mt-8">
-            <div className="md:col-span-3 rounded-xl bg-white divide-y" style={{ borderColor: "#D6E2EF" }}>
-              <div className="px-4 py-2 grid grid-cols-2 gap-3" style={{ ...H, color: B1, fontSize: 14, letterSpacing: ".08em" }}><span>Lo que muestran los datos</span><span>Lo que hacemos</span></div>
-              {c13.area.decisiones.map((d) => <div key={d.e} className="px-4 py-3 grid grid-cols-2 gap-3 text-sm"><span>{d.e}</span><span className="font-semibold" style={{ color: B1 }}>{d.d}</span></div>)}
-            </div>
-            <div className="md:col-span-2">
-              <div className="rounded-xl bg-white p-5"><div style={{ ...H, color: B1, fontSize: 18 }}>Objetivos semanales por jugador</div>
-                {c13.area.objetivos.map((k) => <div key={k.k} className="flex justify-between gap-3 py-1.5 border-b text-sm" style={{ borderColor: "#E1E9F2" }}><span>{k.k}</span><b className="text-right" style={{ color: B1 }}>{k.o}</b></div>)}</div>
-              <div className="rounded-xl bg-white p-5 mt-3"><div style={{ ...H, color: RED, fontSize: 18 }}>Prevención de lesiones</div><Lista className="mt-2" items={c13.area.prevencion} /></div>
-            </div>
-          </div>
-        </div>
-        <div className="mt-10 rounded-xl p-6 border-l-8 bg-white" style={{ borderColor: RED }}>
-          <div style={{ ...H, color: B1, fontSize: 22 }}>{c13.propuesta_club.t}</div>
-          <Lista className="mt-3" items={c13.propuesta_club.items} />
-        </div>
-        <h3 className="mt-12" style={{ ...H, color: B1, fontSize: 22 }}>Cómo decidimos la carga de cada jugador, cada día</h3>
-        <div className="mt-4"><FlujoRendimiento /></div>
-        <div className="mt-12">
-          <div>
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Indicadores de rendimiento</h3>
-            <div className="mt-3 rounded-xl bg-white divide-y" style={{ borderColor: "#D6E2EF" }}>
-              {c13.indicadores.map((i) => (
-                <div key={i.k} className="px-4 py-2.5 grid grid-cols-12 gap-2 items-center text-sm">
-                  <span className="col-span-2"><Pill tono={i.area === "Juego" ? undefined : "l"}>{i.area}</Pill></span>
-                  <span className="col-span-4 font-semibold">{i.k}</span><span className="col-span-3 text-xs">{i.base}</span>
-                  <span className="col-span-1 text-center" style={{ ...H, color: B1, fontSize: 20 }}>{i.dir}</span><span className="col-span-2 text-xs">{i.obj}</span>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>Los valores numéricos de cada objetivo se definen tras la evaluación de pretemporada.</p>
-          </div>
+          <div className="md:col-span-3"><Sub>Indicadores de rendimiento</Sub><Tabla head={["Área", "Indicador", "Partimos de", "Objetivo"]} rows={c13.indicadores.filter((i) => i.k !== "ACWR").map((i) => [<Pill tono={i.area === "Juego" ? undefined : "l"}>{i.area}</Pill>, <b>{i.k}</b>, i.base, i.obj])} /></div>
         </div>
       </Seccion>
 
       {/* 14 */}
-      <Seccion id="c14" num="14 · Intervención" titulo={c14.titulo} concl={c14.concl}>
-        <div className="mb-10"><Svg src={svgRuta} /></div>
-        <div className="grid md:grid-cols-4 gap-4 mt-8">{c14.objetivos.map((o) => <div key={o.t}><Pill>{o.t}</Pill><p className="text-sm mt-2">{o.d}</p></div>)}</div>
-        <blockquote className="mt-10 pl-5" style={{ borderLeft: `6px solid ${RED}` }}><p style={{ ...H, textTransform: "none", color: B1, fontSize: 30, fontWeight: 600, lineHeight: 1.12 }}>{c14.cierre}</p></blockquote>
+      <Seccion id="c14" titulo={c14.titulo} sub="Las etapas de la intervención y los objetivos medibles de la temporada." concl={c14.concl}>
+        <div className="grid md:grid-cols-3 gap-8 items-start">
+          <div className="md:col-span-2"><Sub>Objetivos 2027</Sub><Tabla head={["Área", "Objetivo", "Partimos de"]} rows={c14.metas.map((m) => [<span style={{ ...H, color: B1, fontSize: 16 }}>{m.a}</span>, <b>{m.m}</b>, <span style={{ color: "#64748B" }}>{m.b}</span>])} /></div>
+          <Card style={{ borderLeft: `6px solid ${B1}` }}><div style={{ ...H, color: B1, fontSize: 20 }}>{c14.recursos.t}</div><Lista className="mt-2" items={c14.recursos.items} /></Card>
+        </div>
+        <Sub>Etapas de la intervención</Sub>
+        <div className="grid md:grid-cols-4 gap-4">{c14.fases.map((f, i) => <div key={f.f} className="pt-2" style={{ borderTop: `5px solid ${[B2, B1, NAVY, RED][i]}` }}><div style={{ ...H, color: [B2, B1, NAVY, RED][i], fontSize: 19 }}>{i + 1}. {f.f === "Antes de empezar" ? f.f : f.t}</div><Lista className="mt-2" items={f.a.slice(0, 3)} /></div>)}</div>
       </Seccion>
 
-      {/* VIDEOS */}
-      <Seccion id="videos" num="Anexo" titulo="Cómo trabajamos, en video" gris>
-        <div className="flex flex-wrap gap-2">
-          {["Todos", "Águilas Doradas", "Metodología"].map((g) => (
-            <button key={g} onClick={() => setGrupoVid(g)} className="px-4 py-1.5 rounded-full text-sm font-semibold" style={{ background: grupoVid === g ? B1 : "#fff", color: grupoVid === g ? "#fff" : B1 }}>{g}</button>
-          ))}
+      {/* CIERRE */}
+      <footer className="relative overflow-hidden py-20 text-white" style={{ background: B1 }}>
+        <img src={ESCUDO} alt="" className="absolute right-10 top-6 h-[110%] opacity-[.15] hidden md:block" />
+        <div className="relative max-w-6xl mx-auto px-5">
+          <img src={ESCUDO} alt="" className="h-24" />
+          <p className="mt-8 max-w-3xl" style={{ ...H, textTransform: "none", fontSize: "clamp(26px,3.4vw,40px)", lineHeight: 1.1, fontWeight: 600 }}>{c14.cierre}</p>
+          <div className="mt-8" style={{ ...H, color: B3, fontSize: 22, letterSpacing: ".06em" }}>Cuerpo Técnico Flavio Robatto</div>
+          <div className="text-xs text-white/70 mt-1">Proyecto Deportivo Universidad Católica 2027 · {M.fecha}</div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-          {C.videos.filter((v) => grupoVid === "Todos" || v.g === grupoVid).map((v) => <Video key={v.v} id={v.v} titulo={v.t} />)}
-        </div>
-      </Seccion>
-
-      <footer className="py-10 text-center text-white" style={{ background: B1 }}>
-        <img src={ESCUDO} alt="" className="h-14 mx-auto" />
-        <div className="mt-3" style={{ ...H, fontSize: 20, letterSpacing: ".1em" }}>Cuerpo Técnico Flavio Robatto</div>
-        <div className="text-xs text-white/70 mt-1">Proyecto Deportivo Universidad Católica 2027 · {M.fecha}</div>
+        <div className="absolute left-0 right-0 bottom-0 h-2" style={{ background: RED }} />
       </footer>
     </div>
   );

@@ -171,7 +171,52 @@
    ],
    "liga_fuente": "Ranking en la Liga BetPlay 2026-II (20 equipos, fecha 19).",
    "nota": "Con una nómina modesta, un estilo definido: protagonista con la pelota e intenso sin ella."
-  }
+  },
+  "saber": [
+   {
+    "t": "Trayectoria",
+    "d": "257 partidos dirigidos, 67% de efectividad, 5 países."
+   },
+   {
+    "t": "Títulos",
+    "d": "Bolívar 2024: Clausura y campeón absoluto. Torneo de Verano 2025."
+   },
+   {
+    "t": "Internacional",
+    "d": "Libertadores 2024: líderes de grupo ante Flamengo, Millonarios y Palestino."
+   },
+   {
+    "t": "Último proceso",
+    "d": "Águilas Doradas 2026-II: 5º de Sudamérica en intensidad sin balón (CIES)."
+   },
+   {
+    "t": "Método propio",
+    "d": "Metodología Integrada Estructural y plataforma OpenBase."
+   },
+   {
+    "t": "Staff completo",
+    "d": "Cinco profesionales que trabajan juntos: técnica, física y análisis."
+   }
+  ],
+  "bolivar_kpis": [
+   {
+    "v": "2",
+    "l": "títulos: Clausura y campeón absoluto"
+   },
+   {
+    "v": "70%",
+    "l": "efectividad en 2024"
+   },
+   {
+    "v": "111",
+    "l": "goles en 49 partidos"
+   },
+   {
+    "v": "1º",
+    "l": "de grupo en la Libertadores 2024"
+   }
+  ],
+  "bolivar_nota": "Grupo de Libertadores 2024 con Flamengo, Millonarios y Palestino. Campeones del Torneo de Verano 2025."
  },
  "c1": {
   "titulo": "Diagnóstico deportivo de la UC",
@@ -1287,7 +1332,7 @@
  },
  "c5": {
   "titulo": "Evaluación individual del plantel",
-  "sub": "Datos de competencia 2026 y la lectura de cada jugador dentro de nuestro modelo.",
+  "sub": "Cómo encaja cada jugador del plantel actual en nuestro modelo, con su dato de 2026.",
   "protocolo": [
    {
     "t": "Examen médico y antropometría",
@@ -1398,6 +1443,128 @@
     "t": "Ficha individual",
     "d": "Rol, datos, objetivos y responsable, en OpenBase."
    }
+  ],
+  "plantel": [
+   {
+    "l": "Arqueros",
+    "j": [
+     [
+      "Vicente Bernedo",
+      "Sigue",
+      "Titular en el inicio de juego: arquero + dos centrales ante la primera presión"
+     ],
+     [
+      "Martín Contreras",
+      "Sigue",
+      "Recambio"
+     ],
+     [
+      "Francisco Valdés Ríos",
+      "Sigue",
+      "Juvenil en desarrollo (2006)"
+     ],
+     [
+      "Darío Melo",
+      "Sin definir",
+      "Arquero de experiencia; perfil a cubrir: juego de pie"
+     ]
+    ]
+   },
+   {
+    "l": "Defensas",
+    "j": [
+     [
+      "Branco Ampuero",
+      "Sigue",
+      "Central derecho de la salida; 1.086 pases en Liga"
+     ],
+     [
+      "Thiago Servín",
+      "Llega",
+      "Central que conduce para atraer y liberar"
+     ],
+     [
+      "Luis Pavez",
+      "Llega",
+      "Lateral izquierdo profundo"
+     ],
+     [
+      "Sebastián Arancibia",
+      "Sigue",
+      "Lateral derecho juvenil (2006), vuelve de una operación"
+     ],
+     [
+      "Nicolás L'Huillier",
+      "Sigue",
+      "Central juvenil (2005), 385' en Liga"
+     ],
+     [
+      "Ignacio Pérez · José Salas · Jeffrey Sekgota",
+      "Sigue",
+      "Juveniles en desarrollo"
+     ]
+    ]
+   },
+   {
+    "l": "Volantes",
+    "j": [
+     [
+      "Jhojan Valencia",
+      "Sigue",
+      "Eje del equipo: siempre de frente y disponible; 1.169 pases"
+     ],
+     [
+      "Matías Palavecino",
+      "Sigue",
+      "Interior entre líneas: 33 remates, 2 goles"
+     ],
+     [
+      "Jimmy Martínez",
+      "Sigue",
+      "Interior: 723 pases y llegada"
+     ],
+     [
+      "Justo Giani",
+      "Sigue",
+      "Extremo por izquierda: 9 goles y 66 remates"
+     ],
+     [
+      "Cristián Cuevas",
+      "Sin definir",
+      "Lateral o volante por izquierda"
+     ],
+     [
+      "Vicente Cárcamo · Bryan González",
+      "Sigue",
+      "Rotación del mediocampo (Cárcamo, juvenil 2005)"
+     ]
+    ]
+   },
+   {
+    "l": "Delanteros",
+    "j": [
+     [
+      "Fernando Zampedri",
+      "Sigue",
+      "Centrodelantero de referencia: 30 goles, fija a los centrales"
+     ],
+     [
+      "Clemente Montes",
+      "Sigue",
+      "Extremo por derecha: 5 goles"
+     ],
+     [
+      "Diego Corral",
+      "Sigue",
+      "Extremo juvenil (2005): 867' en Liga"
+     ],
+     [
+      "Juan Francisco Rossel",
+      "Sigue",
+      "Delantero juvenil (2005): recambio del 9"
+     ]
+    ]
+   }
   ]
  },
  "c6": {
@@ -1482,7 +1649,33 @@
     "falta": "Delantero de recambio según Rossel"
    }
   ],
-  "concl": "El plantel se arma para jugar como queremos jugar: el mercado cubre funciones del modelo, no nombres."
+  "concl": "El plantel se arma para jugar como queremos jugar: el mercado cubre funciones del modelo, no nombres.",
+  "competencias": {
+   "t": "Un plantel para cuatro competencias",
+   "items": [
+    {
+     "c": "Liga de Primera",
+     "d": "30 fechas, desde fines de enero"
+    },
+    {
+     "c": "Copa Sudamericana",
+     "d": "1ª fase vs Deportes La Serena (marzo)"
+    },
+    {
+     "c": "Copa Chile",
+     "d": "Fase de grupos y eliminación directa"
+    },
+    {
+     "c": "Supercopa",
+     "d": "Semifinal vs Colo-Colo el 19 de enero"
+    }
+   ],
+   "reglas": [
+    "Dos jugadores por puesto con el mismo rol en el modelo: el que entra sabe qué hacer.",
+    "En semanas de dos partidos, el plantel se divide: los que jugaron recuperan y los que no compensan la carga.",
+    "Los minutos se planifican por jugador con OpenBase, para llegar frescos a los partidos que definen."
+   ]
+  }
  },
  "c7": {
   "titulo": "Perfiles de refuerzos prioritarios",
@@ -1592,7 +1785,43 @@
     "d": "Mano a mano u orientada según la salida del rival."
    }
   ],
-  "concl": "Cambian las estructuras según la fase, pero la idea es siempre la misma: el equipo cambia de forma, no de identidad."
+  "concl": "Cambian las estructuras según la fase, pero la idea es siempre la misma: el equipo cambia de forma, no de identidad.",
+  "alineaciones": [
+   {
+    "t": "Con el plantel actual",
+    "jug": [
+     "Bernedo",
+     "Arancibia",
+     "Ampuero",
+     "Servín",
+     "Pavez",
+     "J. Valencia",
+     "J. Martínez",
+     "Palavecino",
+     "Montes",
+     "Zampedri",
+     "Giani"
+    ],
+    "nota": "Arancibia en el lateral derecho cuando vuelva de la operación."
+   },
+   {
+    "t": "Con los refuerzos prioritarios",
+    "jug": [
+     "Refuerzo ARQ",
+     "Refuerzo LD",
+     "Ampuero",
+     "Refuerzo DCZ",
+     "Pavez",
+     "J. Valencia",
+     "J. Martínez",
+     "Palavecino",
+     "Refuerzo EXT",
+     "Zampedri",
+     "Giani"
+    ],
+    "nota": "En celeste, las funciones a cubrir en el mercado."
+   }
+  ]
  },
  "c9": {
   "titulo": "Metodología de entrenamiento",
@@ -2378,7 +2607,7 @@
  },
  "c11": {
   "titulo": "Desarrollo e integración de juveniles",
-  "sub": "La primera opción tiene que ser el canterano (Francisco Pérez Lázaro).",
+  "sub": "La primera opción tiene que ser el canterano.",
   "regla": {
    "min": "1.890'",
    "d": "Escenario de trabajo: objetivo 2026 (70% de 30 partidos), con hasta 120' por partido. Las bases 2026 anticipan para 2027 un chileno nacido desde 2007 en cada planilla. Incumplir resta 3, 6 o 9 puntos más 500 UF."
@@ -2460,7 +2689,107 @@
    "Clasificada a la Libertadores Sub-20 2027: hay que coordinar prioridades y cargas por jugador.",
    "En 2026, 6 de sus 36 partidos coincidieron el mismo día con la Liga y 9 fueron al día siguiente.",
    "Primeros contratos 2026: Del Río, Lizama y Riveros."
-  ]
+  ],
+  "diag": {
+   "t": "La cantera produce, pero el puente a Primera está cortado",
+   "kpis": [
+    {
+     "v": "94%",
+     "l": "de los minutos Sub-21 de 2026 los jugaron 4 juveniles nacidos en 2005 y 2006"
+    },
+    {
+     "v": "103'",
+     "l": "jugaron en Liga los nacidos desde 2007, el corte previsto para 2027"
+    },
+    {
+     "v": "2",
+     "l": "títulos de la Sub-20 en 2026: Apertura y Clausura"
+    }
+   ]
+  },
+  "formativas": [
+   {
+    "s": "Sub-20",
+    "r": "36 PJ · 23G 6E 7P · 76-40",
+    "e": "69%",
+    "x": "Campeona del Apertura y del Clausura"
+   },
+   {
+    "s": "Sub-18",
+    "r": "33 PJ · 17G 7E 9P · 89-56",
+    "e": "59%",
+    "x": "Semifinal del Clausura"
+   },
+   {
+    "s": "Sub-16",
+    "r": "35 PJ · 25G 6E 4P · 92-36",
+    "e": "77%",
+    "x": "Campeona del Apertura"
+   },
+   {
+    "s": "Sub-15",
+    "r": "32 PJ · 22G 6E 4P · 95-35",
+    "e": "75%",
+    "x": "Cuartos de final en los dos torneos"
+   }
+  ],
+  "plan": [
+   {
+    "j": "Matías Bordón",
+    "a": "2007",
+    "rol": "Vuelve de préstamo: competir por un lugar en la rotación"
+   },
+   {
+    "j": "Nicolás Girón",
+    "a": "2007",
+    "rol": "Extremo de 1 vs 1: goles en las dos finales Sub-20"
+   },
+   {
+    "j": "Mathías Contreras",
+    "a": "2008",
+    "rol": "Mediocentro: recambio del eje (debutó en 2026)"
+   },
+   {
+    "j": "Francisco Daza",
+    "a": "2008",
+    "rol": "73' en Liga 2026: integrar al microciclo"
+   },
+   {
+    "j": "José Ignacio Salas",
+    "a": "2008",
+    "rol": "Central: entrenar con Primera en días de carga"
+   },
+   {
+    "j": "Amaro Pérez",
+    "a": "2009",
+    "rol": "Delantero: dos goles en la final del Clausura Sub-20"
+   }
+  ],
+  "minutos": {
+   "t": "Plan de minutos para los nacidos desde 2007",
+   "fases": [
+    {
+     "f": "Fechas 1 a 10",
+     "m": "45' por partido",
+     "d": "Ingresos en segundos tiempos",
+     "tot": 450
+    },
+    {
+     "f": "Fechas 11 a 20",
+     "m": "70' por partido",
+     "d": "Un juvenil titular en la rotación",
+     "tot": 700
+    },
+    {
+     "f": "Fechas 21 a 30",
+     "m": "75' por partido",
+     "d": "Juveniles consolidados en el equipo",
+     "tot": 750
+    }
+   ],
+   "total": "1.900'",
+   "nota": "Supera el escenario de 1.890' sin dejarlo para el final del torneo. El escenario se ajusta cuando se confirmen las bases 2027."
+  }
  },
  "c12": {
   "titulo": "Gestión humana y cultura competitiva",
@@ -2508,7 +2837,24 @@
     "v": null
    }
   ],
-  "concl": "Una identidad se sostiene con personas que la creen: un grupo que sabe qué se le pide, por qué y cómo lo vamos a ayudar."
+  "concl": "Una identidad se sostiene con personas que la creen: un grupo que sabe qué se le pide, por qué y cómo lo vamos a ayudar.",
+  "evidencias": [
+   {
+    "v": "13",
+    "t": "videos de cumplimiento de consignas en Águilas",
+    "d": "Cada partido se devuelve al plantel con clips de lo que salió y lo que no."
+   },
+   {
+    "v": "312",
+    "t": "videos compartidos con el plantel en OpenBase",
+    "d": "Cada jugador los ve en su teléfono y sabemos quién los vio."
+   },
+   {
+    "v": "33",
+    "t": "jugadores con acceso a la app",
+    "d": "Su plan del día, su carga, sus videos y los comunicados del cuerpo técnico."
+   }
+  ]
  },
  "c13": {
   "titulo": "Área de rendimiento e indicadores",
@@ -3063,7 +3409,49 @@
    }
   ],
   "cierre": "Venimos a reconstruir una identidad cruzada reconocible. Tenemos el modelo, la metodología, la plataforma y el equipo de trabajo para hacerlo junto al club.",
-  "concl": "El objetivo final: que la UC sea reconocible por su juego. Dejamos una identidad y una forma de trabajar que perduran."
+  "concl": "El objetivo final: que la UC sea reconocible por su juego. Dejamos una identidad y una forma de trabajar que perduran.",
+  "metas": [
+   {
+    "a": "Liga de Primera",
+    "m": "Pelear el título y clasificar a copa internacional",
+    "b": "3º en 2026"
+   },
+   {
+    "a": "Copa Sudamericana",
+    "m": "Superar la 1ª fase y competir la fase de grupos",
+    "b": "1ª fase vs Deportes La Serena"
+   },
+   {
+    "a": "Identidad de juego",
+    "m": "25% de las recuperaciones en campo rival",
+    "b": "15% en los últimos 10 partidos"
+   },
+   {
+    "a": "Gol repartido",
+    "m": "Que la mitad de los goles no sean de Zampedri ni de Giani",
+    "b": "64% de los goles en dos jugadores"
+   },
+   {
+    "a": "Juveniles",
+    "m": "1.900' de nacidos desde 2007 y dos juveniles con más de 900'",
+    "b": "103' en 2026"
+   },
+   {
+    "a": "Disponibilidad",
+    "m": "Menos lesiones musculares por sobrecarga",
+    "b": "Línea de base en la pretemporada"
+   }
+  ],
+  "recursos": {
+   "t": "Lo que necesita el proyecto",
+   "items": [
+    "GPS para todo el plantel en entrenamientos y partidos",
+    "Nutricionista y control de composición corporal",
+    "Gimnasio y residencia de San Carlos de Apoquindo para la concentración",
+    "Acceso coordinado a las formativas y a sus cargas",
+    "OpenBase para el cuerpo técnico, el cuerpo médico y los jugadores"
+   ]
+  }
  },
  "videos": [
   {
