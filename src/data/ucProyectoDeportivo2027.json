@@ -396,8 +396,9 @@
      "Arquero como jugador más (4 vs 2)",
      "Variantes según la presión rival"
     ],
-    "video": "PjaEKllybV0",
-    "img": null
+    "video": "Wn5bNXwuu2I",
+    "img": null,
+    "vt": "Águilas · posesión 4 vs 3 (+2): la progresión empieza en la organización"
    },
    {
     "f": "Ataque posicional",
@@ -408,8 +409,9 @@
      "Laterales cerrados como base de equilibrio",
      "Cambios de orientación para atacar el lado débil"
     ],
-    "video": "FY31idiM-XI",
-    "img": null
+    "video": "MQFYvmzpVOs",
+    "img": null,
+    "vt": "Águilas · progresión estructural 11 vs 11"
    },
    {
     "f": "Ataque a defensas cerradas",
@@ -420,8 +422,9 @@
      "Pelota cruzada al vértice opuesto",
      "Centros hacia delante y pases pinchados"
     ],
-    "video": "s3A1Qw-fXiE",
-    "img": null
+    "video": "k_HGcEj8dgk",
+    "img": null,
+    "vt": "Águilas · superioridad numérica + finalización + centros"
    },
    {
     "f": "Presión alta",
@@ -431,8 +434,9 @@
      "Orientar hacia el central menos aplicado",
      "Defender en superioridad atrás (4 vs 3)"
     ],
-    "video": "pBcQQX9rBYM",
-    "img": null
+    "video": "fWKm9ZGOC7k",
+    "img": null,
+    "vt": "Águilas · tres zonas: defender, recuperar, atacar"
    },
    {
     "f": "Organización defensiva",
@@ -442,8 +446,9 @@
      "Salta el más cercano junto al 9",
      "Línea defensiva alta"
     ],
-    "video": "uzWC-Truzo0",
-    "img": null
+    "video": "yiE9CGtAq40",
+    "img": null,
+    "vt": "Águilas · reducidos: progresar, cambiar orientación y atacar"
    },
    {
     "f": "Transiciones",
@@ -452,8 +457,9 @@
      "Tras pérdida: los cercanos a máxima velocidad, el resto se vuelca 5 m",
      "Tras recuperación: primer pase hacia adelante si hay ventaja"
     ],
-    "video": "m1oi_KGw5Gk",
-    "img": null
+    "video": "4CTMSKYRt1E",
+    "img": null,
+    "vt": "Pressing + tenencia: 4 zonas para atacar"
    },
    {
     "f": "Balón parado",
@@ -462,8 +468,9 @@
      "Bolívar 2024-25: 68 goles de ABP",
      "Jugadas de córner y tiro libre propias"
     ],
-    "video": "YVBeU2DCRgw",
-    "img": null
+    "video": null,
+    "img": null,
+    "vt": null
    }
   ],
   "recursos": [
@@ -1239,32 +1246,32 @@
   "sub": "Cómo evaluamos a cada jugador: datos de competencia, evaluación física y lectura dentro del modelo.",
   "protocolo": [
    {
-    "t": "Antropometría",
-    "d": "Peso, talla y pliegues. Seguimiento de peso diario en OpenBase."
-   },
-   {
-    "t": "Salto CMJ",
-    "d": "Potencia y control de fatiga neuromuscular (alfombra de contacto)."
-   },
-   {
-    "t": "IFT 30-15",
-    "d": "Capacidad intermitente específica y prescripción individual de carreras."
+    "t": "Examen médico y antropometría",
+    "d": "Día 1. Peso y pliegues; peso diario en OpenBase."
    },
    {
     "t": "FMS",
-    "d": "Patrones de movimiento y riesgo de lesión."
+    "d": "Día 1. Define las activaciones individuales."
    },
    {
-    "t": "Perfil de velocidad (MSS)",
-    "d": "Velocidad máxima por GPS como referencia individual."
+    "t": "CMJ",
+    "d": "Día 1. Línea de base de potencia y de readiness."
    },
    {
-    "t": "Fuerza-velocidad",
-    "d": "Velocidad de ejecución con encoder en el gimnasio."
+    "t": "IMTP",
+    "d": "Día 1. Fuerza máxima isométrica."
+   },
+   {
+    "t": "30-15 IFT",
+    "d": "Días 1-2. VIFT para dosificar el trabajo intermitente."
+   },
+   {
+    "t": "Vmax por GPS",
+    "d": "Continuo. Referencia para sprint y tempo."
    },
    {
     "t": "Lectura en el modelo",
-    "d": "Video de 2026 y de los primeros entrenamientos: comportamiento en cada fase."
+    "d": "Video 2026 y primeros entrenamientos, fase por fase."
    }
   ],
   "datos": [
@@ -1580,37 +1587,37 @@
    {
     "d": "LUN",
     "md": "MD+1",
-    "t": "Libre / regenerativo titulares",
+    "t": "Recuperación (jugaron) · compensación (no jugaron)",
     "c": "rec"
    },
    {
     "d": "MAR",
     "md": "MD+2",
-    "t": "Recuperación activa · compensatorio suplentes",
-    "c": "rec"
+    "t": "Descanso",
+    "c": "off"
    },
    {
     "d": "MIÉ",
     "md": "MD-4",
-    "t": "Fuerza (tensión) · subprincipios · dinámica intensiva",
+    "t": "Fuerza: único día pesado · duelos y frenos",
     "c": "alta"
    },
    {
     "d": "JUE",
     "md": "MD-3",
-    "t": "Resistencia (duración) · grandes principios · 11 vs 11",
+    "t": "Estructura y resistencia: espacios grandes, HSR",
     "c": "alta"
    },
    {
     "d": "VIE",
     "md": "MD-2",
-    "t": "Velocidad · plan de partido según rival",
+    "t": "Velocidad: sprint ≥90% Vmax · plan de partido",
     "c": "media"
    },
    {
     "d": "SÁB",
     "md": "MD-1",
-    "t": "Activación · ABP · neuromuscular",
+    "t": "Activación lúdica · balón parado",
     "c": "baja"
    }
   ],
@@ -1629,24 +1636,28 @@
     "v": "O_WrloToyWc"
    },
    {
-    "t": "8 vs 8 + comodines",
-    "v": "xPv41epzLFY"
-   },
-   {
-    "t": "Superioridad y finalización",
+    "t": "Superioridad + finalización + centros",
     "v": "k_HGcEj8dgk"
    },
    {
-    "t": "Ataques vs defensas 5 vs 3",
-    "v": "Erv5FQXFfSM"
+    "t": "Consignas del modelo: 8 vs 8",
+    "v": "aU1NlmycmM4"
    },
    {
     "t": "Progresión estructural 11 vs 11",
     "v": "MQFYvmzpVOs"
    },
    {
-    "t": "Pressing + tenencia en 4 zonas",
-    "v": "4CTMSKYRt1E"
+    "t": "Posesión 4 vs 3 (+2)",
+    "v": "Wn5bNXwuu2I"
+   },
+   {
+    "t": "Reducidos para la inteligencia táctica",
+    "v": "yiE9CGtAq40"
+   },
+   {
+    "t": "Tres zonas: defender, recuperar, atacar",
+    "v": "fWKm9ZGOC7k"
    }
   ],
   "videos_metodo": [
@@ -1655,15 +1666,11 @@
     "v": "0bT2Wv8_Rdo"
    },
    {
-    "t": "Microciclo: juego de posición",
+    "t": "Posesión y desmarque en 4 cuadrados 11 vs 11",
     "v": "zQszCfbgvns"
    },
    {
-    "t": "Microciclo: salidas",
-    "v": "BQQ1VYTgH-g"
-   },
-   {
-    "t": "Microciclo: ataques posicionales",
+    "t": "Ataques posicionales 11 vs 10",
     "v": "LX8TJ2gHBDE"
    }
   ],
@@ -1676,13 +1683,13 @@
      "k": "analisis",
      "t": "Antes: análisis del rival",
      "d": "Cómo inicia, cómo presiona, dónde es débil. Se comparte con el plantel en video.",
-     "n": 18
+     "n": 20
     },
     {
      "k": "plan",
      "t": "Cómo lo vamos a jugar: plan de partido",
      "d": "Estructuras, presión y balón parado pensados para ese rival, entrenados de martes a sábado.",
-     "n": 17
+     "n": 18
     },
     {
      "k": "consignas",
@@ -2144,28 +2151,24 @@
   ],
   "herramientas": [
    {
-    "t": "Resumen diario",
-    "d": "Video del entrenamiento del día en el teléfono de cada jugador.",
-    "v": "zfYT0NZn7U4",
-    "img": null
-   },
-   {
-    "t": "Objetivos de la semana",
-    "d": "Qué buscábamos, qué salió y qué hay que mejorar.",
-    "v": "JimH9te95Ls",
-    "img": null
-   },
-   {
-    "t": "Informe pospartido",
-    "d": "Sus acciones del partido y una charla privada con el cuerpo técnico.",
-    "v": null,
-    "img": null
+    "t": "Análisis del rival",
+    "d": "Cómo inicia, presiona y dónde es débil, en video para el plantel.",
+    "v": "bk2IX4iMbQY"
    },
    {
     "t": "Plan de partido",
-    "d": "Qué hace cada uno ante el rival de turno, con video del rival.",
-    "v": "FmmW6_ZYaSg",
-    "img": null
+    "d": "Qué hace cada uno ante ese rival.",
+    "v": "d-KxsJSB5uk"
+   },
+   {
+    "t": "Cumplimiento de consignas",
+    "d": "Qué apareció en el partido de lo planificado.",
+    "v": "SsiU2p44Z_k"
+   },
+   {
+    "t": "Informe individual",
+    "d": "Clips de cada jugador y charla privada con el cuerpo técnico.",
+    "v": null
    }
   ],
   "concl": "La cultura competitiva se construye todos los días: el jugador sabe en qué está bien, en qué tiene que mejorar y cómo lo vamos a ayudar."
@@ -2298,6 +2301,128 @@
     "Conexión con el área de inteligencia de datos del club (Francisco Toledo) y con la secretaría técnica (Javier Furwasser).",
     "Una ficha por jugador con responsable, situación, exposición competitiva y próximos compromisos, con acceso restringido a lo médico."
    ]
+  },
+  "vikingo": {
+   "t": "Cómo usamos los datos para decidir",
+   "lema": "Data-informed, no data-driven: el semáforo avisa, decide la persona.",
+   "semaforo": [
+    {
+     "c": "verde",
+     "r": "z entre −1 y +1",
+     "a": "Nada: entrena normal."
+    },
+    {
+     "c": "amarillo",
+     "r": "z entre ±1 y ±1,5",
+     "a": "Mirar y preguntar. No se cambia el plan."
+    },
+    {
+     "c": "rojo",
+     "r": "z ≥ +1,5 o ≤ −1,5",
+     "a": "Primero preguntarle al jugador. Si confirma, se ajusta."
+    }
+   ],
+   "semaforo_nota": "Cada jugador contra sí mismo: sus 5 partidos previos, por puesto. Métricas: HSR (>19,8 km/h), sprint ≥90% Vmax, aceleraciones y frenos >±3 m/s², metros por minuto.",
+   "kpis": [
+    {
+     "k": "HSR de la semana",
+     "o": "0,8–1,5× su partido",
+     "s": "hasta 2× en pretemporada"
+    },
+    {
+     "k": "Sprint ≥90% Vmax",
+     "o": "≥1 exposición por semana",
+     "s": "≥1 sprint de 30 m"
+    },
+    {
+     "k": "Minutos >85–90% FCmáx",
+     "o": "≥30' por semana",
+     "s": "en MD-4 y MD-3"
+    },
+    {
+     "k": "Acc + dec >±3 m/s²",
+     "o": "dentro de su rango de partido",
+     "s": "reducidos con cambios de dirección"
+    },
+    {
+     "k": "Preventivo de isquios",
+     "o": "nórdico ≥2 veces por semana",
+     "s": "no negociable"
+    }
+   ],
+   "readiness": [
+    "Wellness diario en la app (sueño, dolor, fatiga, ánimo)",
+    "CMJ en MD-4 y MD-1",
+    "Velocidad con carga fija (encoder)",
+    "FC submáxima en MD-3",
+    "WHOOP: recuperación y sueño"
+   ],
+   "bateria": [
+    {
+     "d": "Día 1",
+     "t": "Examen médico · antropometría · FMS"
+    },
+    {
+     "d": "Día 1",
+     "t": "CMJ · IMTP (fuerza isométrica)"
+    },
+    {
+     "d": "Día 1-2",
+     "t": "30-15 IFT (VIFT)"
+    },
+    {
+     "d": "Siempre",
+     "t": "Vmax por GPS"
+    }
+   ],
+   "arbol": [
+    "¿El partido fue más exigente de lo habitual?",
+    "¿Estaba preparado? (semana vs partido)",
+    "¿Es un evento raro o una tendencia?"
+   ],
+   "decisiones": [
+    {
+     "e": "Partido más exigente de lo habitual (≥ +1,5 z), semana bien preparada",
+     "d": "Más recuperación en MD+1 y MD+2. El día de fuerza se mantiene."
+    },
+    {
+     "e": "Partido exigente y semana más cargada que las anteriores",
+     "d": "−10 a 15% de volumen en MD-4 y MD-3. La intensidad no se toca."
+    },
+    {
+     "e": "Partido y semana altos durante 3-4 semanas seguidas",
+     "d": "Bajar el volumen sin hundir y a la semana siguiente volver a apretar."
+    },
+    {
+     "e": "Le falta carga (HSR o sprint ≤ −1,5 z)",
+     "d": "Se completa solo lo que falta: tempo para el HSR, sprint para la velocidad, intermitente para la frecuencia cardíaca. Antes, mirar el contexto: lluvia, rival, cambio táctico."
+    },
+    {
+     "e": "Varias alertas a la vez y el jugador confirma que no está bien",
+     "d": "Lo mínimo indispensable: se saca lo intenso del día."
+    }
+   ],
+   "escenarios": [
+    {
+     "n": "Alto",
+     "d": "Plan completo."
+    },
+    {
+     "n": "Medio",
+     "d": "Una serie menos en lo intenso y 20-30% menos de volumen de carrera."
+    },
+    {
+     "n": "Bajo",
+     "d": "Solo activación, movilidad, técnica y preventivo."
+    }
+   ],
+   "reglas": [
+    "Cada jugador se compara contra sí mismo, nunca contra el promedio del equipo.",
+    "Una sola métrica en rojo es una primera alarma; dos o tres juntas piden más recuperación.",
+    "Los ratios de carga aguda y crónica se miran, pero no deciden solos.",
+    "No se reacciona a un partido bajo aislado: si la semana no levanta, se compensa la siguiente.",
+    "Ante cualquier alerta, primero se le pregunta al jugador cómo está."
+   ]
   }
  },
  "c14": {
@@ -2367,84 +2492,84 @@
  },
  "videos": [
   {
+   "g": "Águilas Doradas",
+   "t": "Nuestra idea de juego",
+   "v": "MwzDwSzAa3E"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Análisis del rival: Atlético Nacional",
+   "v": "bk2IX4iMbQY"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Plan de partido vs Atlético Nacional",
+   "v": "d-KxsJSB5uk"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Cumplimiento de consignas vs Atlético Nacional",
+   "v": "SsiU2p44Z_k"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Progresiones en tres zonas",
+   "v": "O_WrloToyWc"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Superioridad + finalización + centros",
+   "v": "k_HGcEj8dgk"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Consignas del modelo: 8 vs 8",
+   "v": "aU1NlmycmM4"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Progresión estructural 11 vs 11",
+   "v": "MQFYvmzpVOs"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Posesión 4 vs 3 (+2)",
+   "v": "Wn5bNXwuu2I"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Reducidos para la inteligencia táctica",
+   "v": "yiE9CGtAq40"
+  },
+  {
+   "g": "Águilas Doradas",
+   "t": "Tres zonas: defender, recuperar, atacar",
+   "v": "fWKm9ZGOC7k"
+  },
+  {
    "g": "Metodología",
    "t": "Metodología Integrada Estructural",
    "v": "0bT2Wv8_Rdo"
   },
   {
    "g": "Metodología",
-   "t": "Desarrollo conceptual de nuestra idea",
-   "v": "ttGk4H6FL20"
-  },
-  {
-   "g": "Metodología",
-   "t": "Pretemporada",
+   "t": "Pretemporada 2025 (Bolívar)",
    "v": "qcB9qLSU9QI"
   },
   {
-   "g": "Modelo",
-   "t": "Salida base 4-1",
-   "v": "PjaEKllybV0"
+   "g": "Metodología",
+   "t": "Pressing + tenencia: 4 zonas",
+   "v": "4CTMSKYRt1E"
   },
   {
-   "g": "Modelo",
-   "t": "Arquero en la construcción",
-   "v": "84AwTdXAWaw"
+   "g": "Metodología",
+   "t": "Ataques vs defensas 5 vs 3",
+   "v": "Erv5FQXFfSM"
   },
   {
-   "g": "Modelo",
-   "t": "Ataque posicional 3-2-2-3",
-   "v": "FY31idiM-XI"
-  },
-  {
-   "g": "Modelo",
-   "t": "Ataque posicional 2-3-2-3",
-   "v": "N7Vddqqbn7I"
-  },
-  {
-   "g": "Modelo",
-   "t": "Triángulo ofensivo",
-   "v": "s3A1Qw-fXiE"
-  },
-  {
-   "g": "Modelo",
-   "t": "Presión alta mano a mano",
-   "v": "pBcQQX9rBYM"
-  },
-  {
-   "g": "Modelo",
-   "t": "Recorrido defensivo 4-1-4-1",
-   "v": "uzWC-Truzo0"
-  },
-  {
-   "g": "Modelo",
-   "t": "Mejores posesiones 2024",
-   "v": "nwhgLNTwe_k"
-  },
-  {
-   "g": "Modelo",
-   "t": "Mejores goles 2024",
-   "v": "Hf2iBx9zVDU"
-  },
-  {
-   "g": "Entrenamiento",
-   "t": "Plan de partido",
-   "v": "FmmW6_ZYaSg"
-  },
-  {
-   "g": "Entrenamiento",
-   "t": "Resumen de sesión",
-   "v": "zfYT0NZn7U4"
-  },
-  {
-   "g": "Entrenamiento",
-   "t": "Objetivos cumplidos de la semana",
-   "v": "JimH9te95Ls"
-  },
-  {
-   "g": "Entrenamiento",
-   "t": "Análisis del rival",
-   "v": "JaynkNRW1TU"
+   "g": "Metodología",
+   "t": "8 vs 8 + comodines",
+   "v": "xPv41epzLFY"
   }
  ],
  "fuentes": [

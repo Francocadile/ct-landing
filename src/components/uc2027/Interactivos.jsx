@@ -192,9 +192,9 @@ const FUENTES = [
   { t: "Evaluaciones", d: "CMJ, IFT, FMS, fuerza" },
 ];
 const EJ = [
-  { j: "Jugador A", s: "verde", t: "Entrena completo", d: "Recuperación alta, ACWR 1,05" },
-  { j: "Jugador B", s: "amarillo", t: "Sin sprint final", d: "Durmió 5 h, CMJ −7%" },
-  { j: "Jugador C", s: "rojo", t: "Trabajo diferenciado", d: "ACWR 1,48 y molestia reportada" },
+  { j: "Jugador A", s: "verde", t: "Entrena completo", d: "Todo dentro de su rango (z entre −1 y +1)" },
+  { j: "Jugador B", s: "amarillo", t: "Se le pregunta cómo está", d: "Durmió poco y CMJ por debajo de su línea" },
+  { j: "Jugador C", s: "rojo", t: "Día bajo: sin lo intenso", d: "HSR del partido +1,8 z y confirma fatiga" },
 ];
 const SEM = { verde: "#16A34A", amarillo: "#D97706", rojo: RED };
 export function FlujoRendimiento() {
@@ -213,7 +213,7 @@ export function FlujoRendimiento() {
         <div className="hidden md:flex justify-center text-3xl" style={{ color: p === 0 ? B3 : "rgba(255,255,255,.3)" }}>→</div>
         <div className="md:col-span-1 rounded-xl p-4 text-center transition" style={{ background: p === 1 ? B1 : "rgba(255,255,255,.08)" }}>
           <div style={{ ...H, fontSize: 22 }}>OpenBase</div>
-          <div className="text-[11px] text-white/80 mt-1">Readiness · ACWR · techo de sesión · alertas</div>
+          <div className="text-[11px] text-white/80 mt-1">Semáforo por jugador · readiness · alertas</div>
         </div>
         <div className="hidden md:flex justify-center text-3xl" style={{ color: p === 1 ? B3 : "rgba(255,255,255,.3)" }}>→</div>
         <div className="md:col-span-2 space-y-2">

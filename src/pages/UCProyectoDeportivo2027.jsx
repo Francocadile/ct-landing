@@ -1,5 +1,11 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import C from "../data/ucProyectoDeportivo2027.json";
+import svgMapa from "../components/uc2027/mapa_proyecto.svg?raw";
+import svgDato from "../components/uc2027/dato_respuesta.svg?raw";
+import svgRueda from "../components/uc2027/identidad_rueda.svg?raw";
+import svgMie from "../components/uc2027/mie_ciclo.svg?raw";
+import svgHub from "../components/uc2027/openbase_hub.svg?raw";
+import svgRuta from "../components/uc2027/hoja_ruta.svg?raw";
 import { PizarraUC, SemanaUC, CalendarioEnero, SimuladorSub20, FlujoRendimiento, CicloPartido } from "../components/uc2027/Interactivos.jsx";
 
 /* Proyecto Deportivo UC 2027 — versión interactiva.
@@ -30,6 +36,25 @@ function useFonts() {
 }
 
 /* ---------- piezas ---------- */
+const Svg = ({ src, className = "" }) => <div className={`uc-svg ${className}`} dangerouslySetInnerHTML={{ __html: src.replace("<svg ", '<svg style="width:100%;height:auto;display:block" ') }} />;
+const FASES = { 1: ["Punto de partida", "¿Dónde está la UC?", B2, ["01 Diagnóstico", "02 Qué transformamos"]], 2: ["Identidad", "¿Cómo queremos jugar?", B1, ["03 Identidad", "04 Modelo de juego"]], 3: ["Construcción", "¿Cómo lo construimos?", NAVY, ["05 Evaluación", "06 Plantel 2027", "07 Refuerzos", "08 Estructuras", "09 Metodología y ciclo de partido", "10 Pretemporada", "11 Cantera"]], 4: ["Competir y sostener", "¿Cómo lo sostenemos?", RED, ["12 Cultura", "13 Rendimiento y datos", "14 Plan y objetivos"]] };
+function Divisor({ n }) {
+  const [t, q, c, caps] = FASES[n];
+  return (
+    <section id={`fase${n}`} className="relative overflow-hidden scroll-mt-32" style={{ background: c }}>
+      <div className="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-3 gap-6 items-center text-white">
+        <div style={{ ...H, fontSize: "clamp(160px,22vw,300px)", lineHeight: .8, color: "rgba(255,255,255,.16)", fontWeight: 800 }}>{n}</div>
+        <div className="md:col-span-2">
+          <div style={{ ...H, letterSpacing: ".24em", fontSize: 14, fontWeight: 600, opacity: .8 }}>Fase {n} de 4</div>
+          <h2 style={{ ...H, fontSize: "clamp(44px,6vw,80px)", lineHeight: .9 }} className="mt-2">{t}</h2>
+          <p className="mt-4" style={{ ...H, textTransform: "none", fontSize: 26, fontWeight: 600 }}>{q}</p>
+          <div className="w-24 h-1.5 bg-white my-6" />
+          <div className="flex flex-wrap gap-2">{caps.map((x) => <span key={x} className="px-3 py-1 rounded-full text-sm bg-white/15">{x}</span>)}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
 function Video({ id, titulo }) {
   const [on, setOn] = useState(false);
   return (
@@ -179,6 +204,16 @@ export default function UCProyectoDeportivo2027() {
         </div>
       </nav>
 
+      {/* EL CAMINO */}
+      <section className="py-14 md:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-5">
+          <div style={{ ...H, color: B2, letterSpacing: ".2em", fontWeight: 600, fontSize: 14 }}>El proyecto en un camino</div>
+          <h2 style={{ ...H, color: B1, fontSize: "clamp(34px,5vw,56px)", lineHeight: .95 }} className="mt-1">De diciembre a toda la temporada, en 4 fases</h2>
+          <div className="mt-8"><Svg src={svgMapa} /></div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">{[1, 2, 3, 4].map((n) => <a key={n} href={`#fase${n}`} className="text-center py-2 rounded-full text-sm font-semibold text-white" style={{ background: FASES[n][2] }}>Ir a la fase {n}</a>)}</div>
+        </div>
+      </section>
+
       {/* 00 NOSOTROS */}
       <Seccion id="nosotros" num="00 · Nosotros" titulo={NS.titulo} sub={NS.intro} concl={NS.concl}>
         <Kpis items={NS.kpis} />
@@ -243,7 +278,7 @@ export default function UCProyectoDeportivo2027() {
               ))}
             </div>
             <p className="text-xs mt-3" style={{ color: "rgba(20,33,61,.6)" }}>{NS.sportdata_fuente}</p>
-            <div className="grid grid-cols-2 gap-3 mt-4"><Video id="Hf2iBx9zVDU" titulo="Mejores goles 2024" /><Video id="nwhgLNTwe_k" titulo="Mejores posesiones 2024" /></div>
+            
           </div>
         </div>
       </Seccion>
@@ -264,6 +299,7 @@ export default function UCProyectoDeportivo2027() {
         </div>
       </section>
 
+      <Divisor n={1} />
       {/* 01 DIAGNÓSTICO */}
       <Seccion id="c1" num="01 · Diagnóstico" titulo={c1.titulo} sub={c1.sub} concl={c1.concl} gris>
         <Kpis items={c1.kpis} />
@@ -317,20 +353,14 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 02 */}
       <Seccion id="c2" num="02 · Transformación" titulo={c2.titulo} sub={c2.sub} concl={c2.concl}>
-        <div className="grid md:grid-cols-2 gap-4">
-          {c2.filas.map((r) => (
-            <div key={r.eje} className="rounded-xl border p-5" style={{ borderColor: "#D6E2EF" }}>
-              <Pill>{r.eje}</Pill>
-              <div className="mt-3 font-semibold">{r.dato}</div>
-              <div className="mt-2 text-sm flex gap-2"><span style={{ color: RED }}>→</span><span>{r.resp}</span></div>
-            </div>
-          ))}
-        </div>
+        <Svg src={svgDato} className="max-w-5xl" />
       </Seccion>
 
+      <Divisor n={2} />
       {/* 03 */}
       <Seccion id="c3" num="03 · Identidad" titulo={c3.titulo} concl={c3.concl} gris>
-        <div className="grid md:grid-cols-5 gap-8">
+        <div className="grid md:grid-cols-5 gap-8 items-center mb-10">
+          <div className="md:col-span-2"><Svg src={svgRueda} /></div>
           <div className="md:col-span-3">
             <h3 style={{ ...H, color: B1, fontSize: 22 }}>Idea madre</h3>
             <p className="mt-2 text-[17px] leading-relaxed">{c3.idea_madre}</p>
@@ -371,7 +401,7 @@ export default function UCProyectoDeportivo2027() {
             <div className="font-semibold mt-1">{f.est}</div>
             <Lista className="mt-4" items={f.claves} />
           </div>
-          <div><Video key={f.video} id={f.video} titulo={`${f.f} · nuestros equipos en competencia`} /></div>
+          <div>{f.video ? <Video key={f.video} id={f.video} titulo={f.vt || f.f} /> : <div className="rounded-xl p-6 h-full flex items-center" style={{ background: LIGHT }}><p className="text-sm">Repertorio propio de balón parado, a favor y en contra, entrenado cada semana en MD-1.</p></div>}</div>
         </div>
         <div className="mt-12">
           <h3 style={{ ...H, color: B1, fontSize: 22 }}>12 recursos para atacar defensas cerradas</h3>
@@ -383,6 +413,7 @@ export default function UCProyectoDeportivo2027() {
         </div>
       </Seccion>
 
+      <Divisor n={3} />
       {/* 05 */}
       <Seccion id="c5" num="05 · Plantel" titulo={c5.titulo} sub={c5.sub} concl={c5.concl} gris>
         <div className="grid md:grid-cols-2 gap-8">
@@ -457,6 +488,7 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 09 */}
       <Seccion id="c9" num="09 · Metodología" titulo={c9.titulo} sub={c9.def} concl={c9.concl} gris>
+        <div className="max-w-xl mx-auto mb-10"><Svg src={svgMie} /></div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {c9.componentes.map((c) => (
             <div key={c.n} className="rounded-xl bg-white p-4"><div style={{ ...H, color: B3, fontSize: 40, lineHeight: .8, fontWeight: 800 }}>{c.n}</div><div className="mt-2" style={{ ...H, color: B1, fontSize: 17 }}>{c.t}</div><p className="text-[13px] mt-1">{c.d}</p></div>
@@ -465,9 +497,9 @@ export default function UCProyectoDeportivo2027() {
         <div className="mt-10"><h3 style={{ ...H, color: B1, fontSize: 22 }}>Semana tipo</h3><div className="mt-4"><SemanaUC dias={c9.semana} /></div></div>
         <div className="grid md:grid-cols-2 gap-8 mt-10">
           <div className="rounded-xl bg-white p-5"><h3 style={{ ...H, color: B1, fontSize: 22 }}>Protocolo diario en el predio</h3><Lista className="mt-3" items={c9.dia} /></div>
-          <div><Video id="0bT2Wv8_Rdo" titulo="Metodología Integrada Estructural" /><div className="grid grid-cols-3 gap-2 mt-3">{c9.videos_metodo.slice(1).map((v) => <Video key={v.v} id={v.v} titulo={v.t} />)}</div></div>
+          <div><Video id="0bT2Wv8_Rdo" titulo="Metodología Integrada Estructural" /><div className="grid grid-cols-2 gap-2 mt-3">{c9.videos_metodo.slice(1).map((v) => <Video key={v.v} id={v.v} titulo={v.t} />)}</div></div>
         </div>
-        <h3 className="mt-10" style={{ ...H, color: B1, fontSize: 22 }}>Tareas del modelo</h3>
+        <h3 className="mt-10" style={{ ...H, color: B1, fontSize: 22 }}>Así entrenamos: sesiones de Águilas Doradas</h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3">{c9.tareas.map((t) => <Video key={t.v} id={t.v} titulo={t.t} />)}</div>
       </Seccion>
 
@@ -525,6 +557,7 @@ export default function UCProyectoDeportivo2027() {
         </div>
       </Seccion>
 
+      <Divisor n={4} />
       {/* 12 */}
       <Seccion id="c12" num="12 · Cultura" titulo={c12.titulo} concl={c12.concl}>
         <div className="grid md:grid-cols-2 gap-8">
@@ -558,6 +591,30 @@ export default function UCProyectoDeportivo2027() {
 
           </div>
         </div>
+        <div className="mt-10"><Svg src={svgHub} /></div>
+        <div className="mt-12">
+          <h3 style={{ ...H, color: B1, fontSize: 26 }}>{c13.vikingo.t}</h3>
+          <p className="mt-1" style={{ ...H, textTransform: "none", color: RED, fontSize: 20, fontWeight: 600 }}>{c13.vikingo.lema}</p>
+          <div className="grid md:grid-cols-3 gap-3 mt-5">
+            {c13.vikingo.semaforo.map((x) => (
+              <div key={x.c} className="rounded-xl p-5 text-white" style={{ background: { verde: "#16A34A", amarillo: "#D97706", rojo: RED }[x.c] }}>
+                <div style={{ ...H, fontSize: 22 }}>{x.c}</div><div className="font-semibold">{x.r}</div><p className="text-sm mt-1 text-white/90">{x.a}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{c13.vikingo.semaforo_nota}</p>
+          <div className="grid md:grid-cols-5 gap-6 mt-8">
+            <div className="md:col-span-3 rounded-xl bg-white divide-y" style={{ borderColor: "#D6E2EF" }}>
+              <div className="px-4 py-2 grid grid-cols-2 gap-3" style={{ ...H, color: B1, fontSize: 14, letterSpacing: ".08em" }}><span>Lo que muestran los datos</span><span>Lo que hacemos</span></div>
+              {c13.vikingo.decisiones.map((d) => <div key={d.e} className="px-4 py-3 grid grid-cols-2 gap-3 text-sm"><span>{d.e}</span><span className="font-semibold" style={{ color: B1 }}>{d.d}</span></div>)}
+            </div>
+            <div className="md:col-span-2">
+              <div className="rounded-xl bg-white p-5"><div style={{ ...H, color: B1, fontSize: 18 }}>Objetivos semanales por jugador</div>
+                {c13.vikingo.kpis.map((k) => <div key={k.k} className="flex justify-between gap-3 py-1.5 border-b text-sm" style={{ borderColor: "#E1E9F2" }}><span>{k.k}</span><b style={{ color: B1 }}>{k.o}</b></div>)}</div>
+              <div className="rounded-xl bg-white p-5 mt-3"><div style={{ ...H, color: B1, fontSize: 18 }}>Nuestras reglas</div><Lista className="mt-2" items={c13.vikingo.reglas} /></div>
+            </div>
+          </div>
+        </div>
         <div className="mt-10 rounded-xl p-6 border-l-8 bg-white" style={{ borderColor: RED }}>
           <div style={{ ...H, color: B1, fontSize: 22 }}>{c13.propuesta_club.t}</div>
           <Lista className="mt-3" items={c13.propuesta_club.items} />
@@ -589,13 +646,7 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 14 */}
       <Seccion id="c14" num="14 · Intervención" titulo={c14.titulo} concl={c14.concl}>
-        <div className="grid md:grid-cols-4 gap-3">
-          {c14.fases.map((x) => (
-            <div key={x.f} className="rounded-b-xl p-5" style={{ background: LIGHT, borderTop: `5px solid ${B1}` }}>
-              <div style={{ ...H, color: B2, fontSize: 13, letterSpacing: ".12em" }}>{x.f}</div><div style={{ ...H, color: B1, fontSize: 26 }}>{x.t}</div><Lista className="mt-3" items={x.a} />
-            </div>
-          ))}
-        </div>
+        <div className="mb-10"><Svg src={svgRuta} /></div>
         <div className="grid md:grid-cols-4 gap-4 mt-8">{c14.objetivos.map((o) => <div key={o.t}><Pill>{o.t}</Pill><p className="text-sm mt-2">{o.d}</p></div>)}</div>
         <blockquote className="mt-10 pl-5" style={{ borderLeft: `6px solid ${RED}` }}><p style={{ ...H, textTransform: "none", color: B1, fontSize: 30, fontWeight: 600, lineHeight: 1.12 }}>{c14.cierre}</p></blockquote>
       </Seccion>
@@ -603,7 +654,7 @@ export default function UCProyectoDeportivo2027() {
       {/* VIDEOS */}
       <Seccion id="videos" num="Anexo" titulo="Cómo trabajamos, en video" gris>
         <div className="flex flex-wrap gap-2">
-          {["Todos", "Metodología", "Modelo", "Entrenamiento"].map((g) => (
+          {["Todos", "Águilas Doradas", "Metodología"].map((g) => (
             <button key={g} onClick={() => setGrupoVid(g)} className="px-4 py-1.5 rounded-full text-sm font-semibold" style={{ background: grupoVid === g ? B1 : "#fff", color: grupoVid === g ? "#fff" : B1 }}>{g}</button>
           ))}
         </div>
