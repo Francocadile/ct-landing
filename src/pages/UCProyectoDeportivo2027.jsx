@@ -418,10 +418,10 @@ export default function UCProyectoDeportivo2027() {
       <Seccion id="c5" num="05 · Plantel" titulo={c5.titulo} sub={c5.sub} concl={c5.concl} gris>
         <div className="grid md:grid-cols-2 gap-8">
           <div>
-            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Protocolo de evaluación (semana 1)</h3>
+            <h3 style={{ ...H, color: B1, fontSize: 22 }}>Cómo lo leemos</h3>
             <div className="mt-3 space-y-2">
-              {c5.protocolo.map((p) => (
-                <div key={p.t} className="rounded-lg bg-white px-4 py-3 flex gap-3"><span className="w-36 shrink-0" style={{ ...H, color: B1, fontSize: 16 }}>{p.t}</span><span className="text-sm">{p.d}</span></div>
+              {c5.lectura.map((p) => (
+                <div key={p.t} className="rounded-lg bg-white px-4 py-3 border-l-4" style={{ borderColor: B1 }}><div style={{ ...H, color: B1, fontSize: 16 }}>{p.t}</div><div className="text-sm">{p.d}</div></div>
               ))}
             </div>
           </div>
@@ -589,6 +589,17 @@ export default function UCProyectoDeportivo2027() {
           <div className="md:col-span-3">
             <div className="rounded-xl bg-white p-6 min-h-[120px]"><div style={{ ...H, color: B1, fontSize: 26 }}>{c13.openbase_modulos[modulo].t}</div><p className="mt-2">{c13.openbase_modulos[modulo].d}</p></div>
 
+          </div>
+        </div>
+        <div className="mt-10">
+          <h3 style={{ ...H, color: B1, fontSize: 26 }}>{c13.departamento.t}</h3>
+          <p className="text-sm" style={{ color: "rgba(20,33,61,.7)" }}>{c13.departamento.sub}</p>
+          <div className="grid md:grid-cols-3 gap-3 mt-4">
+            {c13.departamento.bloques.map((b, i) => (
+              <div key={b.t} className="rounded-b-xl bg-white p-5" style={{ borderTop: `5px solid ${[B1, RED, NAVY][i]}` }}>
+                <div style={{ ...H, color: [B1, RED, NAVY][i], fontSize: 20 }}>{b.t}</div><Lista className="mt-2" items={b.items} />
+              </div>
+            ))}
           </div>
         </div>
         <div className="mt-10"><Svg src={svgHub} /></div>

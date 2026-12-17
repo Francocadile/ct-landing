@@ -1243,7 +1243,7 @@
  },
  "c5": {
   "titulo": "Evaluación individual del plantel",
-  "sub": "Cómo evaluamos a cada jugador: datos de competencia, evaluación física y lectura dentro del modelo.",
+  "sub": "Datos de competencia 2026 y la lectura de cada jugador dentro de nuestro modelo.",
   "protocolo": [
    {
     "t": "Examen médico y antropometría",
@@ -1336,7 +1336,25 @@
     "f": "Wikipedia"
    }
   ],
-  "concl": "Ningún jugador se juzga por la temporada pasada: en la primera semana todos tienen su perfil completo en OpenBase y su rol definido dentro del modelo."
+  "concl": "Cada jugador tiene un rol definido en el modelo y una ficha individual que se actualiza durante toda la temporada.",
+  "lectura": [
+   {
+    "t": "Rol en el modelo",
+    "d": "Qué función cumple en cada fase: inicio, ataque posicional, presión y bloque."
+   },
+   {
+    "t": "Video 2026",
+    "d": "Sus acciones en la temporada, fase por fase."
+   },
+   {
+    "t": "Primeros entrenamientos",
+    "d": "Cómo responde a las tareas y consignas del modelo."
+   },
+   {
+    "t": "Ficha individual",
+    "d": "Rol, datos, objetivos y responsable, en OpenBase."
+   }
+  ]
  },
  "c6": {
   "titulo": "Conformación del plantel 2027",
@@ -2422,6 +2440,39 @@
     "Los ratios de carga aguda y crónica se miran, pero no deciden solos.",
     "No se reacciona a un partido bajo aislado: si la semana no levanta, se compensa la siguiente.",
     "Ante cualquier alerta, primero se le pregunta al jugador cómo está."
+   ]
+  },
+  "departamento": {
+   "t": "El departamento de rendimiento",
+   "sub": "Lo que hacemos todos los días con cada jugador.",
+   "bloques": [
+    {
+     "t": "Evaluación de pretemporada",
+     "items": [
+      "Examen médico, antropometría y FMS",
+      "CMJ e IMTP (fuerza isométrica)",
+      "30-15 IFT para el trabajo intermitente",
+      "Velocidad máxima por GPS, de forma continua"
+     ]
+    },
+    {
+     "t": "Monitoreo diario",
+     "items": [
+      "GPS en cada sesión y partido",
+      "Wellness y RPE desde la app del jugador",
+      "CMJ en MD-4 y MD-1",
+      "Encoder en el gimnasio",
+      "WHOOP: sueño y recuperación"
+     ]
+    },
+    {
+     "t": "Reglas de medición",
+     "items": [
+      "Evaluar poco y siempre igual: mismo protocolo, superficie, horario y calzado",
+      "No medir lo que no se va a usar",
+      "Un mal dato es peor que ningún dato"
+     ]
+    }
    ]
   }
  },
