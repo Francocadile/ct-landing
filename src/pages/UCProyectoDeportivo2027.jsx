@@ -218,15 +218,15 @@ function AreaRendimiento({ a }) {
       </div>
       <div className="grid md:grid-cols-2 gap-6 mt-10">
         <div>
-          <h3 style={{ ...H, color: B1, fontSize: 22 }}>Evaluación inicial: los primeros 2 días</h3>
+          <h3 style={{ ...H, color: B1, fontSize: 22 }}>Evaluación inicial: el primer día</h3>
           <div className="mt-3 rounded-xl bg-white divide-y" style={{ borderColor: "#E1E9F2" }}>
-            {a.bateria.map((b) => <div key={b.t} className="px-4 py-2.5 grid grid-cols-5 gap-3 text-sm"><span className="col-span-2 font-semibold">{b.t}</span><span className="col-span-3" style={{ color: B1 }}>{b.u}</span></div>)}
+            {a.bateria.map((b) => <div key={b.t} className="px-4 py-2.5 grid grid-cols-5 gap-3 text-sm"><span className="col-span-2 font-semibold">{b.t}<span className="block text-[11.5px] font-normal" style={{ color: "#64748B" }}>{b.m}</span></span><span className="col-span-3" style={{ color: B1 }}>{b.u}</span></div>)}
           </div>
         </div>
         <div>
           <h3 style={{ ...H, color: B1, fontSize: 22 }}>Control diario</h3>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            {a.diario.map((d) => <div key={d.t} className="rounded-lg bg-white p-3"><div style={{ ...H, color: B1, fontSize: 17 }}>{d.t}</div><div className="text-[11px] font-bold" style={{ color: RED }}>{d.c}</div><div className="text-[12.5px] mt-1">{d.d}</div></div>)}
+            {a.diario.map((d) => <div key={d.t} className={`rounded-lg bg-white p-3${d.t === "GPS" ? " col-span-2" : ""}`}><div style={{ ...H, color: B1, fontSize: 17 }}>{d.t}</div><div className="text-[11px] font-bold" style={{ color: RED }}>{d.c}</div><div className="text-[12.5px] mt-1">{d.d}</div></div>)}
           </div>
         </div>
       </div>
@@ -610,7 +610,6 @@ export default function UCProyectoDeportivo2027() {
       {/* 13 */}
       <Seccion id="c13" titulo={c13.titulo} sub={AR.intro} concl={c13.concl} gris>
         <AreaRendimiento a={AR} />
-        <div className="grid md:grid-cols-3 gap-4 mt-8"><Shot f="ob-lab.jpg" t="laboratorio de rendimiento" /><Shot f="ob-videos.jpg" t="videos con registro de quién los vio" /><Shot f="ob-rivales.jpg" t="rivales para el trabajo jugador por jugador" /></div>
         <div className="mt-12"><RendimientoVivo /></div>
         <div className="grid md:grid-cols-5 gap-8 mt-2">
           <div className="md:col-span-2"><Sub>Después de cada partido, 3 preguntas</Sub>{AR.preguntas.map((q, i) => <div key={q.q} className="flex gap-3 mb-3"><span style={{ ...H, color: B2, fontSize: 32, lineHeight: .9 }}>{i + 1}</span><div><div className="font-bold text-sm">{q.q}</div><div className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>{q.d}</div></div></div>)}</div>

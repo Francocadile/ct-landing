@@ -3131,65 +3131,65 @@
    "bateria": [
     {
      "t": "Examen médico y antropometría",
-     "m": "Estado de salud, peso, grasa y masa muscular",
+     "m": "Pliegues, masa muscular y masa grasa",
      "u": "Punto de partida del nutricionista y del cuerpo médico"
     },
     {
      "t": "Evaluación de movimiento (FMS)",
-     "m": "Limitaciones y asimetrías",
-     "u": "Define los ejercicios preventivos de cada jugador"
+     "m": "Patrones de movimiento y asimetrías",
+     "u": "Define el preventivo de cada jugador"
     },
     {
      "t": "Salto vertical (CMJ)",
-     "m": "Potencia de piernas",
-     "u": "Línea de base para saber cada semana si el jugador está fresco"
+     "m": "Altura de salto con contramovimiento",
+     "u": "Línea de base de potencia para el control semanal"
     },
     {
      "t": "Fuerza isométrica (IMTP)",
-     "m": "Fuerza máxima",
+     "m": "Fuerza máxima isométrica",
      "u": "Cuánta fuerza falta desarrollar y en quién"
     },
     {
-     "t": "Test intermitente 30-15",
-     "m": "Resistencia específica del fútbol",
-     "u": "Velocidad personal para cada trabajo de resistencia"
+     "t": "Test 30-15 IFT",
+     "m": "Velocidad final del test",
+     "u": "Calibra cada trabajo intermitente"
     },
     {
      "t": "Velocidad máxima por GPS",
-     "m": "Velocidad tope de cada jugador",
-     "u": "Cada sprint se mide contra su propio máximo"
+     "m": "Pico de velocidad individual",
+     "u": "Referencia para el umbral de sprint (90 %)"
     }
    ],
    "diario": [
     {
      "t": "GPS",
-     "c": "Cada sesión y partido",
-     "d": "Metros a alta velocidad, sprints, aceleraciones y frenadas"
+     "c": "Cada sesión, tarea y partido",
+     "d": "Distancia total y metros por minuto · carrera a más de 19,8 km/h · sprint por encima del 90 % de la velocidad máxima individual · aceleraciones y desaceleraciones de más de ±3 m/s² · velocidad máxima del día contra su máximo"
     },
     {
-     "t": "Cuestionario en la app",
-     "c": "Todos los días, antes de entrenar",
-     "d": "Sueño, dolor muscular, fatiga y ánimo"
+     "t": "Wellness",
+     "c": "Diario, antes de entrenar, en la app",
+     "d": "Sueño, dolor muscular, fatiga, estrés y ánimo, contra su propia línea de base"
     },
     {
-     "t": "Esfuerzo percibido (RPE)",
+     "t": "Carga interna",
      "c": "Después de cada sesión",
-     "d": "Qué tan dura fue la sesión para cada jugador"
+     "d": "Esfuerzo percibido (escala de Borg 0-10) × minutos de sesión"
     },
     {
-     "t": "Salto vertical",
-     "c": "Dos veces por semana",
-     "d": "Si la potencia cae, el jugador está cansado"
+     "t": "Salto vertical (CMJ)",
+     "c": "Semanal, mismo protocolo y horario",
+     "d": "Altura de salto contra su línea de base: fatiga neuromuscular"
     },
     {
      "t": "WHOOP",
      "c": "Todas las noches",
-     "d": "Calidad del sueño y recuperación fuera del club"
+     "d": "Variabilidad de la frecuencia cardíaca, frecuencia cardíaca en reposo, horas y calidad del sueño"
     },
     {
      "t": "Peso",
-     "c": "Antes y después de entrenar",
-     "d": "Cuánto líquido perdió y cuánto debe reponer"
+     "c": "Antes y después de cada sesión",
+     "d": "Pérdida de peso por sesión, para indicar a cada jugador cuánto líquido reponer"
     }
    ],
    "principios": [
