@@ -2119,10 +2119,11 @@
    "dias": [
     {
      "d": "Lun 07/09",
-     "md": "",
-     "o": "Libre",
-     "t": "Libre",
-     "v": ""
+     "md": "MD+1",
+     "o": "Compensación",
+     "t": "Jugaron: regenerativo · no jugaron: compensación",
+     "v": "",
+     "s": "Compensación"
     },
     {
      "d": "Mar 08/09",
@@ -2544,7 +2545,7 @@
    },
    {
     "d": "Lun 25",
-    "o": "Recuperación",
+    "o": "Compensación",
     "fis": "Jugaron: regenerativo · no jugaron: compensación",
     "tac": "Activación técnica y conducción progresiva",
     "pmf": "",

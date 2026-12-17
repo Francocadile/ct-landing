@@ -151,7 +151,7 @@ function CanchaXI({ nombres }) {
 }
 
 /* ---------- página ---------- */
-const OCOL = { Estructura: "#BFDBFE", Fuerza: "#FCA5A5", Velocidad: "#FDE68A", "Activación": "#99F6E4", "Recuperación": "#BBF7D0", "Evaluación": "#DDD6FE", Amistoso: "#7C3AED", Partido: "#7C3AED", Oficial: RED, Libre: "#E2E8F0" };
+const OCOL = { Estructura: "#BFDBFE", Fuerza: "#FCA5A5", Velocidad: "#FDE68A", "Activación": "#99F6E4", "Recuperación": "#BBF7D0", "Compensación": "#F9A8D4", "Evaluación": "#DDD6FE", Amistoso: "#7C3AED", Partido: "#7C3AED", Oficial: RED, Libre: "#E2E8F0" };
 const Tag = ({ o }) => <span className="inline-block px-2 py-0.5 rounded text-[11px] font-bold" style={{ background: OCOL[o], color: ["Amistoso", "Partido", "Oficial"].includes(o) ? "#fff" : NAVY }}>{o}</span>;
 function SemanaReal({ sr }) {
   return (
@@ -161,6 +161,13 @@ function SemanaReal({ sr }) {
       <div className="grid grid-cols-2 md:grid-cols-7 gap-2 mt-4">
         {sr.dias.map((d) => d.o === "Libre" ? (
           <div key={d.d} className="rounded-lg p-3 flex flex-col items-center justify-center" style={{ background: "#F1F5F9" }}><div style={{ ...H, fontSize: 15 }}>{d.d}</div><div style={{ ...H, color: "#94A3B8" }}>Libre</div></div>
+        ) : !d.v ? (
+          <div key={d.d} className="rounded-lg p-3 bg-white border" style={{ borderColor: "#D6E2EF" }}>
+            <div className="flex justify-between"><span style={{ ...H, fontSize: 15 }}>{d.d}</span><span style={{ ...H, color: B2, fontSize: 13 }}>{d.md}</span></div>
+            <div className="mt-1"><Tag o={d.o} /></div>
+            <div className="text-[11px] font-bold mt-1.5" style={{ color: "#64748B" }}>{d.s}</div>
+            <div className="text-[12.5px] leading-snug mt-0.5 min-h-[54px]">{d.t}</div>
+          </div>
         ) : (
           <a key={d.d} href={`https://youtu.be/${d.v}`} target="_blank" rel="noopener noreferrer" className="rounded-lg p-3 bg-white border transition hover:-translate-y-1 hover:shadow-lg" style={{ borderColor: d.o === "Partido" ? "#C4B5FD" : "#D6E2EF" }}>
             <div className="flex justify-between"><span style={{ ...H, fontSize: 15 }}>{d.d}</span><span style={{ ...H, color: B2, fontSize: 13 }}>{d.md}</span></div>
@@ -259,7 +266,7 @@ const Tabla = ({ head, rows }) => (
   </div>
 );
 const EC = { Sigue: ["#DCFCE7", "#15803D"], Llega: ["#DBEAFE", B1], "Sin definir": ["#FEF3C7", "#B45309"] };
-const ORI = [["Estructura", "Juego en espacios amplios, 11 vs 11: el modelo en su forma real."], ["Fuerza", "Duelos y espacios reducidos, más gimnasio por grupos: fuerza aplicada al juego."], ["Velocidad", "Acciones cortas e intensas, sprints y balón parado."], ["Activación", "Víspera del partido: poco volumen, mucha precisión y plan de partido."], ["Recuperación", "Los que jugaron regeneran; los que no jugaron compensan la carga."]];
+const ORI = [["Estructura", "Juego en espacios amplios, 11 vs 11: el modelo en su forma real."], ["Fuerza", "Duelos y espacios reducidos, más gimnasio por grupos: fuerza aplicada al juego."], ["Velocidad", "Acciones cortas e intensas, sprints y balón parado."], ["Activación", "Víspera del partido: poco volumen, mucha precisión y plan de partido."], ["Recuperación", "Los que jugaron regeneran: carrera suave, movilidad y técnica sin presión."], ["Compensación", "Los que no jugaron o jugaron poco reciben la carga que el partido no les dio."]];
 
 function DiaPre({ d }) {
   if (d.o === "Libre") return <div className="rounded-lg p-2.5 text-center" style={{ background: "#F1F5F9" }}><div style={{ ...H, fontSize: 14 }}>{d.d}</div><div style={{ ...H, color: "#94A3B8" }} className="mt-2">Libre</div></div>;
