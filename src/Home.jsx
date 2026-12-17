@@ -6,6 +6,7 @@ import Convicciones from "./sections/Convicciones";
 import PizarraSeccion from "./sections/PizarraSeccion";
 import Records from "./sections/Records";
 import AnalisisExterno from "./sections/AnalisisExterno";
+import EnLosLibros from "./sections/EnLosLibros";
 import WorldComparison from "./sections/WorldComparison";
 import ClubsWorked from "./sections/ClubsWorked";
 import PropuestaClub from "./sections/PropuestaClub";
@@ -28,6 +29,7 @@ export default function Home() {
       {/* El rendimiento */}
       <Records />
       <AnalisisExterno />
+      <EnLosLibros />
       <WorldComparison />
       <ClubsWorked />
       {/* El método */}

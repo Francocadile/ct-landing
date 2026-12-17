@@ -30,6 +30,7 @@ const NAV = [
     { es: "Último proceso", en: "Latest process", pt: "Último processo", href: "/#ultimo-proceso" },
     { es: "En números", en: "In numbers", pt: "Em números", href: "/#records" },
     { es: "Análisis externo", en: "External analysis", pt: "Análise externa", href: "/#datos" },
+    { es: "En los libros", en: "In print", pt: "Nos livros", href: "/#libro" },
     { es: "Videoteca", en: "Video library", pt: "Videoteca", href: "/#videos" },
   ] },
   { es: "Institucional", en: "For clubs", pt: "Institucional", items: [
