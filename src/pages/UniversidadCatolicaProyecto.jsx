@@ -1,5 +1,7 @@
 import { useLayoutEffect } from "react";
-import { principiosJuego, semanaTipo, definicionModelo } from "../data/modelo.js";
+import { principiosJuego, definicionModelo } from "../data/modelo.js";
+import Pizarra from "../components/Pizarra.jsx";
+import SemanaTipo from "../components/SemanaTipo.jsx";
 
 const ESCUDO = "/img/clubs/universidad-catolica.svg";
 
@@ -127,21 +129,6 @@ function Tercios({ values, tone }) {
   );
 }
 
-function Pitch({ src, code, nombre, formacion, texto }) {
-  return (
-    <div className="card-dark p-5 md:p-6 border-t-4 border-gold-500/60" data-animate>
-      <div className="rounded-xl overflow-hidden bg-ink-900 mb-5 aspect-[4/5] flex items-center justify-center">
-        <img src={src} alt={`${nombre} ${formacion}`} className="w-full h-full object-contain" />
-      </div>
-      <div className="flex items-baseline justify-between gap-3 mb-2">
-        <span className="text-gold-500 text-xs uppercase tracking-[0.2em] font-bold">{code} · {nombre}</span>
-        <span className="font-display text-2xl font-black text-bone whitespace-nowrap leading-none">{formacion}</span>
-      </div>
-      <p className="text-bone/65 text-sm">{texto}</p>
-    </div>
-  );
-}
-
 export default function UniversidadCatolicaProyecto() {
   useLayoutEffect(() => {
     const page = document.querySelector(".uc-page");
@@ -258,9 +245,9 @@ export default function UniversidadCatolicaProyecto() {
 
             <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
               {[
-                { n: "01", t: "La pelota ordena", d: "La posesión intencionada organiza al equipo: con la pelota decidimos dónde y cómo jugar." },
-                { n: "02", t: "Dibujo equilibrado", d: "Una estructura que ataca y, al mismo tiempo, se prepara para defender." },
-                { n: "03", t: "Viajar juntos + cinco segundos", d: "Distancias cortas entre líneas y, tras la pérdida, cinco segundos para recuperar." },
+                { n: "01", t: "La pelota ordena", d: "La posesión intencionada organiza al equipo: con la pelota decidimos dónde y cómo jugar.", abrir: { modo: "fases", valor: 1 } },
+                { n: "02", t: "Dibujo equilibrado", d: "Una estructura que ataca y, al mismo tiempo, se prepara para defender.", abrir: { modo: "sistemas", valor: "SB" } },
+                { n: "03", t: "Viajar juntos + cinco segundos", d: "Distancias cortas entre líneas y, tras la pérdida, cinco segundos para recuperar.", abrir: { modo: "perdida" } },
               ].map((p) => (
                 <div key={p.n} className="card-dark border-t-4 border-gold-500 relative overflow-hidden" data-animate>
                   <div className="absolute -right-2 -top-4 font-display text-[120px] font-black text-gold-500/10 leading-none select-none">{p.n}</div>
@@ -268,6 +255,7 @@ export default function UniversidadCatolicaProyecto() {
                     <div className="font-display text-gold-500 text-sm font-bold tracking-[0.2em] mb-3">{p.n}</div>
                     <h3 className="font-display text-2xl md:text-3xl font-black text-bone tracking-tighter mb-3 leading-tight">{p.t}</h3>
                     <p className="text-bone/70 text-sm leading-relaxed">{p.d}</p>
+                    <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("pizarra:abrir", { detail: p.abrir }))} className="mt-5 text-gold-500 text-sm font-semibold hover:text-gold-400">Verlo en la pizarra →</button>
                   </div>
                 </div>
               ))}
@@ -279,13 +267,11 @@ export default function UniversidadCatolicaProyecto() {
         <section className="relative py-20 md:py-32 bg-gradient-to-b from-ink-950 via-ink-900/40 to-ink-950">
           <div className="container-x">
             <SectionTitle eyebrow="Cómo jugamos" sub="El juego de posición consiste en obtener ventajas a partir de un ordenamiento estructural. Un correcto ordenamiento permite progresar en el juego.">
-              Tres estructuras,<br /><span className="italic text-gold-500">una misma idea.</span>
+              El juego,<br /><span className="italic text-gold-500">en movimiento.</span>
             </SectionTitle>
 
-            <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-16">
-              <Pitch src="/img/modelo/sb-1433.png" code="SB" nombre="Sistema base" formacion="1-4-3-3" texto="Dibujo equilibrado: amplitud máxima, interiores entre líneas y un pivote que sostiene." />
-              <Pitch src="/img/modelo/ip-12323.png" code="IP" nombre="Inicio y progresión" formacion="1-2-3-2-3" texto="Salida desde atrás con el portero para generar superioridad y superar la primera presión." />
-              <Pitch src="/img/modelo/fd-14141.png" code="FD" nombre="Fase defensiva" formacion="1-4-1-4-1" texto="Bloque compacto, achique hacia adelante y presión coordinada tras pérdida." />
+            <div className="max-w-6xl mx-auto mb-16" data-animate>
+              <Pizarra />
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
@@ -536,22 +522,9 @@ export default function UniversidadCatolicaProyecto() {
         {/* ═════════════ MÉTODO ═════════════ */}
         <section className="relative py-20 md:py-32 bg-gradient-to-b from-ink-950 via-ink-900/40 to-ink-950">
           <div className="container-x">
-            <SectionTitle eyebrow="Metodología Integrada Estructural" sub="Combina a diario los contenidos tácticos del modelo con todas las direcciones que condicionan el rendimiento. El descanso y la recuperación son parte del entrenamiento.">
-              Una semana<br /><span className="italic text-gold-500">pensada para competir.</span>
-            </SectionTitle>
 
-            <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-12">
-              {semanaTipo.map((d) => (
-                <div key={d.dia} className={`rounded-2xl p-4 border ${d.carga.nota === "MD" ? "bg-gold-500/15 border-gold-500/50" : "bg-ink-900/70 border-bone/10"}`} data-animate>
-                  <div className={`font-display text-2xl font-black leading-none mb-1 ${d.carga.nota === "MD" ? "text-gold-500" : "text-bone"}`}>{d.carga.nota}</div>
-                  <div className="text-bone/50 text-[11px] uppercase tracking-[0.15em] mb-3">{d.dia}</div>
-                  <ul className="space-y-1.5">
-                    {d.bloques.slice(0, 4).map((b) => (
-                      <li key={b} className="text-bone/70 text-[11px] leading-snug">{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="max-w-6xl mx-auto mb-12" data-animate>
+              <SemanaTipo />
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
