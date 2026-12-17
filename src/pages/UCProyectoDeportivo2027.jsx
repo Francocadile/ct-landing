@@ -185,7 +185,7 @@ export default function UCProyectoDeportivo2027() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-8">
           {NS.staff.map((s) => (
             <div key={s.n} className="text-center">
-              <img src={`/img/staff/${{ "Flavio Robatto": "flavio-robatto", "Diego Fernández": "diego-fernandez", "Sandro Domínguez": "sandro-domingez", "Franco Cadile": "franco-cadile", "Gabriel González": "gabriel-gonzalez" }[s.n]}.png`} alt={s.n} className="w-full aspect-[4/5] object-cover object-top rounded-xl" style={{ background: LIGHT }} />
+              <img src={`${IMG}/staff-${{ "Flavio Robatto": "flavio-robatto", "Diego Fernández": "diego-fernandez", "Sandro Domínguez": "sandro-domingez", "Franco Cadile": "franco-cadile", "Gabriel González": "gabriel-gonzalez" }[s.n]}.jpg`} alt={s.n} className="w-full aspect-square object-cover object-top rounded-xl" style={{ background: LIGHT }} />
               <div className="mt-2" style={{ ...H, fontSize: 18 }}>{s.n}</div>
               <div className="text-xs" style={{ color: "rgba(20,33,61,.6)" }}>{s.r}</div>
             </div>
@@ -247,6 +247,22 @@ export default function UCProyectoDeportivo2027() {
           </div>
         </div>
       </Seccion>
+
+      {/* CAMPEONES */}
+      <section className="relative overflow-hidden" style={{ background: NAVY }}>
+        <div className="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+          <img src={`${IMG}/campeones.jpg`} alt="Cuerpo técnico campeón con Bolívar" className="w-full rounded-2xl shadow-2xl" />
+          <div className="text-white">
+            <div style={{ ...H, color: B3, letterSpacing: ".2em", fontWeight: 600, fontSize: 14 }}>Lo que hicimos</div>
+            <h2 style={{ ...H, fontSize: "clamp(38px,5vw,62px)", lineHeight: .92 }} className="mt-2">Ya sabemos lo que es levantar una copa juntos</h2>
+            <p className="mt-5 text-white/85 text-[16px] leading-relaxed">Bolívar 2024: campeón del Clausura y campeón absoluto del fútbol boliviano, con 111 goles en 49 partidos. Campeones del Torneo de Verano 2025.</p>
+            <div className="mt-8 pl-5" style={{ borderLeft: `6px solid ${RED}` }}>
+              <div style={{ ...H, color: B3, letterSpacing: ".2em", fontWeight: 600, fontSize: 14 }}>Lo que venimos a buscar</div>
+              <p className="mt-1" style={{ ...H, textTransform: "none", fontSize: 26, fontWeight: 600, lineHeight: 1.15 }}>Con el mismo grupo de trabajo, una UC reconocible que compita por todo lo que juega.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* 01 DIAGNÓSTICO */}
       <Seccion id="c1" num="01 · Diagnóstico" titulo={c1.titulo} sub={c1.sub} concl={c1.concl} gris>
