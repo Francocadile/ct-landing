@@ -128,7 +128,7 @@ export function SemanaUC({ dias }) {
 const COL = { eval: B2, off: "#CBD5E1", carga: B1, rec: B3, partido: "#7C3AED", act: "#0EA5A4", oficial: RED };
 const LEY = [["eval", "Evaluación"], ["carga", "Carga"], ["act", "Activación"], ["rec", "Recuperación"], ["partido", "Amistoso"], ["oficial", "Oficial"], ["off", "Libre"]];
 export function CalendarioEnero({ dias }) {
-  const [s, setS] = useState(11);
+  const [s, setS] = useState(8);
   const d = dias[s];
   return (
     <div className="rounded-2xl p-5" style={{ background: LIGHT }}>
@@ -143,8 +143,10 @@ export function CalendarioEnero({ dias }) {
       </div>
       <div className="mt-4 rounded-lg bg-white px-4 py-3 flex flex-wrap items-center gap-3">
         <span style={{ ...H, color: COL[d.k] === "#CBD5E1" ? NAVY : COL[d.k], fontSize: 22 }}>{d.d} de enero</span>
-        <span className="text-sm">{d.t}</span>
-        <span className="ml-auto text-xs" style={muted}>Carga {d.c}/5</span>
+        {d.o && <span className="px-2 py-0.5 rounded text-[11px] font-bold" style={{ background: COL[d.k], color: "#fff" }}>{d.o}</span>}
+        {d.turnos === 2 && <span className="px-2 py-0.5 rounded text-[11px] font-bold" style={{ background: "#E2E8F0", color: NAVY }}>2 turnos</span>}
+        {d.conc && <span className="px-2 py-0.5 rounded text-[11px] font-bold" style={{ background: "#F5B700", color: NAVY }}>Concentración</span>}
+        <span className="text-sm">{d.t !== d.o ? d.t : ""}{d.pm ? ` · Tarde: ${d.pm}` : ""}</span>
       </div>
     </div>
   );

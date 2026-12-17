@@ -151,6 +151,48 @@ function CanchaXI({ nombres }) {
 }
 
 /* ---------- página ---------- */
+const OCOL = { Estructura: "#BFDBFE", Fuerza: "#FCA5A5", Velocidad: "#FDE68A", "Activación": "#99F6E4", "Recuperación": "#BBF7D0", "Evaluación": "#DDD6FE", Amistoso: "#7C3AED", Partido: "#7C3AED", Oficial: RED, Libre: "#E2E8F0" };
+const Tag = ({ o }) => <span className="inline-block px-2 py-0.5 rounded text-[11px] font-bold" style={{ background: OCOL[o], color: ["Amistoso", "Partido", "Oficial"].includes(o) ? "#fff" : NAVY }}>{o}</span>;
+function SemanaReal({ sr }) {
+  return (
+    <div>
+      <h3 style={{ ...H, color: B1, fontSize: 26 }}>{sr.t}</h3>
+      <p className="text-sm mt-1" style={{ color: "rgba(20,33,61,.7)" }}>{sr.sub}</p>
+      <div className="grid grid-cols-2 md:grid-cols-7 gap-2 mt-4">
+        {sr.dias.map((d) => d.o === "Libre" ? (
+          <div key={d.d} className="rounded-lg p-3 flex flex-col items-center justify-center" style={{ background: "#F1F5F9" }}><div style={{ ...H, fontSize: 15 }}>{d.d}</div><div style={{ ...H, color: "#94A3B8" }}>Libre</div></div>
+        ) : (
+          <a key={d.d} href={`https://youtu.be/${d.v}`} target="_blank" rel="noopener noreferrer" className="rounded-lg p-3 bg-white border transition hover:-translate-y-1 hover:shadow-lg" style={{ borderColor: d.o === "Partido" ? "#C4B5FD" : "#D6E2EF" }}>
+            <div className="flex justify-between"><span style={{ ...H, fontSize: 15 }}>{d.d}</span><span style={{ ...H, color: B2, fontSize: 13 }}>{d.md}</span></div>
+            <div className="mt-1"><Tag o={d.o} /></div>
+            <div className="text-[11px] font-bold mt-1.5" style={{ color: "#64748B" }}>{d.s}</div>
+            <div className="text-[12.5px] leading-snug mt-0.5 min-h-[54px]">{d.t}</div>
+            <div className="text-[11px] font-extrabold mt-1" style={{ color: RED }}>▶ Ver video</div>
+          </a>
+        ))}
+      </div>
+      <figure className="mt-5"><img src={`${IMG}/ob-semana-mc13.jpg`} alt="OpenBase · plan semanal" className="w-full rounded-xl border shadow-md" style={{ borderColor: "#D6E2EF" }} loading="lazy" />
+        <figcaption className="text-xs mt-1.5 font-semibold" style={{ color: B1 }}>OpenBase · plan semanal del microciclo 13 (Águilas Doradas)</figcaption></figure>
+    </div>
+  );
+}
+function PretempoReal({ r }) {
+  return (
+    <div className="grid md:grid-cols-5 gap-6 items-start">
+      <figure className="md:col-span-3"><img src={`${IMG}/ob-semana-mc1.jpg`} alt="OpenBase · pretemporada" className="w-full rounded-xl border shadow-md" style={{ borderColor: "#D6E2EF" }} loading="lazy" />
+        <figcaption className="text-xs mt-1.5 font-semibold" style={{ color: B1 }}>OpenBase · microciclo 1 de la pretemporada (Águilas Doradas)</figcaption></figure>
+      <div className="md:col-span-2 rounded-xl bg-white divide-y" style={{ borderColor: "#E1E9F2" }}>
+        {r.sesiones.map((x) => (
+          <a key={x.v} href={`https://youtu.be/${x.v}`} target="_blank" rel="noopener noreferrer" className="flex gap-3 px-4 py-2.5 hover:bg-[#F8FAFC]">
+            <div className="w-20 shrink-0"><div style={{ ...H, fontSize: 14 }}>{x.d}</div><Tag o={x.o} /></div>
+            <div><div className="text-[13px] font-bold">{x.s} <span style={{ color: RED }}>▶</span></div><div className="text-[12.5px]">{x.t}</div></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function AreaRendimiento({ a }) {
   const cols = [B2, B1, NAVY, RED];
   return (
@@ -551,6 +593,7 @@ export default function UCProyectoDeportivo2027() {
       </Seccion>
 
       {/* CICLO DE PARTIDO */}
+      <section className="py-14 bg-white"><div className="max-w-6xl mx-auto px-5"><SemanaReal sr={c9.semana_real} /></div></section>
       <Seccion id="partido" num="09 · Metodología" titulo={c9.ciclo.t} sub={c9.ciclo.sub} concl={c9.ciclo.uc}>
         <CicloPartido ciclo={c9.ciclo} Video={Video} />
       </Seccion>
@@ -588,6 +631,9 @@ export default function UCProyectoDeportivo2027() {
             </div>
           ))}
         </div>
+        <h3 className="mt-14" style={{ ...H, color: B1, fontSize: 26 }}>{c10.real.t}</h3>
+        <p className="text-sm mt-1 mb-4" style={{ color: "rgba(20,33,61,.7)" }}>{c10.real.sub}</p>
+        <PretempoReal r={c10.real} />
       </Seccion>
 
       {/* 11 */}

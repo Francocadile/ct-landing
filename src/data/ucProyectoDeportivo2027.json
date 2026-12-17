@@ -1883,6 +1883,67 @@
     }
    ],
    "uc": "La identidad también se compite: el mismo ciclo para cada rival de Liga, Copa Chile, Supercopa y Sudamericana."
+  },
+  "semana_real": {
+   "t": "Una semana real: Águilas Doradas vs Atlético Nacional",
+   "sub": "Microciclo 13 de la Liga BetPlay 2026-II, tal como quedó planificado en OpenBase, con el video de cada sesión.",
+   "dias": [
+    {
+     "d": "Lun 07/09",
+     "md": "",
+     "o": "Libre",
+     "t": "Libre",
+     "v": ""
+    },
+    {
+     "d": "Mar 08/09",
+     "md": "MD-5",
+     "o": "Estructura",
+     "s": "Sesión 59",
+     "t": "Juego sectorizado (11 vs 11)",
+     "v": "u_eZXkZu1gc"
+    },
+    {
+     "d": "Mié 09/09",
+     "md": "MD-4",
+     "o": "Fuerza",
+     "s": "Sesión 60",
+     "t": "Fuerza especial por grupos · partido condicionado en 3/4 para promover el juego externo",
+     "v": "y-uDaFyPxCw"
+    },
+    {
+     "d": "Jue 10/09",
+     "md": "MD-3",
+     "o": "Estructura",
+     "s": "Sesión 61",
+     "t": "Juego de progresiones · táctico principal vs Nacional",
+     "v": "R7XvCoRj48o"
+    },
+    {
+     "d": "Vie 11/09",
+     "md": "MD-2",
+     "o": "Velocidad",
+     "s": "Sesión 62",
+     "t": "Partido de balón parado · táctico defensivo vs Nacional",
+     "v": "nA4rwVMQ5YU"
+    },
+    {
+     "d": "Sáb 12/09",
+     "md": "MD-1",
+     "o": "Activación",
+     "s": "Sesión 63",
+     "t": "Pre-partido vs Atlético Nacional",
+     "v": "8ggVk6UMWgA"
+    },
+    {
+     "d": "Dom 13/09",
+     "md": "MD",
+     "o": "Partido",
+     "s": "Partido",
+     "t": "vs Atlético Nacional",
+     "v": "4qOnZhtef3U"
+    }
+   ]
   }
  },
  "c10": {
@@ -1946,235 +2007,293 @@
   "dias": [
    {
     "d": "Dom 3",
-    "t": "Llegada · examen médico, antropometría y composición corporal",
-    "c": 1,
-    "k": "eval",
+    "o": "Evaluación",
+    "t": "Exámenes médicos, antropometría y composición corporal",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "eval",
+    "c": 2
    },
    {
     "d": "Lun 4",
-    "t": "AM fuerza isométrica (IMTP), CMJ y FMS · PM IFT 30-15",
-    "c": 3,
-    "k": "eval",
+    "o": "Evaluación",
+    "t": "Evaluaciones físicas: CMJ, fuerza isométrica (IMTP) y FMS",
+    "pm": "Test intermitente 30-15",
     "turnos": 2,
-    "conc": false
+    "conc": false,
+    "k": "eval",
+    "c": 2
    },
    {
     "d": "Mar 5",
-    "t": "AM fuerza · PM salida 4-1 y salida con línea de 4",
-    "c": 3,
-    "k": "carga",
+    "o": "Estructura",
+    "t": "Partido reducido de posesiones intencionadas (11 vs 11)",
+    "pm": "Gimnasio: fuerza especial por grupos",
     "turnos": 2,
-    "conc": false
+    "conc": false,
+    "k": "carga",
+    "c": 3
    },
    {
     "d": "Mié 6",
-    "t": "Velocidad y Vmax con GPS · posesiones 4 vs 4 + 3",
-    "c": 3,
-    "k": "carga",
+    "o": "Fuerza",
+    "t": "Ataques posicionales en 3/4 de cancha (11 vs 11)",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "carga",
+    "c": 4
    },
    {
     "d": "Jue 7",
-    "t": "AM resistencia específica · PM presión alta mano a mano",
-    "c": 4,
-    "k": "carga",
+    "o": "Fuerza",
+    "t": "Partido condicionado de triángulos ofensivos (11 vs 11)",
+    "pm": "Gimnasio: fuerza especial por grupos",
     "turnos": 2,
-    "conc": false
+    "conc": false,
+    "k": "carga",
+    "c": 4
    },
    {
     "d": "Vie 8",
-    "t": "Recuperación activa · video del modelo",
-    "c": 1,
-    "k": "rec",
+    "o": "Recuperación",
+    "t": "Ataques posicionales para mejorar comportamientos (10 vs 11)",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "rec",
+    "c": 1
    },
    {
     "d": "Sáb 9",
-    "t": "Amistoso 1 · 3 tiempos de 30' (todo el plantel)",
-    "c": 4,
-    "k": "partido",
+    "o": "Amistoso",
+    "t": "Amistoso 1 · 3 tiempos de 30' con todo el plantel",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "partido",
+    "c": 4
    },
    {
     "d": "Dom 10",
+    "o": "Libre",
     "t": "Libre",
-    "c": 0,
-    "k": "off",
+    "pm": "",
     "turnos": 0,
-    "conc": false
+    "conc": false,
+    "k": "off",
+    "c": 0
    },
    {
     "d": "Lun 11",
-    "t": "AM fuerza · PM ataque en 3-2-2-3",
-    "c": 4,
-    "k": "carga",
+    "o": "Estructura",
+    "t": "Juego de progresión estructural (11 vs 11)",
+    "pm": "Gimnasio: fuerza especial por grupos",
     "turnos": 2,
-    "conc": true
+    "conc": true,
+    "k": "carga",
+    "c": 3
    },
    {
     "d": "Mar 12",
-    "t": "AM resistencia · PM bloque 4-1-4-1 y pérdida de 5 segundos",
-    "c": 5,
-    "k": "carga",
+    "o": "Fuerza",
+    "t": "Juego sectorizado para triángulos ofensivos (11 vs 11)",
+    "pm": "Desarrollo por grupos (A y B)",
     "turnos": 2,
-    "conc": true
+    "conc": true,
+    "k": "carga",
+    "c": 4
    },
    {
     "d": "Mié 13",
+    "o": "Amistoso",
     "t": "Amistoso 2 · dos equipos de 60'",
-    "c": 4,
-    "k": "partido",
+    "pm": "",
     "turnos": 1,
-    "conc": true
+    "conc": true,
+    "k": "partido",
+    "c": 4
    },
    {
     "d": "Jue 14",
-    "t": "AM fuerza y regenerativo · PM 11 vs 11 del modelo",
-    "c": 4,
-    "k": "carga",
+    "o": "Velocidad",
+    "t": "Murder Ball (11 vs 11)",
+    "pm": "Partido de balón parado",
     "turnos": 2,
-    "conc": true
+    "conc": true,
+    "k": "act",
+    "c": 3
    },
    {
     "d": "Vie 15",
-    "t": "velocidad y balón parado",
-    "c": 3,
-    "k": "act",
+    "o": "Activación",
+    "t": "Táctico principal y balón parado",
+    "pm": "",
     "turnos": 1,
-    "conc": true
+    "conc": true,
+    "k": "act",
+    "c": 2
    },
    {
     "d": "Sáb 16",
+    "o": "Amistoso",
     "t": "Amistoso 3 · once probable 60', resto 30'",
-    "c": 4,
-    "k": "partido",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "partido",
+    "c": 4
    },
    {
     "d": "Dom 17",
+    "o": "Libre",
     "t": "Libre",
-    "c": 0,
-    "k": "off",
+    "pm": "",
     "turnos": 0,
-    "conc": false
+    "conc": false,
+    "k": "off",
+    "c": 0
    },
    {
     "d": "Lun 18",
-    "t": "MD-1 · activación, balón parado y plan de partido · viaje",
-    "c": 2,
-    "k": "act",
+    "o": "Activación",
+    "t": "Pre-partido vs Colo-Colo · viaje a Coquimbo",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "act",
+    "c": 2
    },
    {
     "d": "Mar 19",
-    "t": "Supercopa · semifinal vs Colo-Colo (Coquimbo)",
-    "c": 5,
-    "k": "oficial",
+    "o": "Oficial",
+    "t": "Supercopa · semifinal vs Colo-Colo",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "oficial",
+    "c": 5
    },
    {
     "d": "Mié 20",
-    "t": "MD+1 · regenerativo titulares / carga suplentes",
-    "c": 1,
-    "k": "rec",
+    "o": "Recuperación",
+    "t": "Regenerativo titulares · compensación suplentes",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "rec",
+    "c": 1
    },
    {
     "d": "Jue 21",
-    "t": "MD+2 · recuperación y video",
-    "c": 2,
-    "k": "rec",
+    "o": "Estructura",
+    "t": "Juego de progresiones · táctico principal",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "carga",
+    "c": 3
    },
    {
     "d": "Vie 22",
-    "t": "MD-2 · velocidad y plan de partido",
-    "c": 3,
-    "k": "act",
+    "o": "Velocidad",
+    "t": "Táctico defensivo y partido de balón parado",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "act",
+    "c": 3
    },
    {
     "d": "Sáb 23",
-    "t": "MD-1 · activación y balón parado",
-    "c": 2,
-    "k": "act",
+    "o": "Activación",
+    "t": "Pre-partido",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "act",
+    "c": 2
    },
    {
     "d": "Dom 24",
+    "o": "Oficial",
     "t": "Final de Supercopa (si clasifica) o amistoso",
-    "c": 5,
-    "k": "oficial",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "oficial",
+    "c": 5
    },
    {
     "d": "Lun 25",
-    "t": "MD+1 · regenerativo",
-    "c": 1,
-    "k": "rec",
-    "turnos": 1,
-    "conc": false
+    "o": "Libre",
+    "t": "Libre",
+    "pm": "",
+    "turnos": 0,
+    "conc": false,
+    "k": "off",
+    "c": 0
    },
    {
     "d": "Mar 26",
-    "t": "MD+2 · recuperación activa",
-    "c": 2,
-    "k": "rec",
+    "o": "Recuperación",
+    "t": "Regenerativo · compensación suplentes",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "rec",
+    "c": 1
    },
    {
     "d": "Mié 27",
-    "t": "MD-4 · fuerza (tensión) · subprincipios",
-    "c": 4,
-    "k": "carga",
+    "o": "Fuerza",
+    "t": "Partido condicionado en 3/4 (11 vs 11)",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "carga",
+    "c": 4
    },
    {
     "d": "Jue 28",
-    "t": "MD-3 · resistencia · 11 vs 11",
-    "c": 4,
-    "k": "carga",
+    "o": "Estructura",
+    "t": "Juego de progresiones · táctico principal",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "carga",
+    "c": 3
    },
    {
     "d": "Vie 29",
-    "t": "MD-2 · velocidad · plan de partido",
-    "c": 3,
-    "k": "act",
+    "o": "Velocidad",
+    "t": "Táctico defensivo y balón parado",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "act",
+    "c": 3
    },
    {
     "d": "Sáb 30",
-    "t": "MD-1 · activación y balón parado",
-    "c": 2,
-    "k": "act",
+    "o": "Activación",
+    "t": "Pre-partido",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "act",
+    "c": 2
    },
    {
     "d": "Dom 31",
+    "o": "Oficial",
     "t": "Liga 2027 · fecha 1 (tentativa)",
-    "c": 5,
-    "k": "oficial",
+    "pm": "",
     "turnos": 1,
-    "conc": false
+    "conc": false,
+    "k": "oficial",
+    "c": 5
    }
   ],
   "nota_dias": "Propuesta sujeta a las fechas oficiales y al acuerdo con el club y el plantel sobre la fecha de vuelta.",
@@ -2203,7 +2322,59 @@
     "t": "Amistosos",
     "d": "3 antes de la Supercopa: 3 tiempos de 30' con todo el plantel, dos equipos de 60' y el once probable 60'."
    }
-  ]
+  ],
+  "real": {
+   "t": "Nuestra pretemporada en Águilas Doradas, así planificada en OpenBase",
+   "sub": "Microciclo 1 de la pretemporada 2026-II: día de evaluaciones y cada sesión con su orientación, sus tareas y su video.",
+   "sesiones": [
+    {
+     "d": "Mar 16/06",
+     "s": "Sesión 01",
+     "o": "Estructura",
+     "t": "Partido reducido de posesiones intencionadas (11 vs 11)",
+     "v": "nTLDVxQOcRU"
+    },
+    {
+     "d": "Mié 17/06",
+     "s": "Sesión 02",
+     "o": "Fuerza",
+     "t": "Ataques posicionales en 3/4 (11 vs 11)",
+     "v": "u8DlF8eiwMs"
+    },
+    {
+     "d": "Jue 18/06",
+     "s": "Sesión 03",
+     "o": "Fuerza",
+     "t": "Partido condicionado (11 vs 11)",
+     "v": "TMlqmcuOYxI"
+    },
+    {
+     "d": "Vie 19/06",
+     "s": "Sesión 04",
+     "o": "Velocidad",
+     "t": "Murder Ball (11 vs 11)",
+     "v": "2p9OIb9S_hA"
+    },
+    {
+     "d": "Sáb 20/06",
+     "s": "Sesión 05",
+     "o": "Velocidad",
+     "t": "Partido condicionado: recorridos defensivos y ataques posicionales",
+     "v": "d_0AI3ikO6k"
+    },
+    {
+     "d": "Dom 21/06",
+     "s": "Sesión 06",
+     "o": "Estructura",
+     "t": "Partido condicionado de formas de ataque del modelo",
+     "v": "A0aItiEP-Ag"
+    }
+   ],
+   "amistoso": {
+    "t": "Amistoso de la semana 2 (5-0)",
+    "v": "-wFFZGyqIWc"
+   }
+  }
  },
  "c11": {
   "titulo": "Desarrollo e integración de juveniles",
