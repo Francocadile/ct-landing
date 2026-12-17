@@ -268,8 +268,10 @@ function DiaPre({ d }) {
     <div className="rounded-lg p-2.5" style={{ background: bg, border: "1px solid #D6E2EF", borderTop: d.conc ? "5px solid #F5B700" : "1px solid #D6E2EF" }}>
       <div className="flex items-center gap-1.5 flex-wrap"><span style={{ ...H, fontSize: 14 }}>{d.d}</span>{d.turnos === 2 && <span className="text-[9px] font-extrabold px-1 rounded" style={{ background: "#E2E8F0" }}>2 TURNOS</span>}</div>
       <div className="mt-1"><Tag o={d.o} /></div>
-      <div className="text-[11.5px] leading-snug mt-1">{d.t !== d.o ? d.t : ""}</div>
-      {d.pm && <div className="text-[11px] mt-1" style={{ color: "#475569" }}><b>Tarde:</b> {d.pm}</div>}
+      {d.fis && <div className="text-[11.5px] leading-snug mt-1"><b style={{ color: RED }}>F</b> {d.fis}</div>}
+      {d.tac && <div className="text-[11.5px] leading-snug mt-1"><b style={{ color: B1 }}>T</b> {d.tac}</div>}
+      {(d.pmf || d.pmt) && <div className="mt-1.5 pt-1 border-t border-dashed" style={{ borderColor: "#CBD5E1" }}><div className="text-[10px] font-extrabold" style={{ color: "#64748B" }}>TARDE</div>
+        {d.pmf && <div className="text-[11.5px] leading-snug"><b style={{ color: RED }}>F</b> {d.pmf}</div>}{d.pmt && <div className="text-[11.5px] leading-snug"><b style={{ color: B1 }}>T</b> {d.pmt}</div>}</div>}
     </div>
   );
 }
@@ -502,12 +504,12 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 10 */}
       <Seccion id="c10" titulo={c10.titulo} sub={c10.sub} concl={c10.concl}>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">{[["3 ene", "vuelta", B1], ["16", "días a la Supercopa", B1], ["6", "dobles turnos", NAVY], ["3", "amistosos", "#7C3AED"], ["5", "días de concentración", "#B98900"]].map(([v, l, c]) => <div key={l} className="rounded-lg text-center py-2" style={{ background: LIGHT }}><span style={{ ...H, color: c, fontSize: 30 }}>{v}</span> <span className="text-sm font-semibold">{l}</span></div>)}</div>
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-2">{[["3 ene", "vuelta", B1], ["16", "días a la Supercopa", B1], ["6", "dobles turnos", NAVY], ["3", "amistosos", "#7C3AED"], ["5", "días de concentración", "#B98900"], ["2", "días libres", "#64748B"]].map(([v, l, c]) => <div key={l} className="rounded-lg text-center py-2" style={{ background: LIGHT }}><span style={{ ...H, color: c, fontSize: 30 }}>{v}</span> <span className="text-sm font-semibold">{l}</span></div>)}</div>
         {[[0, 7, "Semana 1"], [7, 14, "Semana 2"], [14, 21, "Semana 3"], [21, 29, "Semanas 4 y 5"]].map(([a, b, t]) => (
           <div key={t} className="mt-4"><div style={{ ...H, color: B2, fontSize: 15 }}>{t}</div>
             <div className="grid gap-1.5 mt-1" style={{ gridTemplateColumns: `repeat(${b - a}, minmax(120px,1fr))`, overflowX: "auto" }}>{c10.dias.slice(a, b).map((d) => <DiaPre key={d.d} d={d} />)}</div></div>
         ))}
-        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}><span className="inline-block w-6 h-1.5 align-middle mr-1" style={{ background: "#F5B700" }} />Concentración en San Carlos de Apoquindo. Formato del plan semanal de OpenBase: orientación del día, tarea principal y turno tarde.</p>
+        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}><b style={{ color: RED }}>F</b> contenido físico · <b style={{ color: B1 }}>T</b> contenido táctico-técnico · <span className="inline-block w-6 h-1.5 align-middle mx-1" style={{ background: "#F5B700" }} />concentración en San Carlos de Apoquindo. {c10.nota_dias}</p>
         <h3 className="mt-14" style={{ ...H, color: B1, fontSize: 26 }}>{c10.real.t}</h3>
         <p className="text-sm mt-1 mb-4" style={{ color: "rgba(20,33,61,.7)" }}>{c10.real.sub}</p>
         <PretempoReal r={c10.real} />
