@@ -602,6 +602,14 @@ export default function UCProyectoDeportivo2027() {
             ))}
           </div>
         </div>
+        <div className="mt-4 grid md:grid-cols-5">
+          <div className="md:col-span-5 rounded-xl p-6 text-white" style={{ background: NAVY }}>
+            <div style={{ ...H, color: B3, fontSize: 24 }}>{c13.whoop.t}</div>
+            <p className="text-sm mt-2 text-white/85">{c13.whoop.d}</p>
+            <ul className="mt-3 space-y-1.5">{c13.whoop.uso.map((u) => <li key={u} className="text-sm flex gap-2"><span style={{ color: B3 }}>●</span>{u}</li>)}</ul>
+            <div className="mt-5 text-[12px] text-white/75 border-t border-white/20 pt-3">WHOOP (noche) + wellness y RPE (app) + GPS (sesión) + evaluaciones → OpenBase calcula readiness y alertas → el cuerpo técnico decide la carga de cada jugador.</div>
+          </div>
+        </div>
         <div className="mt-10"><Svg src={svgHub} /></div>
         <div className="mt-12">
           <h3 style={{ ...H, color: B1, fontSize: 26 }}>{c13.vikingo.t}</h3>
@@ -632,8 +640,8 @@ export default function UCProyectoDeportivo2027() {
         </div>
         <h3 className="mt-12" style={{ ...H, color: B1, fontSize: 22 }}>Cómo decidimos la carga de cada jugador, cada día</h3>
         <div className="mt-4"><FlujoRendimiento /></div>
-        <div className="grid md:grid-cols-5 gap-6 mt-12">
-          <div className="md:col-span-3">
+        <div className="mt-12">
+          <div>
             <h3 style={{ ...H, color: B1, fontSize: 22 }}>Indicadores de rendimiento</h3>
             <div className="mt-3 rounded-xl bg-white divide-y" style={{ borderColor: "#D6E2EF" }}>
               {c13.indicadores.map((i) => (
@@ -645,12 +653,6 @@ export default function UCProyectoDeportivo2027() {
               ))}
             </div>
             <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>Los valores numéricos de cada objetivo se fijan con la gerencia tras la evaluación de pretemporada.</p>
-          </div>
-          <div className="md:col-span-2 rounded-xl p-6 text-white" style={{ background: NAVY }}>
-            <div style={{ ...H, color: B3, fontSize: 24 }}>{c13.whoop.t}</div>
-            <p className="text-sm mt-2 text-white/85">{c13.whoop.d}</p>
-            <ul className="mt-3 space-y-1.5">{c13.whoop.uso.map((u) => <li key={u} className="text-sm flex gap-2"><span style={{ color: B3 }}>●</span>{u}</li>)}</ul>
-            <div className="mt-5 text-[12px] text-white/75 border-t border-white/20 pt-3">WHOOP (noche) + wellness y RPE (app) + GPS (sesión) + evaluaciones → OpenBase calcula readiness y alertas → el cuerpo técnico decide la carga de cada jugador.</div>
           </div>
         </div>
       </Seccion>

@@ -2169,23 +2169,23 @@
   ],
   "herramientas": [
    {
-    "t": "Análisis del rival",
-    "d": "Cómo inicia, presiona y dónde es débil, en video para el plantel.",
-    "v": "bk2IX4iMbQY"
+    "t": "Reunión semanal de objetivos",
+    "d": "Objetivos del grupo y de cada jugador, al inicio de cada semana.",
+    "v": null
    },
    {
-    "t": "Plan de partido",
-    "d": "Qué hace cada uno ante ese rival.",
-    "v": "d-KxsJSB5uk"
+    "t": "Charla individual",
+    "d": "Después de cada partido, en privado, con su informe y sus clips.",
+    "v": null
    },
    {
-    "t": "Cumplimiento de consignas",
-    "d": "Qué apareció en el partido de lo planificado.",
-    "v": "SsiU2p44Z_k"
+    "t": "Resumen del entrenamiento",
+    "d": "Lo que se hizo en el día, en el teléfono de cada jugador.",
+    "v": null
    },
    {
-    "t": "Informe individual",
-    "d": "Clips de cada jugador y charla privada con el cuerpo técnico.",
+    "t": "Líderes del grupo",
+    "d": "Un canal directo con los referentes del plantel.",
     "v": null
    }
   ],
