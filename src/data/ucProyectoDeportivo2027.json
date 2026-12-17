@@ -2226,7 +2226,7 @@
  },
  "c10": {
   "titulo": "Planificación de la pretemporada",
-  "sub": "Volvemos el 4 de enero: 15 días hasta la semifinal de Supercopa, con 2 amistosos (y un tercero en veremos) y una semana de concentración.",
+  "sub": "Volvemos el 4 de enero: 15 días hasta la semifinal de Supercopa, con 2 amistosos (y un tercero en veremos) y una semana de concentración antes de viajar a la semifinal.",
   "hitos": [
    {
     "f": "Hasta el 3 ene",
@@ -2268,7 +2268,7 @@
    {
     "b": "Semana 2",
     "obj": "Concentración y carga",
-    "cont": "Concentración en San Carlos de Apoquindo. Amistoso 2, un tercero en veremos y el segundo día de fuerza a 72 horas del amistoso."
+    "cont": "Una semana de concentración en San Carlos de Apoquindo. Amistoso 2, un tercero en veremos y el segundo día de fuerza a 72 horas del amistoso. Al cerrar la semana, viaje a la semifinal."
    },
    {
     "b": "Semana 3",
@@ -2329,7 +2329,8 @@
     "d": "Lun 11",
     "o": "Velocidad",
     "md": "MD-2",
-    "ses": "Activación específica → Circuito RSA con sprints resistidos → Doble área en simultáneo (6 vs 6 y 6 vs 6 + 1) → Partido condicionado: recorridos defensivos y ataques posicionales (11 vs 11)"
+    "ses": "Activación específica → Circuito RSA con sprints resistidos → Doble área en simultáneo (6 vs 6 y 6 vs 6 + 1) → Partido condicionado: recorridos defensivos y ataques posicionales (11 vs 11)",
+    "conc": true
    },
    {
     "d": "Mar 12",
@@ -2371,7 +2372,8 @@
     "d": "Dom 17",
     "o": "Velocidad",
     "md": "MD-2",
-    "ses": "Activación específica → Velocidad 1: drills de aceleración y desaceleración 20-30 m específico → Táctico orientado al rival vs Colo-Colo (11 vs 11) → Partido de ABP"
+    "ses": "Activación específica → Velocidad 1: drills de aceleración y desaceleración 20-30 m específico → Táctico orientado al rival vs Colo-Colo (11 vs 11) → Partido de ABP",
+    "conc": true
    },
    {
     "d": "Lun 18",
@@ -2475,7 +2477,7 @@
    },
    {
     "t": "Concentración",
-    "d": "Del martes 12 al sábado 16 en San Carlos de Apoquindo: descanso, comidas y recuperación bajo control."
+    "d": "Toda la segunda semana, del lunes 11 al domingo 17, en San Carlos de Apoquindo: descanso, comidas y recuperación bajo control. El lunes 18 viajamos a Coquimbo para la semifinal."
    },
    {
     "t": "Sin día libre hasta la Supercopa",
@@ -2493,59 +2495,7 @@
     "t": "Hidratación y peso",
     "d": "Pesaje antes y después de cada sesión en OpenBase para ajustar la reposición de líquidos de cada jugador."
    }
-  ],
-  "real": {
-   "t": "Nuestra pretemporada en Águilas Doradas, así planificada en OpenBase",
-   "sub": "Microciclo 1 de la pretemporada 2026-II: día de evaluaciones y cada sesión con su orientación, sus tareas y su video.",
-   "sesiones": [
-    {
-     "d": "Mar 16/06",
-     "s": "Sesión 01",
-     "o": "Estructura",
-     "t": "Partido reducido de posesiones intencionadas (11 vs 11)",
-     "v": "nTLDVxQOcRU"
-    },
-    {
-     "d": "Mié 17/06",
-     "s": "Sesión 02",
-     "o": "Fuerza",
-     "t": "Ataques posicionales en 3/4 (11 vs 11)",
-     "v": "u8DlF8eiwMs"
-    },
-    {
-     "d": "Jue 18/06",
-     "s": "Sesión 03",
-     "o": "Fuerza",
-     "t": "Partido condicionado (11 vs 11)",
-     "v": "TMlqmcuOYxI"
-    },
-    {
-     "d": "Vie 19/06",
-     "s": "Sesión 04",
-     "o": "Velocidad",
-     "t": "Murder Ball (11 vs 11)",
-     "v": "2p9OIb9S_hA"
-    },
-    {
-     "d": "Sáb 20/06",
-     "s": "Sesión 05",
-     "o": "Velocidad",
-     "t": "Partido condicionado: recorridos defensivos y ataques posicionales",
-     "v": "d_0AI3ikO6k"
-    },
-    {
-     "d": "Dom 21/06",
-     "s": "Sesión 06",
-     "o": "Estructura",
-     "t": "Partido condicionado de formas de ataque del modelo",
-     "v": "A0aItiEP-Ag"
-    }
-   ],
-   "amistoso": {
-    "t": "Amistoso de la semana 2 (5-0)",
-    "v": "-wFFZGyqIWc"
-   }
-  }
+  ]
  },
  "c11": {
   "titulo": "Desarrollo e integración de juveniles",

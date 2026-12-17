@@ -525,15 +525,12 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 10 */}
       <Seccion id="c10" titulo={c10.titulo} sub={c10.sub} concl={c10.concl}>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">{[["4 ene", "vuelta", B1], ["15", "días a la semifinal", B1], ["2 + 1", "amistosos (uno en veremos)", "#7C3AED"], ["5", "días de concentración", "#B98900"]].map(([v, l, c]) => <div key={l} className="rounded-lg text-center py-2" style={{ background: LIGHT }}><span style={{ ...H, color: c, fontSize: 30 }}>{v}</span> <span className="text-sm font-semibold">{l}</span></div>)}</div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">{[["4 ene", "vuelta", B1], ["15", "días a la semifinal", B1], ["2 + 1", "amistosos (uno en veremos)", "#7C3AED"], ["1", "semana de concentración", "#B98900"]].map(([v, l, c]) => <div key={l} className="rounded-lg text-center py-2" style={{ background: LIGHT }}><span style={{ ...H, color: c, fontSize: 30 }}>{v}</span> <span className="text-sm font-semibold">{l}</span></div>)}</div>
         {[[0, 7, "Semana 1"], [7, 14, "Semana 2 · concentración en San Carlos de Apoquindo"], [14, 21, "Semana 3"], [21, 28, "Semana 4"]].map(([a, b, t], i) => (
           <div key={t} className={i === 1 ? "mt-5 rounded-xl p-2.5" : "mt-4"} style={i === 1 ? { border: "2px dashed #B98900", background: "#FFFBEB" } : undefined}><div style={{ ...H, color: i === 1 ? "#B98900" : B2, fontSize: 15 }}>{t}</div>
             <div className="grid gap-1.5 mt-1" style={{ gridTemplateColumns: `repeat(${b - a}, minmax(150px,1fr))`, overflowX: "auto" }}>{c10.dias.slice(a, b).map((d) => <DiaPre key={d.d} d={d} />)}</div></div>
         ))}
         <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{c10.nota_dias}</p>
-        <h3 className="mt-14" style={{ ...H, color: B1, fontSize: 26 }}>{c10.real.t}</h3>
-        <p className="text-sm mt-1 mb-4" style={{ color: "rgba(20,33,61,.7)" }}>{c10.real.sub}</p>
-        <PretempoReal r={c10.real} />
         <Sub>Cómo la organizamos en la UC</Sub>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">{c10.claves.map((x, i) => <Card key={x.t} style={{ borderTop: `5px solid ${[B2, NAVY, "#F5B700", RED, "#7C3AED", "#15803D", B1][i]}` }}><div style={{ ...H, color: B1, fontSize: 19 }}>{x.t}</div><p className="text-[13px] mt-1">{x.d}</p></Card>)}</div>
       </Seccion>
