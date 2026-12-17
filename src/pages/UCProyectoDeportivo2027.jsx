@@ -151,7 +151,7 @@ function CanchaXI({ nombres }) {
 }
 
 /* ---------- página ---------- */
-const OCOL = { Estructura: "#BFDBFE", Fuerza: "#FCA5A5", Velocidad: "#FDE68A", "Activación": "#99F6E4", "Recuperación": "#BBF7D0", "Compensación": "#F9A8D4", "Evaluación": "#DDD6FE", Amistoso: "#7C3AED", Partido: "#7C3AED", Oficial: RED, Libre: "#E2E8F0" };
+const OCOL = { Estructura: "#BFDBFE", Fuerza: "#FCA5A5", Velocidad: "#FDE68A", "Activación": "#99F6E4", "Recuperación": "#BBF7D0", "Compensación": "#F9A8D4", Descanso: "#E2E8F0", "Evaluación": "#DDD6FE", Amistoso: "#7C3AED", Partido: "#7C3AED", Oficial: RED, Libre: "#E2E8F0" };
 const Tag = ({ o }) => <span className="inline-block px-2 py-0.5 rounded text-[11px] font-bold" style={{ background: OCOL[o], color: ["Amistoso", "Partido", "Oficial"].includes(o) ? "#fff" : NAVY }}>{o}</span>;
 function SemanaReal({ sr }) {
   return (
@@ -268,17 +268,19 @@ const Tabla = ({ head, rows }) => (
 const EC = { Sigue: ["#DCFCE7", "#15803D"], Llega: ["#DBEAFE", B1], "Sin definir": ["#FEF3C7", "#B45309"] };
 const ORI = [["Estructura", "Juego en espacios amplios, 11 vs 11: el modelo en su forma real."], ["Fuerza", "Duelos y espacios reducidos, más gimnasio por grupos: fuerza aplicada al juego."], ["Velocidad", "Acciones cortas e intensas, sprints y balón parado."], ["Activación", "Víspera del partido: poco volumen, mucha precisión y plan de partido."], ["Recuperación", "Los que jugaron regeneran: carrera suave, movilidad y técnica sin presión."], ["Compensación", "Los que no jugaron o jugaron poco reciben la carga que el partido no les dio."]];
 
+const Pasos = ({ txt }) => (
+  <ol className="mt-1.5 space-y-1">{txt.split(" → ").map((p, i) => <li key={i} className="text-[11.5px] leading-snug flex gap-1.5"><span className="shrink-0 font-extrabold" style={{ color: B2 }}>{i + 1}</span><span>{p}</span></li>)}</ol>
+);
 function DiaPre({ d }) {
-  if (d.o === "Libre") return <div className="rounded-lg p-2.5 text-center" style={{ background: "#F1F5F9" }}><div style={{ ...H, fontSize: 14 }}>{d.d}</div><div style={{ ...H, color: "#94A3B8" }} className="mt-2">Libre</div></div>;
+  if (d.o === "Descanso") return <div className="rounded-lg p-2.5 text-center flex flex-col justify-center" style={{ background: "#F1F5F9" }}><div style={{ ...H, fontSize: 14 }}>{d.d}</div><div style={{ ...H, color: "#94A3B8" }} className="mt-2">Descanso</div></div>;
   const bg = d.o === "Oficial" ? "#FEF2F2" : d.o === "Amistoso" ? "#F5F3FF" : "#fff";
   return (
-    <div className="rounded-lg p-2.5" style={{ background: bg, border: "1px solid #D6E2EF", borderTop: d.conc ? "5px solid #F5B700" : "1px solid #D6E2EF" }}>
-      <div className="flex items-center gap-1.5 flex-wrap"><span style={{ ...H, fontSize: 14 }}>{d.d}</span>{d.turnos === 2 && <span className="text-[9px] font-extrabold px-1 rounded" style={{ background: "#E2E8F0" }}>2 TURNOS</span>}</div>
-      <div className="mt-1"><Tag o={d.o} /></div>
-      {d.fis && <div className="text-[11.5px] leading-snug mt-1"><b style={{ color: RED }}>F</b> {d.fis}</div>}
-      {d.tac && <div className="text-[11.5px] leading-snug mt-1"><b style={{ color: B1 }}>T</b> {d.tac}</div>}
-      {(d.pmf || d.pmt) && <div className="mt-1.5 pt-1 border-t border-dashed" style={{ borderColor: "#CBD5E1" }}><div className="text-[10px] font-extrabold" style={{ color: "#64748B" }}>TARDE</div>
-        {d.pmf && <div className="text-[11.5px] leading-snug"><b style={{ color: RED }}>F</b> {d.pmf}</div>}{d.pmt && <div className="text-[11.5px] leading-snug"><b style={{ color: B1 }}>T</b> {d.pmt}</div>}</div>}
+    <div className="rounded-lg p-2.5" style={{ background: bg, border: "1px solid #D6E2EF" }}>
+      <div className="flex items-center justify-between gap-1.5"><span style={{ ...H, fontSize: 14 }}>{d.d}</span>{d.md && <span style={{ ...H, color: B2, fontSize: 12 }}>{d.md}</span>}</div>
+      <div className="mt-1 flex flex-wrap gap-1"><Tag o={d.o} />{d.jug && <Tag o="Compensación" />}</div>
+      {d.nota && <div className="text-[10.5px] font-extrabold mt-1" style={{ color: "#B45309" }}>{d.nota}</div>}
+      {d.ses && <Pasos txt={d.ses} />}
+      {d.jug && <><div className="text-[10px] font-extrabold mt-2" style={{ color: "#64748B" }}>JUGARON</div><Pasos txt={d.jug} /><div className="text-[10px] font-extrabold mt-2" style={{ color: "#64748B" }}>NO JUGARON</div><Pasos txt={d.nojug} /></>}
     </div>
   );
 }
@@ -523,17 +525,17 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 10 */}
       <Seccion id="c10" titulo={c10.titulo} sub={c10.sub} concl={c10.concl}>
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-2">{[["3 ene", "vuelta", B1], ["16", "días a la Supercopa", B1], ["6", "dobles turnos", NAVY], ["3", "amistosos", "#7C3AED"], ["5", "días de concentración", "#B98900"], ["2", "días libres", "#64748B"]].map(([v, l, c]) => <div key={l} className="rounded-lg text-center py-2" style={{ background: LIGHT }}><span style={{ ...H, color: c, fontSize: 30 }}>{v}</span> <span className="text-sm font-semibold">{l}</span></div>)}</div>
-        {[[0, 7, "Semana 1"], [7, 14, "Semana 2"], [14, 21, "Semana 3"], [21, 29, "Semanas 4 y 5"]].map(([a, b, t]) => (
-          <div key={t} className="mt-4"><div style={{ ...H, color: B2, fontSize: 15 }}>{t}</div>
-            <div className="grid gap-1.5 mt-1" style={{ gridTemplateColumns: `repeat(${b - a}, minmax(120px,1fr))`, overflowX: "auto" }}>{c10.dias.slice(a, b).map((d) => <DiaPre key={d.d} d={d} />)}</div></div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">{[["4 ene", "vuelta", B1], ["15", "días a la semifinal", B1], ["2 + 1", "amistosos (uno en veremos)", "#7C3AED"], ["5", "días de concentración", "#B98900"]].map(([v, l, c]) => <div key={l} className="rounded-lg text-center py-2" style={{ background: LIGHT }}><span style={{ ...H, color: c, fontSize: 30 }}>{v}</span> <span className="text-sm font-semibold">{l}</span></div>)}</div>
+        {[[0, 7, "Semana 1"], [7, 14, "Semana 2 · concentración en San Carlos de Apoquindo"], [14, 21, "Semana 3"], [21, 28, "Semana 4"]].map(([a, b, t], i) => (
+          <div key={t} className={i === 1 ? "mt-5 rounded-xl p-2.5" : "mt-4"} style={i === 1 ? { border: "2px dashed #B98900", background: "#FFFBEB" } : undefined}><div style={{ ...H, color: i === 1 ? "#B98900" : B2, fontSize: 15 }}>{t}</div>
+            <div className="grid gap-1.5 mt-1" style={{ gridTemplateColumns: `repeat(${b - a}, minmax(150px,1fr))`, overflowX: "auto" }}>{c10.dias.slice(a, b).map((d) => <DiaPre key={d.d} d={d} />)}</div></div>
         ))}
-        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}><b style={{ color: RED }}>F</b> contenido físico · <b style={{ color: B1 }}>T</b> contenido táctico-técnico · <span className="inline-block w-6 h-1.5 align-middle mx-1" style={{ background: "#F5B700" }} />concentración en San Carlos de Apoquindo. {c10.nota_dias}</p>
+        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{c10.nota_dias}</p>
         <h3 className="mt-14" style={{ ...H, color: B1, fontSize: 26 }}>{c10.real.t}</h3>
         <p className="text-sm mt-1 mb-4" style={{ color: "rgba(20,33,61,.7)" }}>{c10.real.sub}</p>
         <PretempoReal r={c10.real} />
         <Sub>Cómo la organizamos en la UC</Sub>
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">{c10.claves.map((x, i) => <Card key={x.t} style={{ borderTop: `5px solid ${[B2, NAVY, "#F5B700", "#15803D", B1, "#7C3AED"][i]}` }}><div style={{ ...H, color: B1, fontSize: 19 }}>{x.t}</div><p className="text-[13px] mt-1">{x.d}</p></Card>)}</div>
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">{c10.claves.map((x, i) => <Card key={x.t} style={{ borderTop: `5px solid ${[B2, NAVY, "#F5B700", RED, "#7C3AED", "#15803D", B1][i]}` }}><div style={{ ...H, color: B1, fontSize: 19 }}>{x.t}</div><p className="text-[13px] mt-1">{x.d}</p></Card>)}</div>
       </Seccion>
 
       {/* 11 */}
