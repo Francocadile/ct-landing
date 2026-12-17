@@ -285,7 +285,7 @@ function DiaPre({ d }) {
   );
 }
 
-function Barra({ x, color }) {
+function BarraObj({ x, color }) {
   if (x.b == null) return null;
   const max = Math.max(x.b, x.o) * 1.25;
   const pb = (x.b / max) * 100, po = (x.o / max) * 100;
@@ -317,7 +317,7 @@ function Tablero({ t }) {
                 <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style={{ background: "#F1F5F9", color: "#334155" }}>{x.freq}</span>
                 <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full text-white" style={{ background: f.color }}>{x.resp}</span>
               </div>
-              {x.b != null ? <Barra x={x} color={f.color} /> : (
+              {x.b != null ? <BarraObj x={x} color={f.color} /> : (
                 <div className="grid grid-cols-2 gap-2 mt-2.5 pt-2 border-t" style={{ borderColor: "#E1E9F2" }}>
                   <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>PARTIMOS DE</div><div className="text-[12.5px] font-semibold leading-snug">{x.base || "—"}</div></div>
                   <div><div className="text-[10px] font-extrabold" style={{ color: "#94A3B8" }}>OBJETIVO</div><div className="text-[12.5px] font-bold leading-snug" style={{ color: f.color }}>{x.obj}</div></div>
