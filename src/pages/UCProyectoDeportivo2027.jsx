@@ -496,14 +496,27 @@ export default function UCProyectoDeportivo2027() {
 
       {/* 09 */}
       <Seccion id="c9" titulo={c9.titulo} sub="Metodología Integrada Estructural: el juego es el medio y el fin del entrenamiento. Cada día tiene una orientación y todas las tareas son del modelo." concl={c9.ciclo.uc} gris>
-        <div className="grid md:grid-cols-2 gap-10 items-start">
+        <div className="grid md:grid-cols-2 gap-10 items-center">
           <Svg src={svgMie} className="max-w-md mx-auto w-full" />
-          <div>
-            <Sub>La orientación de cada día</Sub>
-            {ORI.map(([o, d]) => <div key={o} className="flex gap-3 items-center py-2 border-b" style={{ borderColor: "#D6E2EF" }}><div className="w-28"><Tag o={o} /></div><div className="text-sm">{d}</div></div>)}
-            <div className="grid grid-cols-2 gap-3 mt-5">{c9.tareas.slice(0, 2).map((t) => <Video key={t.v} id={t.v} titulo={t.t} />)}</div>
-          </div>
+          <div className="grid grid-cols-2 gap-3">{c9.tareas.slice(0, 2).map((t) => <Video key={t.v} id={t.v} titulo={t.t} />)}</div>
         </div>
+        <Sub>La orientación de cada día</Sub>
+        <p className="text-sm max-w-3xl" style={{ color: "rgba(20,33,61,.75)" }}>{c9.orientaciones.intro}</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+          {c9.orientaciones.dias.map((x) => (
+            <div key={x.o} className="rounded-xl bg-white overflow-hidden flex flex-col" style={{ border: "1px solid #D6E2EF", borderTop: `6px solid ${OCOL[x.o]}` }}>
+              <div className="px-4 pt-3"><Tag o={x.o} /><div className="text-[12px] font-semibold mt-1" style={{ color: "#64748B" }}>{x.cuando}</div></div>
+              <div className="px-4 py-3 space-y-2.5 flex-1">
+                <div><div style={{ ...H, color: RED, fontSize: 13, letterSpacing: ".1em" }}>Físico</div><p className="text-[13px] leading-snug">{x.fis}</p></div>
+                <div><div style={{ ...H, color: B1, fontSize: 13, letterSpacing: ".1em" }}>Táctico</div><p className="text-[13px] leading-snug">{x.tac}</p></div>
+                <div><div style={{ ...H, color: NAVY, fontSize: 13, letterSpacing: ".1em" }}>Tarea <span className="normal-case font-semibold text-[11px]" style={{ color: "#B45309", letterSpacing: 0 }}>· propuesta</span></div><p className="text-[13px] leading-snug">{x.tar}</p></div>
+              </div>
+              <div className="px-4 py-3 text-[12px]" style={{ background: LIGHT }}><b style={{ color: B1 }}>En Águilas:</b> {x.ej.join(" · ")}</div>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{c9.orientaciones.nota}</p>
+        <div className="mt-5 rounded-xl px-5 py-4 text-white text-center" style={{ background: NAVY, ...H, textTransform: "none", fontSize: "clamp(20px,2.6vw,28px)", fontWeight: 600 }}>{c9.orientaciones.cierre}</div>
         <div className="mt-14"><SemanaReal sr={c9.semana_real} /></div>
         <Sub>El partido, preparado y revisado · los 51 videos del semestre</Sub>
         <CicloPartido ciclo={c9.ciclo} Video={Video} />
