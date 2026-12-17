@@ -303,8 +303,8 @@
   "infra": "Complejo Raimundo Tupper (San Carlos de Apoquindo): 4 canchas, la n.º 1 Alberto Buccicardi para Primera; Fortín Cruzado con 3 sintéticas; gimnasio de alto rendimiento desde nov-2025; Casa Cruzada para unos 30 juveniles. Claro Arena: sintético FieldTurf con sello FIFA Quality Pro hasta ago-2027."
  },
  "c2": {
-  "titulo": "Lo que viene a transformar nuestro modelo",
-  "sub": "Cada dato de partida tiene una respuesta concreta en nuestra forma de jugar y de trabajar.",
+  "titulo": "Qué conservaríamos y qué cambiaríamos",
+  "sub": "Lo que la UC ya tiene y lo que nuestro modelo viene a transformar.",
   "filas": [
    {
     "dato": "13 goles con 19,2 de xG (últ. 10)",
@@ -347,7 +347,51 @@
     "eje": "Planificación"
    }
   ],
-  "concl": "No venimos a retocar lo que hay: venimos a darle a la UC una forma de jugar propia, reconocible y sostenida en el tiempo."
+  "concl": "Partimos de una base competitiva para construir una identidad propia, reconocible y sostenida en el tiempo.",
+  "conservar": [
+   {
+    "t": "Jerarquía ofensiva",
+    "d": "Zampedri, 30 goles; Giani, 9 goles y 6 asistencias."
+   },
+   {
+    "t": "Volumen de juego",
+    "d": "19,2 de xG en los últimos 10 partidos."
+   },
+   {
+    "t": "Fortaleza de local",
+    "d": "30 puntos en 15 partidos; marcó en todos."
+   },
+   {
+    "t": "Cantera ganadora",
+    "d": "Sub-20 campeona del Apertura y del Clausura."
+   },
+   {
+    "t": "Infraestructura",
+    "d": "Complejo con 7 canchas, gimnasio nuevo y residencia."
+   }
+  ],
+  "cambiar": [
+   {
+    "t": "Una identidad estable",
+    "d": "3 sistemas en 10 partidos → un modelo base con variantes entrenadas."
+   },
+   {
+    "t": "Recuperar más arriba",
+    "d": "15% de recuperaciones en campo rival → presión alta y 5 segundos tras pérdida."
+   },
+   {
+    "t": "Gol repartido",
+    "d": "64% de los goles en dos jugadores → llegada de interiores y extremos."
+   },
+   {
+    "t": "Reconstruir la salida",
+    "d": "11 bajas con el 35,4% de los pases → arquero, central zurdo y mediocentro."
+   },
+   {
+    "t": "Juveniles con minutos reales",
+    "d": "103' de nacidos desde 2007 → ruta de integración planificada."
+   }
+  ]
  },
  "c3": {
   "titulo": "Identidad futbolística propuesta",
@@ -1843,17 +1887,22 @@
  },
  "c10": {
   "titulo": "Planificación de la pretemporada",
-  "sub": "Calendario conocido a la fecha: la UC compite oficialmente a los ~10 días de volver.",
+  "sub": "Volvemos el 3 de enero: 16 días hasta la semifinal de Supercopa, con 6 dobles turnos, 3 amistosos y una semana de concentración.",
   "hitos": [
    {
-    "f": "Hasta ~8 ene",
+    "f": "Hasta el 2 ene",
     "t": "Plan individual de vacaciones",
-    "d": "Rutinas en la app de OpenBase para llegar con base aeróbica y de fuerza."
+    "d": "Rutinas en la app de OpenBase la última semana, para volver con base aeróbica y de fuerza."
    },
    {
-    "f": "~8-9 ene",
+    "f": "3 ene",
     "t": "Inicio de pretemporada",
-    "d": "Informado por la prensa (ADN): después de al menos 15 días hábiles de vacaciones."
+    "d": "Propuesta del cuerpo técnico, a acordar con el club y el plantel (el acuerdo con el sindicato fija 15 días hábiles de vacaciones)."
+   },
+   {
+    "f": "9, 13 y 16 ene",
+    "t": "3 amistosos",
+    "d": "Minutos para todo el plantel y progresión hacia el once."
    },
    {
     "f": "19 ene",
@@ -1869,193 +1918,292 @@
     "f": "~31 ene",
     "t": "Inicio de Liga 2027",
     "d": "Fecha tentativa."
-   },
-   {
-    "f": "2-4 y 9-11 mar",
-    "t": "Copa Sudamericana · 1ª fase",
-    "d": "vs Deportes La Serena (vuelta en La Serena)."
    }
   ],
   "bloques": [
    {
-    "b": "Bloque 0",
-    "f": "Vacaciones",
-    "obj": "Llegar sin perder base",
-    "cont": "Plan individual (aeróbico, fuerza, movilidad) con registro en la app."
+    "b": "Semana 1",
+    "obj": "Evaluar e instalar el modelo",
+    "cont": "Evaluación completa en 2 días. 3 dobles turnos: fuerza a la mañana y modelo a la tarde. Amistoso 1 con todo el plantel."
    },
    {
-    "b": "Bloque 1",
-    "f": "Días 1-10",
-    "obj": "Evaluar, cargar e instalar el modelo",
-    "cont": "Días 1-2: evaluación completa. Después: carga progresiva, inicio de juego y presión alta, primeros amistosos."
+    "b": "Semana 2",
+    "obj": "Más volumen y carga",
+    "cont": "Concentración en San Carlos de Apoquindo. 3 dobles turnos y 2 amistosos: el pico de carga de la pretemporada."
    },
    {
-    "b": "Bloque 2",
-    "f": "19-31 ene",
-    "obj": "Competir temprano sin perder la progresión",
-    "cont": "Microciclo de competición para la Supercopa; el resto del plantel sigue cargando."
+    "b": "Semana 3",
+    "obj": "Competir",
+    "cont": "Afinar el once, balón parado y plan de partido para la semifinal de Supercopa."
    },
    {
-    "b": "Bloque 3",
-    "f": "Febrero",
-    "obj": "Consolidar la identidad en Liga",
-    "cont": "Semana tipo completa; ataque posicional y defensas cerradas."
-   },
-   {
-    "b": "Bloque 4",
-    "f": "Marzo",
-    "obj": "Doble competencia",
-    "cont": "Rotaciones planificadas con OpenBase para Liga y Sudamericana."
+    "b": "Semanas 4 y 5",
+    "obj": "Consolidar",
+    "cont": "Microciclo de competición completo y llegada a la fecha 1 de Liga."
    }
   ],
-  "concl": "Con una pretemporada corta, lo que marca la diferencia es llegar evaluados y planificar cada jugador por separado desde el primer día.",
+  "concl": "Con una pretemporada corta, la diferencia está en volver antes, evaluar en 2 días y concentrar la carga en la segunda semana para llegar frescos a la Supercopa.",
   "dias": [
    {
+    "d": "Dom 3",
+    "t": "Llegada · examen médico, antropometría y composición corporal",
+    "c": 1,
+    "k": "eval",
+    "turnos": 1,
+    "conc": false
+   },
+   {
+    "d": "Lun 4",
+    "t": "AM fuerza isométrica (IMTP), CMJ y FMS · PM IFT 30-15",
+    "c": 3,
+    "k": "eval",
+    "turnos": 2,
+    "conc": false
+   },
+   {
+    "d": "Mar 5",
+    "t": "AM fuerza · PM salida 4-1 y salida con línea de 4",
+    "c": 3,
+    "k": "carga",
+    "turnos": 2,
+    "conc": false
+   },
+   {
+    "d": "Mié 6",
+    "t": "Velocidad y Vmax con GPS · posesiones 4 vs 4 + 3",
+    "c": 3,
+    "k": "carga",
+    "turnos": 1,
+    "conc": false
+   },
+   {
+    "d": "Jue 7",
+    "t": "AM resistencia específica · PM presión alta mano a mano",
+    "c": 4,
+    "k": "carga",
+    "turnos": 2,
+    "conc": false
+   },
+   {
     "d": "Vie 8",
-    "t": "Evaluación 1: antropometría, FMS, CMJ · reconocimiento del predio",
-    "c": 2,
-    "k": "eval"
+    "t": "Recuperación activa · video del modelo",
+    "c": 1,
+    "k": "rec",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Sáb 9",
-    "t": "Evaluación 2: IFT 30-15 y velocidad máxima con GPS",
-    "c": 3,
-    "k": "eval"
+    "t": "Amistoso 1 · 3 tiempos de 30' (todo el plantel)",
+    "c": 4,
+    "k": "partido",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Dom 10",
     "t": "Libre",
     "c": 0,
-    "k": "off"
+    "k": "off",
+    "turnos": 0,
+    "conc": false
    },
    {
     "d": "Lun 11",
-    "t": "Fuerza · salida 4-1 y salida con línea de 4",
-    "c": 3,
-    "k": "carga"
+    "t": "AM fuerza · PM ataque en 3-2-2-3",
+    "c": 4,
+    "k": "carga",
+    "turnos": 2,
+    "conc": true
    },
    {
     "d": "Mar 12",
-    "t": "Resistencia específica · presión alta mano a mano",
-    "c": 4,
-    "k": "carga"
+    "t": "AM resistencia · PM bloque 4-1-4-1 y pérdida de 5 segundos",
+    "c": 5,
+    "k": "carga",
+    "turnos": 2,
+    "conc": true
    },
    {
     "d": "Mié 13",
-    "t": "Velocidad · ataque en 3-2-2-3",
-    "c": 3,
-    "k": "carga"
+    "t": "Amistoso 2 · dos equipos de 60'",
+    "c": 4,
+    "k": "partido",
+    "turnos": 1,
+    "conc": true
    },
    {
     "d": "Jue 14",
-    "t": "Recuperación activa · video del modelo",
-    "c": 1,
-    "k": "rec"
+    "t": "AM fuerza y regenerativo · PM 11 vs 11 del modelo",
+    "c": 4,
+    "k": "carga",
+    "turnos": 2,
+    "conc": true
    },
    {
     "d": "Vie 15",
-    "t": "Fuerza · bloque 4-1-4-1 y pérdida de 5 segundos",
-    "c": 4,
-    "k": "carga"
+    "t": "velocidad y balón parado",
+    "c": 3,
+    "k": "act",
+    "turnos": 1,
+    "conc": true
    },
    {
     "d": "Sáb 16",
-    "t": "Amistoso (dos tiempos de 60')",
-    "c": 5,
-    "k": "partido"
+    "t": "Amistoso 3 · once probable 60', resto 30'",
+    "c": 4,
+    "k": "partido",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Dom 17",
     "t": "Libre",
     "c": 0,
-    "k": "off"
+    "k": "off",
+    "turnos": 0,
+    "conc": false
    },
    {
     "d": "Lun 18",
-    "t": "MD-1 · activación, balón parado y plan de partido",
+    "t": "MD-1 · activación, balón parado y plan de partido · viaje",
     "c": 2,
-    "k": "act"
+    "k": "act",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Mar 19",
     "t": "Supercopa · semifinal vs Colo-Colo (Coquimbo)",
     "c": 5,
-    "k": "oficial"
+    "k": "oficial",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Mié 20",
     "t": "MD+1 · regenerativo titulares / carga suplentes",
     "c": 1,
-    "k": "rec"
+    "k": "rec",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Jue 21",
     "t": "MD+2 · recuperación y video",
     "c": 2,
-    "k": "rec"
+    "k": "rec",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Vie 22",
     "t": "MD-2 · velocidad y plan de partido",
     "c": 3,
-    "k": "act"
+    "k": "act",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Sáb 23",
-    "t": "MD-1 · activación y ABP",
+    "t": "MD-1 · activación y balón parado",
     "c": 2,
-    "k": "act"
+    "k": "act",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Dom 24",
     "t": "Final de Supercopa (si clasifica) o amistoso",
     "c": 5,
-    "k": "oficial"
+    "k": "oficial",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Lun 25",
     "t": "MD+1 · regenerativo",
     "c": 1,
-    "k": "rec"
+    "k": "rec",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Mar 26",
     "t": "MD+2 · recuperación activa",
     "c": 2,
-    "k": "rec"
+    "k": "rec",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Mié 27",
     "t": "MD-4 · fuerza (tensión) · subprincipios",
     "c": 4,
-    "k": "carga"
+    "k": "carga",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Jue 28",
     "t": "MD-3 · resistencia · 11 vs 11",
     "c": 4,
-    "k": "carga"
+    "k": "carga",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Vie 29",
     "t": "MD-2 · velocidad · plan de partido",
     "c": 3,
-    "k": "act"
+    "k": "act",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Sáb 30",
-    "t": "MD-1 · activación y ABP",
+    "t": "MD-1 · activación y balón parado",
     "c": 2,
-    "k": "act"
+    "k": "act",
+    "turnos": 1,
+    "conc": false
    },
    {
     "d": "Dom 31",
     "t": "Liga 2027 · fecha 1 (tentativa)",
     "c": 5,
-    "k": "oficial"
+    "k": "oficial",
+    "turnos": 1,
+    "conc": false
    }
   ],
-  "nota_dias": "Propuesta sujeta a las fechas oficiales y a la fecha de inicio que defina el club."
+  "nota_dias": "Propuesta sujeta a las fechas oficiales y al acuerdo con el club y el plantel sobre la fecha de vuelta.",
+  "claves": [
+   {
+    "t": "Vacaciones",
+    "d": "Plan individual en la app de OpenBase la última semana: el jugador registra cada sesión y llega con base aeróbica y de fuerza."
+   },
+   {
+    "t": "Dobles turnos",
+    "d": "6 en las dos primeras semanas (lunes, martes y jueves): fuerza o resistencia a la mañana, modelo de juego a la tarde."
+   },
+   {
+    "t": "Concentración",
+    "d": "Segunda semana en San Carlos de Apoquindo, la de más volumen y carga: descanso, comidas y recuperación bajo control."
+   },
+   {
+    "t": "Alimentación",
+    "d": "Desayuno y almuerzo en el club los días de doble turno. Nutricionista con composición corporal al inicio y cada 3 semanas."
+   },
+   {
+    "t": "Hidratación y peso",
+    "d": "Pesaje antes y después de cada sesión en OpenBase para ajustar la reposición de líquidos de cada jugador."
+   },
+   {
+    "t": "Amistosos",
+    "d": "3 antes de la Supercopa: 3 tiempos de 30' con todo el plantel, dos equipos de 60' y el once probable 60'."
+   }
+  ]
  },
  "c11": {
   "titulo": "Desarrollo e integración de juveniles",
@@ -2474,6 +2622,211 @@
      ]
     }
    ]
+  },
+  "area": {
+   "intro": "El área de rendimiento cuida que cada jugador llegue al partido en su mejor estado y con el menor riesgo de lesión. Trabaja en cuatro pasos, todos los días, y le da a la gerencia un informe claro de cómo está el plantel.",
+   "pasos": [
+    {
+     "n": "1",
+     "t": "Evaluar",
+     "q": "¿Desde dónde parte cada jugador?",
+     "d": "Batería de pruebas en los primeros días y repetición en la temporada.",
+     "club": "Se sabe en qué estado llega cada jugador y qué necesita."
+    },
+    {
+     "n": "2",
+     "t": "Planificar",
+     "q": "¿Qué entrena cada uno?",
+     "d": "La semana se arma alrededor del partido y cada jugador recibe su carga.",
+     "club": "La carga física va dentro del juego, no por separado."
+    },
+    {
+     "n": "3",
+     "t": "Medir",
+     "q": "¿Cómo respondió?",
+     "d": "GPS en cada sesión y partido, cuestionario diario en la app, saltos y sueño.",
+     "club": "Cada dato queda en OpenBase, el mismo día."
+    },
+    {
+     "n": "4",
+     "t": "Decidir",
+     "q": "¿Cambiamos algo mañana?",
+     "d": "Reglas claras para subir, mantener o bajar la carga de cada jugador.",
+     "club": "Menos lesiones por sobrecarga y jugadores disponibles."
+    }
+   ],
+   "bateria": [
+    {
+     "t": "Examen médico y antropometría",
+     "m": "Estado de salud, peso, grasa y masa muscular",
+     "u": "Punto de partida del nutricionista y del cuerpo médico"
+    },
+    {
+     "t": "Evaluación de movimiento (FMS)",
+     "m": "Limitaciones y asimetrías",
+     "u": "Define los ejercicios preventivos de cada jugador"
+    },
+    {
+     "t": "Salto vertical (CMJ)",
+     "m": "Potencia de piernas",
+     "u": "Línea de base para saber cada semana si el jugador está fresco"
+    },
+    {
+     "t": "Fuerza isométrica (IMTP)",
+     "m": "Fuerza máxima",
+     "u": "Cuánta fuerza falta desarrollar y en quién"
+    },
+    {
+     "t": "Test intermitente 30-15",
+     "m": "Resistencia específica del fútbol",
+     "u": "Velocidad personal para cada trabajo de resistencia"
+    },
+    {
+     "t": "Velocidad máxima por GPS",
+     "m": "Velocidad tope de cada jugador",
+     "u": "Cada sprint se mide contra su propio máximo"
+    }
+   ],
+   "diario": [
+    {
+     "t": "GPS",
+     "c": "Cada sesión y partido",
+     "d": "Metros a alta velocidad, sprints, aceleraciones y frenadas"
+    },
+    {
+     "t": "Cuestionario en la app",
+     "c": "Todos los días, antes de entrenar",
+     "d": "Sueño, dolor muscular, fatiga y ánimo"
+    },
+    {
+     "t": "Esfuerzo percibido (RPE)",
+     "c": "Después de cada sesión",
+     "d": "Qué tan dura fue la sesión para cada jugador"
+    },
+    {
+     "t": "Salto vertical",
+     "c": "Dos veces por semana",
+     "d": "Si la potencia cae, el jugador está cansado"
+    },
+    {
+     "t": "WHOOP",
+     "c": "Todas las noches",
+     "d": "Calidad del sueño y recuperación fuera del club"
+    },
+    {
+     "t": "Peso",
+     "c": "Antes y después de entrenar",
+     "d": "Cuánto líquido perdió y cuánto debe reponer"
+    }
+   ],
+   "principios": [
+    {
+     "t": "Cada jugador contra sí mismo",
+     "d": "Nunca se lo compara con el promedio del equipo: se lo compara con sus propios últimos 5 partidos."
+    },
+    {
+     "t": "Ante una alerta, primero preguntamos",
+     "d": "El dato avisa, pero la decisión la toma el cuerpo técnico después de hablar con el jugador."
+    },
+    {
+     "t": "Pocos datos, siempre medidos igual",
+     "d": "Medimos solo lo que vamos a usar, con el mismo protocolo, horario y superficie."
+    },
+    {
+     "t": "Una variable por vez",
+     "d": "Se sube el volumen o la intensidad, nunca las dos juntas: así no hay saltos bruscos de carga."
+    }
+   ],
+   "preguntas": [
+    {
+     "q": "¿El partido fue más exigente de lo normal para él?",
+     "d": "Se compara con sus 5 partidos anteriores."
+    },
+    {
+     "q": "¿Venía preparado para esa exigencia?",
+     "d": "Se compara el partido con lo que entrenó en la semana."
+    },
+    {
+     "q": "¿Es algo aislado o se repite?",
+     "d": "Se mira la tendencia de las últimas 4 semanas."
+    }
+   ],
+   "prevencion": [
+    "Ejercicio preventivo de isquiotibiales (nórdico) todas las semanas.",
+    "Un sprint a velocidad máxima por semana: es el mejor preventivo de isquiotibiales.",
+    "Fuerza pesada lejos del partido: 72 horas después, nunca la víspera.",
+    "Vuelta a la cancha por etapas, con alta firmada por médico, kinesiólogo y GPS."
+   ],
+   "semaforo": [
+    {
+     "c": "#16A34A",
+     "t": "Verde",
+     "r": "Dentro de lo habitual en él",
+     "a": "Entrena normal. No se cambia nada."
+    },
+    {
+     "c": "#D97706",
+     "t": "Amarillo",
+     "r": "Algo fuera de lo habitual",
+     "a": "Se lo observa y se le pregunta. El plan sigue igual."
+    },
+    {
+     "c": "#E2101B",
+     "t": "Rojo",
+     "r": "Muy fuera de lo habitual",
+     "a": "Primero se habla con el jugador. Si confirma cansancio o dolor, se ajusta su carga."
+    }
+   ],
+   "semaforo_nota": "Cada partido de cada jugador se compara con sus 5 partidos anteriores en metros a alta velocidad, sprints, aceleraciones y frenadas, y metros por minuto.",
+   "decisiones": [
+    {
+     "e": "Jugó un partido mucho más exigente de lo normal, pero venía bien preparado",
+     "d": "Más recuperación los dos días siguientes. El día de fuerza se mantiene."
+    },
+    {
+     "e": "Partido exigente y una semana más cargada que las anteriores",
+     "d": "10 a 15% menos de volumen en los dos días fuertes. La intensidad no se toca."
+    },
+    {
+     "e": "Partidos y semanas altos durante 3 o 4 semanas seguidas",
+     "d": "Se baja el volumen sin cortar el trabajo, y a la semana siguiente se vuelve a apretar."
+    },
+    {
+     "e": "Le faltó carga: corrió o esprintó menos de lo que necesita",
+     "d": "Se completa solo lo que falta, después de mirar el contexto (lluvia, rival, cambio táctico)."
+    },
+    {
+     "e": "Varias alertas a la vez y el jugador confirma que no está bien",
+     "d": "Lo mínimo indispensable: ese día se saca todo lo intenso."
+    }
+   ],
+   "objetivos": [
+    {
+     "k": "Metros a alta velocidad (más de 19,8 km/h)",
+     "o": "0,8 a 1,5 veces los de su partido",
+     "s": "hasta 2 veces en pretemporada"
+    },
+    {
+     "k": "Sprints a más del 90% de su velocidad máxima",
+     "o": "Al menos 1 vez por semana",
+     "s": "con al menos 1 sprint de 30 m"
+    },
+    {
+     "k": "Minutos con pulsaciones altas (más del 85-90%)",
+     "o": "30 minutos por semana",
+     "s": "en los días de carga"
+    },
+    {
+     "k": "Aceleraciones y frenadas intensas",
+     "o": "Dentro de su rango de partido",
+     "s": "con juegos reducidos y cambios de dirección"
+    },
+    {
+     "k": "Ejercicio preventivo de isquiotibiales",
+     "o": "2 veces por semana",
+     "s": "no negociable"
+    }
+   ]
   }
  },
  "c14": {
@@ -2622,18 +2975,5 @@
    "t": "8 vs 8 + comodines",
    "v": "xPv41epzLFY"
   }
- ],
- "fuentes": [
-  "Club Bolívar: Dossier futbolístico 2024 (Cuerpo Técnico Flavio Robatto) y flaviorobatto.com (trayectoria, temporadas 2024-2025).",
-  "SportData (@SportData87, sobre SofaScore), hilo del 16/12/2026.",
-  "Liga de Primera 2026, Libertadores, Copa Chile y Supercopa: Wikipedia (temporada 2026 de la UC) y prensa chilena.",
-  "Informe de equipo Wyscout, últimos 10 partidos oficiales (24 sep – 15 dic 2026, Liga y Copa Chile).",
-  "Salidas oficiales (15-dic-2026): Cruzados vía Emol, ESPN y Canal 9. Servín: @Cruzados (16-dic). Pavez: ADN / Redgol.",
-  "Giani y J. Martínez: La Tercera. Melo, Palavecino, Montes, Rossel: La Hora de King Kong (17-dic) y En Cancha (15-dic).",
-  "Calendario: ADN (pretemporada), BioBio / Wikipedia (Supercopa 2027), CONMEBOL (sorteo Sudamericana, 17-dic).",
-  "Regla Sub-20 2027 y tabla oficial de minutos Sub-21 2026: ANFP / club.",
-  "Ideario de Francisco Pérez Lázaro: cruzados.cl.",
-  "WHOOP: comunicados oficiales (PSG, 2-abr-2026; Al Nassr, 17-feb-2026) y developer.whoop.com.",
-  "Informe para la Secretaría Técnica Deportiva UC (17-dic-2026) y su anexo de datos: 30 fechas de Liga, minutos Sub-21, plantel y 74 referencias."
  ]
 }
