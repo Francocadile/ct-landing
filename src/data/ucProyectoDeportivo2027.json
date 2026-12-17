@@ -2237,7 +2237,7 @@
    {
     "d": "Dom 3",
     "o": "Evaluación",
-    "fis": "Examen médico · antropometría · FMS · CMJ · IMTP",
+    "fis": "Examen médico · antropometría · FMS · CMJ · IMTP · 30-15 IFT (→ VIFT)",
     "tac": "Circuito de pases, controles y precisión en la entrega",
     "pmf": "",
     "pmt": "",
@@ -2250,13 +2250,13 @@
    },
    {
     "d": "Lun 4",
-    "o": "Estructura",
-    "fis": "Fuerza F1 (VBT) · contraste",
+    "o": "Fuerza",
+    "fis": "Fuerza F1 de adaptación (VBT, RIR 3) · potencia extensiva sin contramovimiento · nórdico",
     "tac": "Juego de posición (4 vs 4 + 3) · posesiones intencionadas (11 vs 11)",
-    "pmf": "30-15 IFT (→ VIFT)",
+    "pmf": "Movilidad y zona media",
     "pmt": "Activación técnica y conducción progresiva",
     "t": "Juego de posición (4 vs 4 + 3) · posesiones intencionadas (11 vs 11)",
-    "pm": "30-15 IFT (→ VIFT) · Activación técnica y conducción progresiva",
+    "pm": "Movilidad y zona media · Activación técnica y conducción progresiva",
     "turnos": 2,
     "conc": false,
     "k": "carga",
@@ -2264,8 +2264,8 @@
    },
    {
     "d": "Mar 5",
-    "o": "Fuerza",
-    "fis": "Tempo extensivo 8×800 m @60% MSS · rec 1:3",
+    "o": "Estructura",
+    "fis": "Tempo corto 16×100 m @70% MSS · rec 1:1",
     "tac": "Juego reducido en dos segmentos (6 vs 4) · ataques posicionales en 3/4 (11 vs 11)",
     "pmf": "Ritmo F 2 vs 2 + 1",
     "pmt": "Juego de progresión por zonas (6 vs 6)",
@@ -2279,7 +2279,7 @@
    {
     "d": "Mié 6",
     "o": "Velocidad",
-    "fis": "Velocidad 1: 10-20 m con trineo liviano · circuito de potencia 1",
+    "fis": "Velocidad 1: 10-20 m con trineo liviano · 3 lanzados de 30 m (>90% Vmax) · circuito de potencia 1",
     "tac": "Juego reducido (6 vs 6 + 4 apoyos) · progresión en mitad de cancha (10 vs 11)",
     "pmf": "",
     "pmt": "",
@@ -2293,7 +2293,7 @@
    {
     "d": "Jue 7",
     "o": "Fuerza",
-    "fis": "Fuerza F2 (VBT) · duelo 2 vs 1",
+    "fis": "Fuerza submáxima (VBT, RIR 3) · potencia extensiva sin contramovimiento · preventivo de isquios · duelo 2 vs 1",
     "tac": "Juego sectorizado para triángulos ofensivos (11 vs 11)",
     "pmf": "Circuito físico-técnico de 8 estaciones",
     "pmt": "Doble área en simultáneo (6 vs 6 y 6 vs 6 + 1)",
@@ -2335,7 +2335,7 @@
    {
     "d": "Dom 10",
     "o": "Recuperación",
-    "fis": "Jugaron: regenerativo · no jugaron: tempo 12×400 m @70% MSS",
+    "fis": "Jugaron: regenerativo · no jugaron: tempo corto 16×100 m @75% MSS",
     "tac": "Juego de 3 equipos: circulación, bloque y apoyo · balón parado",
     "pmf": "",
     "pmt": "",
@@ -2348,8 +2348,8 @@
    },
    {
     "d": "Lun 11",
-    "o": "Estructura",
-    "fis": "Fuerza F1 (VBT) + contraste",
+    "o": "Fuerza",
+    "fis": "Fuerza F1 (VBT, RIR 2) + contraste · nórdico",
     "tac": "Juego de progresión estructural (11 vs 11)",
     "pmf": "Circuito RSA · sprints resistidos",
     "pmt": "Superioridades y desmarques de ruptura",
@@ -2362,8 +2362,8 @@
    },
    {
     "d": "Mar 12",
-    "o": "Fuerza",
-    "fis": "300 fraccionado: 1.500 m @75% MSS",
+    "o": "Estructura",
+    "fis": "Tempo corto 20×100 m @75% MSS · rec 1:1",
     "tac": "Juego reducido con apoyos (6 vs 4 + 2) · triángulos ofensivos (11 vs 11)",
     "pmf": "Ritmo F específico",
     "pmt": "Ataques posicionales para mejorar comportamientos (10 vs 11)",
@@ -2391,7 +2391,7 @@
    {
     "d": "Jue 14",
     "o": "Velocidad",
-    "fis": "Velocidad 1: aceleración y frenado 20-30 m",
+    "fis": "Velocidad 1: aceleración y frenado 20-30 m · 3 lanzados de 30 m (>90% Vmax)",
     "tac": "Murder Ball (11 vs 11)",
     "pmf": "Intervalo extensivo box to box @95% MSS",
     "pmt": "Partido de balón parado",
@@ -2432,8 +2432,8 @@
    },
    {
     "d": "Dom 17",
-    "o": "Velocidad",
-    "fis": "Jugaron: regenerativo · no jugaron: tempo 18×100 m con cambio de dirección @75% MSS",
+    "o": "Recuperación",
+    "fis": "Jugaron: regenerativo · no jugaron: tempo corto 12×100 m @75% MSS + 2 lanzados de 30 m",
     "tac": "Táctico defensivo vs Colo-Colo · balón parado",
     "pmf": "",
     "pmt": "",
@@ -2489,7 +2489,7 @@
    {
     "d": "Jue 21",
     "o": "Estructura",
-    "fis": "Circuito físico-técnico",
+    "fis": "Fuerza de mantenimiento 2×3 a velocidad, sin fallo · preventivo de isquios · circuito físico-técnico",
     "tac": "Juego de progresiones · táctico principal",
     "pmf": "",
     "pmt": "",
@@ -2573,7 +2573,7 @@
    {
     "d": "Mié 27",
     "o": "Fuerza",
-    "fis": "Fuerza F1 (VBT) · contraste",
+    "fis": "Fuerza F1 (VBT) · contraste · nórdico",
     "tac": "Partido condicionado en 3/4 para promover el juego externo (11 vs 11)",
     "pmf": "",
     "pmt": "",
@@ -2587,7 +2587,7 @@
    {
     "d": "Jue 28",
     "o": "Estructura",
-    "fis": "Tempo extensivo 8×600 m @65% MSS",
+    "fis": "Tempo corto 16×100 m @75% MSS · rec 1:1",
     "tac": "Juego de progresiones · táctico principal",
     "pmf": "",
     "pmt": "",
@@ -2665,7 +2665,7 @@
    },
    {
     "t": "Amistosos",
-    "d": "3 antes de la Supercopa: 3 tiempos de 30' con todo el plantel, dos equipos de 60' y el once probable 60'."
+    "d": "3 antes de la Supercopa: 3 tiempos de 30' con todo el plantel, dos equipos de 60' y el once probable 60'. Hasta la Supercopa son una sesión de carga más; desde el primer oficial rige la regla de 72 horas para la fuerza pesada."
    }
   ],
   "real": {
@@ -3145,7 +3145,7 @@
     },
     {
      "k": "Preventivo de isquios",
-     "o": "nórdico ≥2 veces por semana",
+     "o": "2 veces por semana, una de ellas nórdico",
      "s": "no negociable"
     }
    ],
@@ -3385,7 +3385,7 @@
     }
    ],
    "prevencion": [
-    "Ejercicio preventivo de isquiotibiales (nórdico) todas las semanas.",
+    "Preventivo de isquiotibiales 2 veces por semana, con el nórdico en una de ellas.",
     "Un sprint a velocidad máxima por semana: es el mejor preventivo de isquiotibiales.",
     "Fuerza pesada lejos del partido: 72 horas después, nunca la víspera.",
     "Vuelta a la cancha por etapas, con alta firmada por médico, kinesiólogo y GPS."
@@ -3457,7 +3457,7 @@
     {
      "k": "Ejercicio preventivo de isquiotibiales",
      "o": "2 veces por semana",
-     "s": "no negociable"
+     "s": "no negociable · una de las dos, nórdico"
     }
    ]
   }
