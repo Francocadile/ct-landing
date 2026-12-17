@@ -2209,10 +2209,10 @@
     },
     {
      "o": "Recuperación",
-     "cuando": "MD+1 · los que jugaron",
+     "cuando": "MD+1 · los que jugaron · MD+2 · día off",
      "fis": "Regenerativo: carreras de intensidad baja y moderada con pausas largas, fuerza sin impacto (isométricos) y zona media. Recuperación activa.",
      "tac": "Técnica y circulación sin presión.",
-     "tar": "Juego de 3 equipos (circulación, bloque y apoyo en posesión)"
+     "tar": "Juego de 3 equipos (circulación, bloque y apoyo en posesión) · Día off"
     },
     {
      "o": "Compensación",
