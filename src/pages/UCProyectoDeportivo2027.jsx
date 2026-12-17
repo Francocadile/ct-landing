@@ -509,9 +509,8 @@ export default function UCProyectoDeportivo2027() {
               <div className="px-4 py-3 space-y-2.5 flex-1">
                 <div><div style={{ ...H, color: RED, fontSize: 13, letterSpacing: ".1em" }}>Físico</div><p className="text-[13px] leading-snug">{x.fis}</p></div>
                 <div><div style={{ ...H, color: B1, fontSize: 13, letterSpacing: ".1em" }}>Táctico</div><p className="text-[13px] leading-snug">{x.tac}</p></div>
-                <div><div style={{ ...H, color: NAVY, fontSize: 13, letterSpacing: ".1em" }}>Tarea <span className="normal-case font-semibold text-[11px]" style={{ color: "#B45309", letterSpacing: 0 }}>· propuesta</span></div><p className="text-[13px] leading-snug">{x.tar}</p></div>
+                <div><div style={{ ...H, color: NAVY, fontSize: 13, letterSpacing: ".1em" }}>Tarea propuesta</div><p className="text-[13px] leading-snug">{x.tar}</p></div>
               </div>
-              <div className="px-4 py-3 text-[12px]" style={{ background: LIGHT }}><b style={{ color: B1 }}>En Águilas:</b> {x.ej.join(" · ")}</div>
             </div>
           ))}
         </div>

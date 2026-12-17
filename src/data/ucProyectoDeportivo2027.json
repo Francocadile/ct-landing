@@ -2175,89 +2175,51 @@
    ]
   },
   "orientaciones": {
-   "intro": "Cada día de la semana tiene una orientación. Una misma orientación trabaja tres capas a la vez: lo físico (qué estímulo recibe el jugador), lo táctico (qué parte del modelo se entrena) y la tarea (cómo se arma el ejercicio para que ese estímulo aparezca). Van en el orden de la semana: del MD-4 al día después del partido (MD+1). El MD+2 es libre.",
-   "nota": "Los rangos de espacio, jugadores, tiempo y pausa son una propuesta de trabajo.",
+   "intro": "Cada día de la semana tiene una orientación, con tres capas a la vez: lo físico (qué estímulo recibe el jugador), lo táctico (qué parte del modelo se entrena) y la tarea (cómo se arma el ejercicio). Van en el orden de la semana, del MD-4 al día después del partido (MD+1). El MD+2 es libre.",
+   "nota": "Las tareas propuestas salen de nuestras sesiones planificadas en OpenBase.",
    "cierre": "El modelo de juego elige el contenido; la tarea define la carga.",
    "dias": [
     {
      "o": "Fuerza",
      "cuando": "MD-4 · cuatro días antes del partido",
-     "fis": "Tensión. Duelos, aceleraciones, frenadas y cambios de dirección. Se complementa con trabajo de gimnasio.",
-     "tac": "El duelo y el sector. Ganar el 1 vs 1, perfilarse, cobertura y permuta, presión tras pérdida y ataque en superioridad o inferioridad cerca del área.",
-     "tar": "Espacios reducidos, de 25 × 30 m a 40 × 45 m · de 4 vs 4 a 6 vs 6, con o sin apoyos · bloques de 3 a 5 minutos · pausa de 1 a 2 minutos.",
-     "ej": [
-      "Juego reducido en dos segmentos (6 vs 4)",
-      "Juego reducido con apoyos externos (6 vs 4 + 2)",
-      "Tenencia vs pressing 5 vs 5 + 2",
-      "Juego reducido con 3 arcos (5 vs 5)",
-      "Ataques posicionales en 3/4"
-     ]
+     "fis": "Fuerza máxima y submáxima, controlada por la velocidad de la barra (VBT). Con contrastes pliométricos o balísticos, más una acción de juego.",
+     "tac": "Dos momentos del modelo. En espacio reducido, la presión tras pérdida y el achique de espacios. En 3/4 de cancha, el ataque posicional con consignas: triángulos ofensivos y juego externo.",
+     "tar": "Tenencia vs pressing 5 vs 5 + 2 apoyos (3 × 6′) · Partido condicionado en 3/4 con líneas diagonales afuera para promover el juego externo (11 vs 11)"
     },
     {
      "o": "Estructura",
      "cuando": "MD-3 · tres días antes del partido",
-     "fis": "Resistencia específica. Esfuerzos largos e intermitentes en espacios grandes: es el día con más metros a alta velocidad de la semana.",
-     "tac": "Equipo completo. Los grandes principios del modelo con todas las líneas juntas: organización con y sin pelota, y transiciones.",
-     "tar": "3/4 de cancha o cancha completa · de 9 vs 9 a 11 vs 11 · bloques de 8 a 12 minutos · pausa de 2 a 3 minutos.",
-     "ej": [
-      "Juego de progresiones",
-      "Juego sectorizado (11 vs 11)",
-      "Partido condicionado de formas de ataque del modelo",
-      "Partido reducido de posesiones intencionadas",
-      "Torneo de modelo de juego"
-     ]
+     "fis": "Volumen y alto porcentaje de carrera a alta velocidad (HSR), en espacios amplios. Compensación ortodoxa (carrera sin pelota) de ser necesario.",
+     "tac": "El equipo completo en campo real. Inicio y progresión por zonas, organización ofensiva y defensiva, y presión en conjunto.",
+     "tar": "Juego de progresiones en 3 zonas (11 vs 11) · Organización defensiva y ofensiva en campo real (11 vs 11) · Presiones en conjunto (11 vs 11)"
     },
     {
      "o": "Velocidad",
      "cuando": "MD-2 · dos días antes del partido",
-     "fis": "Velocidad máxima. Sprints por encima del 90 % de la velocidad máxima de cada jugador, con al menos uno de 30 m o más para llegar a su pico. Poco volumen y pausas largas: cada acción a máxima calidad.",
-     "tac": "Transiciones y ruptura. Atacar la espalda, contraataque en pocos toques, repliegue a máxima velocidad tras pérdida y finalización rápida. Balón parado ofensivo y defensivo.",
-     "tar": "Cancha completa o 3/4 con pocos jugadores por espacio · de 8 vs 8 a 11 vs 11 · acciones de 6 a 15 segundos al máximo · pausa de al menos seis veces lo que duró la acción.",
-     "ej": [
-      "Murder Ball (11 vs 11)",
-      "Doble área en simultáneo",
-      "Recorridos defensivos",
-      "Partido táctico en dimensiones reales",
-      "Centros y definición",
-      "Partido de balón parado"
-     ]
+     "fis": "Velocidad máxima: sprints por encima del 90 % de la velocidad de cada jugador, con al menos uno de 30 m. Potencia con poco volumen y pausas largas.",
+     "tac": "El plan del partido contra el rival, en dimensiones reales. Organización ofensiva y defensiva para ese partido, recorridos defensivos y balón parado. Trabajo específico por línea: centros, definición y juego aéreo.",
+     "tar": "Partido táctico en dimensiones reales (11 vs 11) · Partido de ABP · Ejercitación de recorridos defensivos · Centros y definiciones"
     },
     {
      "o": "Activación",
      "cuando": "MD-1 · el día antes del partido",
-     "fis": "Activación. Poco volumen y estímulos cortos y rápidos, para llegar fresco y despierto.",
-     "tac": "El plan del partido. Repaso del rival, balón parado, inicios y reinicios.",
-     "tar": "Espacios medios · rondos y situaciones de pocos jugadores · sesión de 45 a 60 minutos en total · pausas amplias.",
-     "ej": [
-      "Sesión pre-partido vs [rival]",
-      "Reinicios e inicios de arco",
-      "Repaso táctico",
-      "5 vs 2 libre + coordinativo de velocidad"
-     ]
+     "fis": "Activación neuromuscular corta y lúdica: un contraste breve o 2 o 3 sprints lanzados. Llegar fresco y rápido.",
+     "tac": "Pre-partido: repaso del plan contra el rival, inicios y reinicios de juego.",
+     "tar": "Rondo 5 vs 2 · Fútbol loco · Sesión pre-partido vs [rival] · Reinicios e inicios de arco"
     },
     {
      "o": "Recuperación",
      "cuando": "MD+1 · los que jugaron",
-     "fis": "Regenerativo. Baja intensidad, movilidad y cuidado de lo que el partido dejó en el cuerpo.",
-     "tac": "Lo conceptual. Devolución en video del partido y técnica con pelota: rondos, circulación y posesión sin presión.",
-     "tar": "Espacios amplios y sin oposición fuerte · de 30 a 45 minutos en total · intensidad baja.",
-     "ej": [
-      "Juego de 3 equipos: circulación, bloque y apoyo",
-      "Juego reducido técnico",
-      "Regenerativo"
-     ]
+     "fis": "Regenerativo: carreras de intensidad baja y moderada con pausas largas, fuerza sin impacto (isométricos) y zona media. Recuperación activa.",
+     "tac": "Técnica y circulación sin presión.",
+     "tar": "Juego de 3 equipos (circulación, bloque y apoyo en posesión) · Juego reducido técnico · Rondo 5 vs 2"
     },
     {
      "o": "Compensación",
-     "cuando": "MD+1 · los que no jugaron o jugaron poco (y los no convocados, el día del partido)",
-     "fis": "Completar la carga que el partido no les dio: carrera a alta velocidad, sprints y minutos con pulsaciones altas.",
-     "tac": "Prepararlos para entrar. Partido con los roles del modelo en su puesto, más duelos y definición: el que compensa también compite.",
-     "tar": "Espacio grande para la carrera · de 8 vs 8 a 11 vs 11 contra la reserva o los juveniles · 2 × 35 minutos o 50 minutos de fútbol, más un complemento de sprint o intermitente si falta.",
-     "ej": [
-      "Partido compensatorio vs Primera A",
-      "Fútbol complementario 2 × 35′ vs Sub-20",
-      "Compensación fútbol 50′"
-     ]
+     "cuando": "MD+1 · los que no jugaron o jugaron poco",
+     "fis": "Nivelar cargas, haciendo hincapié en los esfuerzos competitivos. Cada jugador recibe una dosis según los minutos que disputó.",
+     "tac": "Fútbol a ritmo de partido, con calentamiento tipo partido.",
+     "tar": "Fútbol compensatorio (11 vs 11) · Fútbol complementario 2 × 35′ vs Sub-20 · Partido compensatorio vs Primera A"
     }
    ]
   }
