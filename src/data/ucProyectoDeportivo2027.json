@@ -2262,7 +2262,7 @@
   "bloques": [
    {
     "b": "Semana 1",
-    "obj": "Evaluar e instalar el modelo",
+    "obj": "Evaluar y construir el modelo",
     "cont": "Evaluación el primer día y un microciclo completo: Fuerza, Estructura, Velocidad y Activación. Amistoso 1."
    },
    {
@@ -3555,7 +3555,7 @@
    },
    {
     "f": "Primeros 30 días",
-    "t": "Instalar",
+    "t": "Construir",
     "a": [
      "Evaluación completa del plantel",
      "Inicio de juego, presión alta y 4-1-4-1 instalados",
@@ -3747,7 +3747,7 @@
    },
    {
     "c": "10",
-    "t": "Instalarla desde la pretemporada"
+    "t": "Construirla desde la pretemporada"
    },
    {
     "c": "11",
