@@ -78,7 +78,7 @@ function Seccion({ id, num, titulo, sub, children, concl, gris }) {
         <div className="mt-8">{children}</div>
         {concl && (
           <div className="mt-10 rounded-xl px-6 py-5 flex flex-col md:flex-row md:items-center gap-2 md:gap-5" style={{ background: B1 }}>
-            <span style={{ ...H, color: B3, letterSpacing: ".18em", fontWeight: 600, fontSize: 13 }}>Conclusión</span>
+            <span style={{ ...H, color: B3, letterSpacing: ".18em", fontWeight: 600, fontSize: 13 }}>Nuestra identidad</span>
             <p style={{ ...H, textTransform: "none", color: "#fff", fontSize: 22, fontWeight: 600, lineHeight: 1.15 }}>{concl}</p>
           </div>
         )}
@@ -396,6 +396,18 @@ export default function UCProyectoDeportivo2027() {
       </Seccion>
       {/* 03 */}
       <Seccion id="c3" num="03 · Identidad" titulo={c3.titulo} concl={c3.concl} gris>
+        <div className="rounded-2xl p-6 md:p-8 mb-10 text-white" style={{ background: NAVY }}>
+          <div style={{ ...H, color: RED, letterSpacing: ".2em", fontSize: 14 }}>{C.identidad.titulo}</div>
+          <div style={{ ...H, fontSize: "clamp(28px,4vw,44px)", lineHeight: 1 }} className="mt-1">{C.identidad.idea}</div>
+          <div style={{ ...H, color: B3, fontSize: 16, letterSpacing: ".12em" }} className="mt-6">Cómo la logramos</div>
+          <div className="grid grid-cols-2 md:grid-cols-7 gap-2 mt-2">
+            {C.identidad.como.map((x) => (
+              <a key={x.c} href={`#c${x.c.slice(0, 2).replace(/^0/, "")}`} className="rounded-lg p-3 transition hover:-translate-y-0.5" style={{ background: "rgba(255,255,255,.08)" }}>
+                <div style={{ ...H, color: B3, fontSize: 14 }}>Cap. {x.c}</div><div className="text-[13px] font-semibold leading-tight mt-0.5">{x.t}</div>
+              </a>
+            ))}
+          </div>
+        </div>
         <div className="grid md:grid-cols-5 gap-8 items-center mb-10">
           <div className="md:col-span-2"><Svg src={svgRueda} /></div>
           <div className="md:col-span-3">
@@ -706,7 +718,7 @@ export default function UCProyectoDeportivo2027() {
                 </div>
               ))}
             </div>
-            <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>Los valores numéricos de cada objetivo se fijan con la gerencia tras la evaluación de pretemporada.</p>
+            <p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>Los valores numéricos de cada objetivo se definen tras la evaluación de pretemporada.</p>
           </div>
         </div>
       </Seccion>
