@@ -378,7 +378,7 @@
    },
    {
     "dato": "11 bajas: 35,4% de los pases y 6 defensores",
-    "resp": "Reconstruir primero la salida (arquero, central derecho, mediocentro) y evaluar a todo el plantel en la primera semana.",
+    "resp": "Refuerzos prioritarios: central derecho, lateral derecho y enganche; evaluar a todo el plantel en la primera semana.",
     "eje": "Plantel"
    },
    {
@@ -1632,7 +1632,7 @@
    {
     "pos": "Interiores",
     "n": "J. Martínez · Palavecino · Giani",
-    "falta": "Interior llegador"
+    "falta": "Enganche (posible salida de Palavecino)"
    },
    {
     "pos": "Extremos",
@@ -1678,16 +1678,6 @@
   "sub": "Definidos por función dentro de nuestro modelo. Mercados prioritarios: Argentina, Paraguay, Uruguay y jugadores en Europa con doble nacionalidad.",
   "perfiles": [
    {
-    "p": "Arquero",
-    "prio": "Alta",
-    "func": "Primer constructor: forma la base de la salida con los centrales y atrae la primera presión.",
-    "req": [
-     "Pase largo y corto con ambos perfiles",
-     "Lectura del espacio a la espalda de la línea alta",
-     "Experiencia (el club busca un arquero experimentado)"
-    ]
-   },
-   {
     "p": "Central derecho",
     "prio": "Alta",
     "func": "Lado derecho de la salida de 3, junto a Servín (zurdo): conducción para fijar al punta rival.",
@@ -1708,8 +1698,28 @@
     ]
    },
    {
-    "p": "Mediocentro organizador",
+    "p": "Enganche",
     "prio": "Alta",
+    "func": "Juega entre líneas como 10: recibe de frente, filtra el último pase y llega al área. Cubre la posible salida de Palavecino.",
+    "req": [
+     "Recepción orientada entre líneas",
+     "Último pase y remate de media distancia",
+     "Presión tras pérdida sobre el 5 rival"
+    ]
+   },
+   {
+    "p": "Arquero",
+    "prio": "Media",
+    "func": "Primer constructor: forma la base de la salida con los centrales y atrae la primera presión.",
+    "req": [
+     "Pase largo y corto con ambos perfiles",
+     "Lectura del espacio a la espalda de la línea alta",
+     "Experiencia (el club busca un arquero experimentado)"
+    ]
+   },
+   {
+    "p": "Mediocentro organizador",
+    "prio": "Media",
     "func": "Ordena la salida, se inserta entre centrales y da equilibrio tras pérdida.",
     "req": [
      "Perfil corporal para girar",
@@ -1725,16 +1735,6 @@
      "Regate y cambio de ritmo",
      "Finalización desde el perfil cambiado",
      "Presión alta sobre el lateral rival"
-    ]
-   },
-   {
-    "p": "Interior llegador",
-    "prio": "Media",
-    "func": "Recibe entre líneas y ataca el pasillo interno con ruptura.",
-    "req": [
-     "Desmarque de ruptura",
-     "Llegada al área y remate",
-     "Recorrido defensivo en 4-1-4-1"
     ]
    }
   ],
@@ -1803,19 +1803,19 @@
    {
     "t": "Con los refuerzos prioritarios",
     "jug": [
-     "Refuerzo ARQ",
+     "Bernedo",
      "Refuerzo LD",
-     "Ampuero",
+     "Refuerzo DCD",
      "Servín",
      "Pavez",
      "J. Valencia",
-     "Palavecino",
      "J. Martínez",
+     "Refuerzo ENG",
      "Montes",
      "Zampedri",
      "Giani"
     ],
-    "nota": "En celeste, las funciones a cubrir en el mercado."
+    "nota": "En celeste, los refuerzos prioritarios: central derecho, lateral derecho y enganche."
    }
   ]
  },
