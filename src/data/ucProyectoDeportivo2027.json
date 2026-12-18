@@ -367,7 +367,7 @@
     "eje": "Presión"
    },
    {
-    "dato": "Juego más vertical que asociativo: 4-3-3 y 4-2-3-1 en los últimos 10",
+    "dato": "Idea vertical que cede la iniciativa al rival",
     "resp": "Una estructura base estable (4-3-3 que ataca en 3-2-2-3 / 2-3-2-3 y defiende en 4-1-4-1) con variantes entrenadas, no improvisadas.",
     "eje": "Identidad"
    },
@@ -417,8 +417,8 @@
   ],
   "cambiar": [
    {
-    "t": "Una identidad estable",
-    "d": "Juego más vertical que asociativo (4-3-3 y 4-2-3-1) → un modelo base de posesión con variantes entrenadas."
+    "t": "Cambio a identidad protagonista",
+    "d": "Idea vertical y que cede la iniciativa al rival → establecer una idea dominante con la pelota y protagonista, tanto de local como de visitante."
    },
    {
     "t": "Recuperar más arriba",
