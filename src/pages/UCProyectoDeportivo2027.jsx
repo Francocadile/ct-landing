@@ -477,7 +477,7 @@ export default function UCProyectoDeportivo2027() {
       </Seccion>
 
       {/* 03 */}
-      <Seccion id="c3" titulo={c3.titulo} sub="Ser protagonistas de los partidos a través de la pelota, de local y de visitante." concl={c3.concl} gris>
+      <Seccion id="c3" titulo={c3.titulo} sub="Protagonistas con la pelota, en cualquier escenario." concl={c3.concl} gris>
         <div className="grid md:grid-cols-2 gap-10 items-start">
           <Svg src={svgRueda} className="max-w-md mx-auto w-full" />
           <div>
