@@ -462,6 +462,22 @@ export default function UCProyectoDeportivo2027() {
             <p className="text-sm mt-3">Solo dos estructuras en los últimos 10 partidos: 4-3-3 y 4-2-3-1.</p>
           </div>
         </div>
+        {c1.temporada && (<>
+          <Sub>La temporada 2026 en 6 tramos · goles frente a xG</Sub>
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-2">{c1.temporada.bloques.map((b) => { const max = 30, dif = b.g - b.xg; return (
+            <div key={b.p} className="rounded-xl p-3 bg-white" style={{ border: "1px solid #D6E2EF" }}>
+              <div className="text-[11px] font-semibold" style={{ color: "#64748B" }}>{b.p} · {b.n} PJ</div>
+              <div className="flex items-end gap-1.5 h-20 mt-2">
+                <div className="flex-1 rounded-t" style={{ height: `${(b.g / max) * 100}%`, background: B1 }} title={`${b.g} goles`} />
+                <div className="flex-1 rounded-t" style={{ height: `${(b.xg / max) * 100}%`, background: B3 }} title={`${b.xg} xG`} />
+              </div>
+              <div className="flex justify-between mt-1.5 text-[12px]"><b style={{ color: B1 }}>{b.g} G</b><span style={{ color: "#64748B" }}>{String(b.xg).replace(".", ",")} xG</span></div>
+              <div className="text-[11px] font-bold mt-0.5" style={{ color: dif >= 0 ? "#15803D" : RED }}>{dif >= 0 ? "+" : ""}{dif.toFixed(1).replace(".", ",")}</div>
+              <div className="text-[11px] mt-1" style={{ color: "#64748B" }}>Recup. campo rival: <b style={{ color: NAVY }}>{String(b.rr).replace(".", ",")}%</b></div>
+            </div>); })}</div>
+          <div className="flex gap-4 mt-2 text-[11px]" style={{ color: "#64748B" }}><span className="inline-flex items-center gap-1"><span className="w-3 h-2 rounded-sm" style={{ background: B1 }} />Goles</span><span className="inline-flex items-center gap-1"><span className="w-3 h-2 rounded-sm" style={{ background: B3 }} />xG</span><span>{c1.temporada.fuente}</span></div>
+          <p className="text-sm mt-3">{c1.temporada.lect}</p>
+        </>)}
         <Sub>La temporada 2026 de la UC, partido a partido · interactivo</Sub>
         <DatosUC inicial="liga" tabs={["liga", "plantel"]} />
       </Seccion>

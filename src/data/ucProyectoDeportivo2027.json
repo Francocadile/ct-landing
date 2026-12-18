@@ -345,7 +345,55 @@
    "Las 11 bajas se llevan el 35,4% de los pases completados de Liga; 6 son defensores."
   ],
   "concl": "Partimos de lo que la UC ya es: volumen ofensivo y jerarquía. Nuestra identidad convierte ese volumen en dominio del partido y del balón.",
-  "infra": "Complejo Raimundo Tupper (San Carlos de Apoquindo): 4 canchas, la n.º 1 Alberto Buccicardi para Primera; Fortín Cruzado con 3 sintéticas; gimnasio de alto rendimiento desde nov-2025; Casa Cruzada para unos 30 juveniles. Claro Arena: sintético FieldTurf con sello FIFA Quality Pro hasta ago-2027."
+  "infra": "Complejo Raimundo Tupper (San Carlos de Apoquindo): 4 canchas, la n.º 1 Alberto Buccicardi para Primera; Fortín Cruzado con 3 sintéticas; gimnasio de alto rendimiento desde nov-2025; Casa Cruzada para unos 30 juveniles. Claro Arena: sintético FieldTurf con sello FIFA Quality Pro hasta ago-2027.",
+  "temporada": {
+   "fuente": "Informes de equipo Wyscout, 55 partidos oficiales del 20-ene al 15-dic-2026 (Liga, Copa de la Liga, Copa Chile, Libertadores y Supercopa).",
+   "bloques": [
+    {
+     "p": "Ene–Feb",
+     "n": 5,
+     "g": 10,
+     "xg": 7.77,
+     "rr": 13.2
+    },
+    {
+     "p": "Feb–Abr",
+     "n": 10,
+     "g": 23,
+     "xg": 17.15,
+     "rr": 14.8
+    },
+    {
+     "p": "Abr–May",
+     "n": 10,
+     "g": 12,
+     "xg": 14.87,
+     "rr": 14.4
+    },
+    {
+     "p": "May–Jul",
+     "n": 10,
+     "g": 28,
+     "xg": 17.73,
+     "rr": 13.2
+    },
+    {
+     "p": "Jul–Sep",
+     "n": 10,
+     "g": 15,
+     "xg": 12.6,
+     "rr": 15.7
+    },
+    {
+     "p": "Sep–Dic",
+     "n": 10,
+     "g": 13,
+     "xg": 19.2,
+     "rr": 15.0
+    }
+   ],
+   "lect": "En el año la UC convirtió más de lo que generó (101 goles con 89,3 de xG), pero en el cierre se invirtió: 13 goles con 19,2 de xG. Y las recuperaciones en campo rival nunca pasaron del 15,7% en ningún tramo: no fue una mala racha, es la forma de defender."
+  }
  },
  "c2": {
   "titulo": "Qué conservaríamos y qué cambiaríamos",
