@@ -367,7 +367,7 @@
     "eje": "Presión"
    },
    {
-    "dato": "Tres sistemas en 10 partidos",
+    "dato": "Juego más vertical que asociativo: 4-3-3 y 4-2-3-1 en los últimos 10",
     "resp": "Una estructura base estable (4-3-3 que ataca en 3-2-2-3 / 2-3-2-3 y defiende en 4-1-4-1) con variantes entrenadas, no improvisadas.",
     "eje": "Identidad"
    },
@@ -418,7 +418,7 @@
   "cambiar": [
    {
     "t": "Una identidad estable",
-    "d": "3 sistemas en 10 partidos → un modelo base con variantes entrenadas."
+    "d": "Juego más vertical que asociativo (4-3-3 y 4-2-3-1) → un modelo base de posesión con variantes entrenadas."
    },
    {
     "t": "Recuperar más arriba",
@@ -478,7 +478,7 @@
   "fases": [
    {
     "f": "Inicio de juego",
-    "est": "Arquero + 2 centrales + 5 (4-1) o 5 y 8 (4-2) · variante: 5 entre centrales y laterales por dentro",
+    "est": "Arquero, centrales y laterales bajos + 5 (5-1) o base de 4 con un lateral cerrado junto al 5 (4-2)",
     "claves": [
      "Participan los 11",
      "Siempre con superioridad numérica",
@@ -1684,7 +1684,7 @@
    {
     "p": "Arquero",
     "prio": "Alta",
-    "func": "Primer constructor: juega en línea de 4 con los centrales y atrae la primera presión.",
+    "func": "Primer constructor: forma la base de la salida con los centrales y atrae la primera presión.",
     "req": [
      "Pase largo y corto con ambos perfiles",
      "Lectura del espacio a la espalda de la línea alta",
@@ -2835,7 +2835,7 @@
     "area": "Juego",
     "k": "Intensidad de la presión (PPDA)",
     "m": "Pases que el rival completa por cada acción defensiva nuestra en su campo.",
-    "base": "10,9 con 4-1-4-1",
+    "base": "10,9 en su estructura más usada (últ. 10)",
     "obj": "≤ 9",
     "dec": "Mide si la presión alta es sostenida."
    },
@@ -3340,7 +3340,7 @@
        "calc": "Pases del rival en su campo ÷ acciones defensivas nuestras en esa zona. Cuanto más bajo, más presión.",
        "freq": "Cada partido",
        "resp": "Diego Fernández",
-       "base": "10,9 con 4-1-4-1",
+       "base": "10,9 en su estructura más usada (últ. 10)",
        "obj": "≤ 9",
        "acc": "Si no baja, se ajustan distancias y relevos de la primera línea de presión.",
        "b": 10.9,
