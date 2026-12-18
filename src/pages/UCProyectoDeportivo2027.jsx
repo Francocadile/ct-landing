@@ -511,7 +511,8 @@ export default function UCProyectoDeportivo2027() {
         <PizarraUC data={c4.pizarra} />
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-8">{[0, 1, 3, 5].map((k) => <Video key={k} id={c4.fases[k].video} titulo={c4.fases[k].vt} />)}</div>
         <Sub>Finalización: recursos que entrenamos</Sub>
-        <div className="flex flex-wrap gap-2">{c4.recursos.map((r, i) => <span key={r} className="px-3 py-1.5 rounded-lg text-[13px] font-semibold" style={{ background: LIGHT }}><b style={{ color: B2 }}>{String(i + 1).padStart(2, "0")}</b> {r}</span>)}</div>
+        <p className="text-[13px] mb-3" style={{ color: NAVY, opacity: .7 }}>Tocá cada recurso para verlo en video, en el minuto exacto.</p>
+        <div className="flex flex-wrap gap-2">{c4.recursos.map((r, i) => <a key={r.n} href={`https://www.youtube.com/watch?v=MwzDwSzAa3E&t=${r.t}s`} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] font-semibold transition hover:-translate-y-0.5 hover:shadow-md" style={{ background: LIGHT, color: NAVY }}><b style={{ color: B2 }}>{String(i + 1).padStart(2, "0")}</b> {r.n} <span className="inline-flex items-center gap-1 text-[11px] font-bold px-1.5 py-0.5 rounded text-white" style={{ background: RED }}>▶ {Math.floor(r.t / 60)}:{String(r.t % 60).padStart(2, "0")}</span></a>)}</div>
         <p className="text-sm mt-3"><b style={{ color: RED }}>64%</b> de los goles de Liga 2026 fueron de dos jugadores: el objetivo es repartir el gol.</p>
       </Seccion>
 

@@ -401,7 +401,7 @@
   "filas": [
    {
     "dato": "13 goles con 19,2 de xG (últ. 10)",
-    "resp": "Llegar con más jugadores y mejor perfilados a la zona de remate: 12 recursos entrenados contra defensas cerradas y ataques con 5 hombres en el último tramo.",
+    "resp": "Llegar con más jugadores y mejor perfilados a la zona de remate: 10 recursos entrenados contra defensas cerradas y ataques con 5 hombres en el último tramo.",
     "eje": "Finalización"
    },
    {
@@ -544,7 +544,7 @@
    },
    {
     "f": "Ataque a defensas cerradas",
-    "est": "12 recursos entrenados",
+    "est": "10 recursos entrenados",
     "claves": [
      "Triángulo ofensivo por banda",
      "Ruptura al pasillo interno",
@@ -603,18 +603,46 @@
    }
   ],
   "recursos": [
-   "Movilidad del triángulo ofensivo",
-   "Desdoble externo (2 vs 1)",
-   "Lado opuesto (1 vs 1)",
-   "Ruptura sobre pasillo interno",
-   "Pelota cruzada al vértice opuesto",
-   "Paredes entre líneas",
-   "Centros hacia delante",
-   "Centros antes del área",
-   "Pases filtrados a la espalda",
-   "Pases pinchados a la espalda",
-   "Recepciones entre líneas",
-   "Remates de media distancia"
+   {
+    "n": "Movilidad del triángulo ofensivo (3 vs 2)",
+    "t": 2811
+   },
+   {
+    "n": "Desdobles externos (2 vs 1)",
+    "t": 2902
+   },
+   {
+    "n": "Utilización del lado opuesto (1 vs 1)",
+    "t": 3044
+   },
+   {
+    "n": "Ruptura sobre pasillo interno",
+    "t": 3226
+   },
+   {
+    "n": "Pelota cruzada al vértice de área chica opuesto",
+    "t": 3296
+   },
+   {
+    "n": "Paredes entre líneas para finalizar",
+    "t": 3340
+   },
+   {
+    "n": "Centros laterales: comunes, pinchados, hacia delante y atrás",
+    "t": 3390
+   },
+   {
+    "n": "Pases filtrados a espaldas de la defensa (+ desmarque de ruptura)",
+    "t": 3721
+   },
+   {
+    "n": "Pases pinchados a espaldas de la defensa (+ desmarque de ruptura)",
+    "t": 3802
+   },
+   {
+    "n": "Remates de media distancia",
+    "t": 3881
+   }
   ],
   "concl": "Con y sin pelota, el mismo principio: ser protagonistas y jugar en campo rival. Cada fase tiene comportamientos claros que el jugador entrena.",
   "sub": "Dibujado con el plantel actual de la UC. En la web, la pizarra anima el paso de una fase a otra.",
