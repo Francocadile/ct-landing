@@ -1488,7 +1488,7 @@
      [
       "Nicolás L'Huillier",
       "Sigue",
-      "Central juvenil (2005), 385' en Liga"
+      "Lateral izquierdo juvenil (2005), 385' en Liga"
      ],
      [
       "Ignacio Pérez · José Salas · Jeffrey Sekgota",
@@ -1607,7 +1607,7 @@
    },
    {
     "pos": "Central",
-    "n": "Ampuero · Servín · L'Huillier · I. Pérez",
+    "n": "Ampuero · Servín · I. Pérez",
     "falta": "Central derecho para la salida de 3 (el perfil zurdo lo cubre Servín)"
    },
    {
@@ -1617,22 +1617,22 @@
    },
    {
     "pos": "Lateral izquierdo",
-    "n": "Pavez · (Cuevas)",
+    "n": "Pavez · (Cuevas) · L'Huillier",
     "falta": "Cubierto si Cuevas sigue"
    },
    {
     "pos": "Mediocentro",
-    "n": "J. Valencia · Mathías Contreras",
+    "n": "J. Valencia",
     "falta": "Mediocentro organizador"
    },
    {
     "pos": "Interiores",
-    "n": "J. Martínez · Palavecino · Giani",
+    "n": "J. Martínez · Palavecino · Mathías Contreras",
     "falta": "Enganche (posible salida de Palavecino)"
    },
    {
     "pos": "Extremos",
-    "n": "Montes · Corral",
+    "n": "Montes · Giani · Corral",
     "falta": "Extremo de 1 vs 1 (perfil cambiado)"
    },
    {
@@ -2631,9 +2631,9 @@
    {
     "j": "Mathías Contreras",
     "a": "2008",
-    "rol": "Volante: recambio del eje (debutó en 2026)",
+    "rol": "Interior: recambio en el medio (debutó en 2026)",
     "prev": true,
-    "pos": "Volante",
+    "pos": "Interior",
     "nac": "14/02/2008"
    },
    {
