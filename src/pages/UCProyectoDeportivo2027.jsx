@@ -459,7 +459,7 @@ export default function UCProyectoDeportivo2027() {
                 <div className="flex rounded-lg overflow-hidden mt-3">{[["propio", "Campo propio", .5], ["medio", "Zona media", .75], ["rival", "Campo rival", 1]].map(([k, t, o]) => <div key={k} className="text-center text-white py-3" style={{ flex: Math.max(wy[tercio][k], 10), background: tercio === "perdidas" ? RED : B1, opacity: o }}><div style={{ ...H, fontSize: 24 }}>{String(wy[tercio][k]).replace(".", ",")}%</div><div className="text-[10px]">{t}</div></div>)}</div>
               </div>
             </div>
-            <p className="text-sm mt-3">Tres estructuras distintas en 10 partidos: 4-1-4-1, 4-3-3 y 4-4-2.</p>
+            <p className="text-sm mt-3">Solo dos estructuras en los últimos 10 partidos: 4-3-3 y 4-2-3-1.</p>
           </div>
         </div>
         <Sub>La temporada 2026 de la UC, partido a partido · interactivo</Sub>
@@ -599,7 +599,7 @@ export default function UCProyectoDeportivo2027() {
         <div className="grid md:grid-cols-3 gap-3 mt-3">{c11.diag.kpis.map((k, i) => <div key={k.v} className="rounded-xl p-5 text-white" style={{ background: [RED, NAVY, B1][i] }}><div style={{ ...H, fontSize: 54, lineHeight: 1 }}>{k.v}</div><div className="text-sm font-semibold mt-1">{k.l}</div></div>)}</div>
         <div className="grid md:grid-cols-2 gap-8 mt-2">
           <div><Sub>Formativas 2026</Sub><Tabla head={["Serie", "Campaña", "Efect.", "Logro"]} rows={c11.formativas.map((f) => [<span style={{ ...H, fontSize: 16 }}>{f.s}</span>, f.r, <b style={{ color: B1 }}>{f.e}</b>, f.x])} /></div>
-          <div><Sub>Nacidos desde 2007: uno por uno</Sub>{c11.plan.map((x) => <div key={x.j} className="flex gap-3 py-2 border-b" style={{ borderColor: "#D6E2EF" }}><b className="w-44 shrink-0 text-sm">{x.j} <span className="font-normal" style={{ color: "#64748B" }}>{x.a}</span></b><span className="text-sm">{x.rol}</span></div>)}</div>
+          <div><Sub>Nacidos desde 2007: uno por uno</Sub>{c11.plan.map((x) => <div key={x.j} className="flex gap-3 py-2 border-b" style={{ borderColor: "#D6E2EF" }}><b className="w-44 shrink-0 text-sm">{x.j} <span className="font-normal" style={{ color: "#64748B" }}>{x.nac || x.a}</span></b><span className="text-sm">{x.rol}{x.prev && <span className="ml-2 inline-block align-middle px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide" style={{ background: B1, color: "#fff" }}>Considerado en 2026</span>}</span></div>)}<p className="text-xs mt-2" style={{ color: "rgba(20,33,61,.6)" }}>{c11.prevNota}</p></div>
         </div>
         <Sub>{c11.minutos.t} · total {c11.minutos.total}</Sub>
         <div className="flex gap-1.5">{c11.minutos.fases.map((f, i) => <div key={f.f} className="rounded-lg p-3" style={{ flex: f.tot, background: [B3, B2, B1][i], color: i ? "#fff" : NAVY }}><div style={{ ...H, fontSize: 17 }}>{f.f}</div><div className="text-sm font-bold">{f.m} · {f.tot}'</div><div className="text-xs">{f.d}</div></div>)}</div>

@@ -341,7 +341,7 @@
    "En los últimos 10 partidos generó 19,2 de xG y convirtió 13 goles.",
    "Dependencia goleadora: Zampedri hizo 30 de 61 goles de Liga; con Giani, 39. Los 10 penales fueron suyos y 17 goles llegaron de cabeza.",
    "El 46,8% de las recuperaciones fue en campo propio y solo el 15% en campo rival (últ. 10).",
-   "Tres estructuras distintas en 10 partidos.",
+   "Solo dos estructuras en los últimos 10 partidos: 4-3-3 y 4-2-3-1.",
    "Las 11 bajas se llevan el 35,4% de los pases completados de Liga; 6 son defensores."
   ],
   "concl": "Partimos de lo que la UC ya es: volumen ofensivo y jerarquía. Nuestra identidad convierte ese volumen en dominio del partido y del balón.",
@@ -378,7 +378,7 @@
    },
    {
     "dato": "11 bajas: 35,4% de los pases y 6 defensores",
-    "resp": "Reconstruir primero la salida (arquero, central zurdo, mediocentro) y evaluar a todo el plantel en la primera semana.",
+    "resp": "Reconstruir primero la salida (arquero, central derecho, mediocentro) y evaluar a todo el plantel en la primera semana.",
     "eje": "Plantel"
    },
    {
@@ -430,7 +430,7 @@
    },
    {
     "t": "Reconstruir la salida",
-    "d": "11 bajas con el 35,4% de los pases → arquero, central zurdo y mediocentro."
+    "d": "11 bajas con el 35,4% de los pases → arquero, central derecho y mediocentro."
    },
    {
     "t": "Juveniles con minutos reales",
@@ -608,8 +608,8 @@
    "fases": [
     {
      "id": "salida",
-     "t": "Salida 4-1",
-     "d": "Bernedo y los centrales abiertos en el área, Valencia en la medialuna y los laterales bajos y abiertos: 6 contra 4 para iniciar con ventaja.",
+     "t": "Salida 5-1 con laterales bajos",
+     "d": "Bernedo, los centrales abiertos y los dos laterales bajos forman una línea de 5, con Valencia por delante en la medialuna: 6 contra 4 para iniciar con ventaja.",
      "pos": [
       [
        5,
@@ -705,31 +705,31 @@
     },
     {
      "id": "salida2",
-     "t": "Salida con línea de 4",
-     "d": "Valencia baja junto a Bernedo y los centrales se abren: los laterales se meten por dentro y aparecen libres a espaldas de la primera presión.",
+     "t": "Salida 4-2 con un lateral cerrado",
+     "d": "Bernedo, los dos centrales y un lateral bajo forman la base de 4; el otro lateral se cierra junto a Valencia y arman el doble pivote: 2 + 2 en el medio para salir por dentro.",
      "pos": [
       [
-       6,
-       27
+       5,
+       32
       ],
       [
-       30,
-       44
+       16,
+       58
       ],
       [
-       12,
-       52
+       11,
+       46
       ],
       [
-       12,
-       12
+       11,
+       18
       ],
       [
-       30,
-       20
+       27,
+       24
       ],
       [
-       8,
+       27,
        38
       ],
       [
@@ -738,7 +738,7 @@
       ],
       [
        44,
-       16
+       18
       ],
       [
        60,
@@ -777,11 +777,11 @@
      ],
      "zona": [
       4,
-      1,
+      7,
       6,
-      7
+      5
      ],
-     "zt": "4 vs 2 en el medio",
+     "zt": "2 + 2 en el medio",
      "pases": [
       [
        0,
@@ -1616,7 +1616,7 @@
    {
     "pos": "Central",
     "n": "Ampuero · Servín · L'Huillier · I. Pérez",
-    "falta": "Central zurdo para la salida de 3"
+    "falta": "Central derecho para la salida de 3 (el perfil zurdo lo cubre Servín)"
    },
    {
     "pos": "Lateral derecho",
@@ -1692,9 +1692,9 @@
     ]
    },
    {
-    "p": "Central zurdo",
+    "p": "Central derecho",
     "prio": "Alta",
-    "func": "Lado izquierdo de la salida de 3 y conducción para fijar al punta rival.",
+    "func": "Lado derecho de la salida de 3, junto a Servín (zurdo): conducción para fijar al punta rival.",
     "req": [
      "Conducción y pase entre líneas",
      "Velocidad para defender con línea alta",
@@ -2522,8 +2522,8 @@
    "Matías Bordón (2007, vuelve de préstamo)",
    "Nicolás Girón (2007, extremo · goles en ambas finales Sub-20 · verificar nacionalidad)",
    "Mathías Contreras (2008, debutó en 2026)",
-   "Francisco Daza (2008, 73' en Liga)",
-   "José Ignacio Salas (2008)",
+   "Francisco Daza (2008, defensor central · 73' en Liga)",
+   "José Ignacio Salas (2008, lateral izquierdo)",
    "Amaro Pérez (2009 · dos goles en la final del Clausura Sub-20)"
   ],
   "ruta": [
@@ -2639,22 +2639,34 @@
    {
     "j": "Mathías Contreras",
     "a": "2008",
-    "rol": "Mediocentro: recambio del eje (debutó en 2026)"
+    "rol": "Volante: recambio del eje (debutó en 2026)",
+    "prev": true,
+    "pos": "Volante",
+    "nac": "14/02/2008"
    },
    {
     "j": "Francisco Daza",
     "a": "2008",
-    "rol": "73' en Liga 2026: integrar al microciclo"
+    "rol": "Defensor central: 73' en Liga 2026, integrar al microciclo",
+    "prev": true,
+    "pos": "Defensor central",
+    "nac": "01/02/2008"
    },
    {
     "j": "José Ignacio Salas",
     "a": "2008",
-    "rol": "Central: entrenar con Primera en días de carga"
+    "rol": "Lateral izquierdo: entrenar con Primera en días de carga",
+    "prev": true,
+    "pos": "Lateral izquierdo",
+    "nac": "22/02/2008"
    },
    {
     "j": "Amaro Pérez",
     "a": "2009",
-    "rol": "Delantero: dos goles en la final del Clausura Sub-20"
+    "rol": "Delantero: dos goles en la final del Clausura Sub-20",
+    "prev": true,
+    "pos": "Delantero",
+    "nac": "02/09/2009"
    }
   ],
   "minutos": {
@@ -2681,7 +2693,8 @@
    ],
    "total": "1.900'",
    "nota": "Supera el escenario de 1.890' sin dejarlo para el final del torneo. El escenario se ajusta cuando se confirmen las bases 2027."
-  }
+  },
+  "prevNota": "Considerados por el cuerpo técnico anterior en el último torneo."
  },
  "c12": {
   "titulo": "Gestión humana y cultura competitiva",
