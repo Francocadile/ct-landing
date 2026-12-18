@@ -1717,7 +1717,6 @@
    ],
    "reglas": [
     "Dos jugadores por puesto con el mismo rol en el modelo: el que entra sabe qué hacer.",
-    "En semanas de dos partidos, el plantel se divide: los que jugaron recuperan y los que no compensan la carga.",
     "Los minutos se planifican por jugador con OpenBase, para llegar frescos a los partidos que definen."
    ]
   }
