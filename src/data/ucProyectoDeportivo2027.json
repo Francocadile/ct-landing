@@ -1364,7 +1364,7 @@
    },
    {
     "j": "Justo Giani",
-    "p": "MP/DEL",
+    "p": "EXT/DC",
     "d": "9 G y 6 A en Liga",
     "f": "Liga"
    },
@@ -1394,7 +1394,7 @@
    },
    {
     "j": "Cristián Cuevas",
-    "p": "LI/LD",
+    "p": "LI",
     "d": "7 asistencias en Liga (máximo del equipo)",
     "f": "Liga"
    },
@@ -1481,6 +1481,11 @@
       "Lateral izquierdo profundo"
      ],
      [
+      "Cristián Cuevas",
+      "Sin definir",
+      "Lateral izquierdo (también puede jugar de lateral interior)"
+     ],
+     [
       "Sebastián Arancibia",
       "Sigue",
       "Lateral derecho juvenil (2006), vuelve de una operación"
@@ -1516,16 +1521,6 @@
       "Interior: 723 pases y llegada"
      ],
      [
-      "Justo Giani",
-      "Sigue",
-      "Extremo por izquierda: 9 goles y 66 remates"
-     ],
-     [
-      "Cristián Cuevas",
-      "Sin definir",
-      "Lateral o volante por izquierda"
-     ],
-     [
       "Vicente Cárcamo · Bryan González",
       "Sigue",
       "Rotación del mediocampo (Cárcamo, juvenil 2005)"
@@ -1544,6 +1539,11 @@
       "Clemente Montes",
       "Sigue",
       "Extremo por derecha: 5 goles"
+     ],
+     [
+      "Justo Giani",
+      "Sigue",
+      "Extremo por izquierda o centrodelantero: 9 goles y 66 remates"
      ],
      [
       "Diego Corral",
@@ -1587,7 +1587,7 @@
   ],
   "sin_definir": [
    "Darío Melo (POR)",
-   "Cristián Cuevas (LI/LD)",
+   "Cristián Cuevas (LI)",
    "Daniel González (DC)"
   ],
   "posibles_salidas": [
