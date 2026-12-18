@@ -538,7 +538,7 @@ export default function UCProyectoDeportivo2027() {
       <Seccion id="c8" titulo={c8.titulo} sub="Dos alineaciones posibles, con el plantel actual y con los refuerzos prioritarios, y las estructuras que adopta el equipo en cada fase." concl={c8.concl}>
         <div className="grid md:grid-cols-3 gap-8 items-start">
           {c8.alineaciones.map((a) => <div key={a.t}><div style={{ ...H, color: B1, fontSize: 20 }} className="mb-2 text-center">{a.t}</div><div className="flex justify-center"><CanchaXI nombres={a.jug} /></div><p className="text-xs text-center mt-1" style={{ color: "rgba(20,33,61,.6)" }}>{a.nota}</p></div>)}
-          <div><Sub>Estructuras por fase</Sub>{c8.estructuras.map((e) => <div key={e.s} className="py-3 border-b flex gap-3 items-center" style={{ borderColor: "#E1E9F2" }}><span style={{ ...H, color: B1, fontSize: 26, width: 92 }}>{e.s}</span><div><Pill tono="l">{e.uso}</Pill><div className="text-[13px] mt-1">{e.d}</div></div></div>)}</div>
+          <div><Sub>Estructuras por fase</Sub>{c8.estructuras.map((e) => <div key={e.s} className="py-4 border-b" style={{ borderColor: "#E1E9F2" }}><div className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className="whitespace-nowrap" style={{ ...H, color: B1, fontSize: 28, lineHeight: 1 }}>{e.s}</span><Pill tono="l">{e.uso}</Pill></div><div className="text-[13px] mt-2 leading-relaxed">{e.d}</div></div>)}</div>
         </div>
       </Seccion>
 
